@@ -11,6 +11,7 @@ pub mod link;
 mod old_id;
 pub mod video;
 mod web_address;
+mod written_text;
 
 pub use self::{
     admins_only::{AdminsOnly, must_be_admin},

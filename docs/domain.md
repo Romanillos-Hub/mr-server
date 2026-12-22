@@ -79,7 +79,10 @@ The mr-server's model: `videos`, `links` and `comments`, the product, and
   `frenar-los-comentarios-abusivos.feature`):
   - name of 1 to 50 characters and text of 1 to 1 000, after trimming. It is
     text: markup is kept as it was written and means nothing. Control
-    characters are dropped (line breaks stay in the text);
+    characters are dropped (line breaks stay in the text) and a tab is a
+    space. One made only of characters nobody sees (U+200B, U+3164...) is
+    empty. Titles, names and descriptions of videos and links are read the
+    same way (`domain/src/written_text.rs`);
   - the video exists (`comment-video-unknown`), checked in the
     transaction that stores the comment, so none outlives a video deleted at
     that moment;
@@ -102,7 +105,10 @@ The mr-server's model: `videos`, `links` and `comments`, the product, and
 
 Outside `/api`, because they are printed on panels or were already shared
 (`port/src/http/permanent_address.rs`). `GET` only; every redirect is a 307
-that nobody may store, so a panel follows its video's post when it changes.
+that nobody may store, so a panel follows its video's post when it changes. A
+panel always leads somewhere: if the database fails or takes more than 2.5
+seconds, to the blog, with the failure in the log. A slash behind a panel's
+address changes nothing.
 
 | address | answer |
 |---|---|
