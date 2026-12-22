@@ -208,12 +208,14 @@ async fn after_waiting_a_comment_is_received_again() {
         let sent = comment(&video, "Noa", "Otro");
         v.post(ANYONE, COMMENTS, sent).await
     };
-    let refused = loop {
-        let answer = send().await;
-        if answer.status != 201 {
-            break answer;
+    // Sixty are allowed at once, and a few more while they are sent.
+    let mut refused = send().await;
+    for _ in 0..200 {
+        if refused.status != 201 {
+            break;
         }
-    };
+        refused = send().await;
+    }
     assert_eq!(refused.status, 429);
     let wait = refused.headers[RETRY_AFTER].to_str().unwrap();
     tokio::time::sleep(Duration::from_secs(wait.parse().unwrap())).await;
