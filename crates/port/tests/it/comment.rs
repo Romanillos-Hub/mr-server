@@ -391,8 +391,8 @@ async fn an_admin_approves_and_unapproves_and_repeating_changes_nothing() {
 }
 
 // scenario: publicar-o-retirar-un-comentario / No puedo publicar un comentario borrado
-// story: borrar-un-comentario / Borro un comentario en cualquier estado
-// story: borrar-un-comentario / Borrar dos veces avisa de que ya no existe
+// scenario: borrar-un-comentario / Borro un comentario en cualquier estado
+// scenario: borrar-un-comentario / Borrar dos veces avisa de que ya no existe
 #[tokio::test]
 async fn a_deleted_comment_is_gone_whatever_its_state() {
     let v = Village::new().await;
@@ -411,7 +411,7 @@ async fn a_deleted_comment_is_gone_whatever_its_state() {
 }
 
 // scenario: publicar-o-retirar-un-comentario / Sin administrar no se publica ni se retira
-// story: borrar-un-comentario / Sin administrar no se borra
+// scenario: borrar-un-comentario / Sin administrar no se borra
 #[tokio::test]
 async fn only_an_admin_reviews_and_nobody_else_learns_what_exists() {
     let v = Village::new().await;

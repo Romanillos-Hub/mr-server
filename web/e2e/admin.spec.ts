@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import type { Page } from "@playwright/test";
 import { readQrPath } from "../src/test/read-qr";
-import { addVideo, adminHeaders, publicStatus, sendComment } from "./admin-api";
-import { expect, openUserMenu, signIn, test, unique } from "./fixtures";
+import { addVideo, adminHeaders, approveComment, publicStatus, sendComment } from "./admin-api";
+import { expect, signIn, test, unique } from "./fixtures";
 import { readQrImage } from "./read-qr-image";
 
 const PANEL = "https://api.romanillos.net/siempre-abierto/video/qr/";
@@ -69,6 +69,8 @@ test("a video is added with all its data, edited, and deleted with its comments"
   await expect(dialog).toContainText(`¿Borrar «${title}»?`);
   await expect(dialog).toContainText("Se borran también sus enlaces y sus comentarios");
   await dialog.getByRole("button", { name: "Cancelar" }).click();
+  // Until it has finished closing, there are two "Borrar" buttons.
+  await expect(dialog).toHaveCount(0);
   await expect(heading(page, title)).toBeVisible();
 
   await page.getByRole("button", { name: "Borrar", exact: true }).click();
@@ -101,6 +103,9 @@ test("the server's refusals land under their field, and a video that is gone say
   await expect(page.getByRole("alert")).toContainText("No encuentro ese vídeo.");
 });
 
+// scenario: ver-el-qr-de-un-video / El QR de la página lleva a la dirección pública del vídeo
+// scenario: ver-el-qr-de-un-video / La dirección se puede leer y abrir para probarla
+// scenario: ver-el-qr-de-un-video / Descargo el QR para imprimirlo
 test("the QR shown and both downloads hold the panel's public address", async ({ page }) => {
   const qrCode = code();
   const title = unique("Lavadero");
@@ -111,7 +116,13 @@ test("the QR shown and both downloads hold the panel's public address", async ({
   const drawn = page.getByRole("img", { name: `Código QR de «${title}»` });
   await expect(drawn).toBeVisible();
   expect(readQrImage(await drawn.screenshot())).toBe(address);
-  await expect(page.getByRole("link", { name: address })).toHaveAttribute("href", address);
+  const written = page.getByRole("link", { name: address });
+  await expect(written).toHaveAttribute("href", address);
+  // Opening it asks for that address. It is the real server's: answered here, not visited.
+  await page.context().route(address, (route) => route.fulfill({ body: "blog", contentType: "text/plain" }));
+  const [opened] = await Promise.all([page.waitForEvent("popup"), written.click()]);
+  await expect(opened).toHaveURL(address);
+  await opened.close();
 
   const download = async (button: string) => {
     const [file] = await Promise.all([
@@ -131,6 +142,8 @@ test("the QR shown and both downloads hold the panel's public address", async ({
   expect(readQrPath(viewBox, text.match(/ d="([^"]+)"/)?.[1] ?? "")).toBe(address);
 });
 
+// scenario: ver-el-qr-de-un-video / Un vídeo sin código no muestra QR y explica por qué
+// scenario: ver-el-qr-de-un-video / Cambiar el código avisa de que los paneles impresos dejarán de valer
 test("a video without a code has no QR, and changing a code asks first", async ({ page }) => {
   const without = await addVideo(page, unique("Palomar"));
   await signIn(page, `/app/videos/${without}`);
@@ -241,6 +254,8 @@ test("general links are added, edited and deleted, description and all", async (
   await expect(heading(page, "No encuentro ese enlace")).toBeVisible();
 });
 
+// scenario: publicar-o-retirar-un-comentario / Publico un comentario pendiente
+// scenario: publicar-o-retirar-un-comentario / Retiro un comentario publicado
 test("a comment is published, hidden again and deleted", async ({ page }) => {
   const title = unique("Lavadero");
   const video = await addVideo(page, title);
@@ -259,6 +274,9 @@ test("a comment is published, hidden again and deleted", async ({ page }) => {
   await expect(page.getByText(`He publicado el comentario de ${name}.`)).toBeVisible();
   await expect(row).toHaveCount(0);
   expect(await publicStatus(page, comment)).toBe(200);
+  // Anybody sees it among the video's.
+  const listed = await page.request.get(`/api/comments?filter%5Bvideo%5D=${video}`);
+  expect(await listed.text()).toContain(comment);
 
   await page.getByLabel("Mostrar").selectOption("Publicados");
   await expect(page).toHaveURL(/state=approved$/);
@@ -278,6 +296,7 @@ test("a comment is published, hidden again and deleted", async ({ page }) => {
   await expect(row).toHaveCount(0);
 });
 
+// scenario: publicar-o-retirar-un-comentario / No puedo publicar un comentario borrado
 test("publishing a comment deleted meanwhile says it is gone", async ({ page }) => {
   const video = await addVideo(page, unique("Lavadero"));
   const name = unique("Ada");
@@ -292,6 +311,7 @@ test("publishing a comment deleted meanwhile says it is gone", async ({ page }) 
   await expect(row).toHaveCount(0);
 });
 
+// scenario: ver-los-comentarios-pendientes / Llego a todos los pendientes aunque sean muchos
 test("pending comments beyond the first page are reached", async ({ page }) => {
   const video = await addVideo(page, unique("Lavadero"));
   const names = [unique("Ada"), unique("Eva")];
@@ -303,46 +323,67 @@ test("pending comments beyond the first page are reached", async ({ page }) => {
   await signIn(page, "/app/comments?state=pending");
   const rows = page.getByRole("region", { name: "Comentarios" }).getByRole("listitem");
   await expect(rows).toHaveCount(1);
-  await page.getByRole("button", { name: "Cargar más" }).click();
-  for (const name of names) await expect(rows.filter({ hasText: name })).toHaveCount(1);
-});
-
-test("an account without the admin role sees 'not allowed', not the administration", async ({ page }) => {
-  await signIn(page);
-  // There is no way to create such an account over the API. The screen reads
-  // the roles from the token without verifying it, so rewrite them there: what
-  // is tested is what the screen shows. The server decides on its own, and has
-  // its own tests.
-  await page.evaluate(() => {
-    const tokens = JSON.parse(window.localStorage.getItem("hub.session") as string);
-    const [head, payload, signature] = tokens.accessToken.split(".");
-    const claims = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
-    const changed = btoa(JSON.stringify({ ...claims, roles: ["member"] })).replace(/=+$/, "");
-    tokens.accessToken = [head, changed, signature].join(".");
-    window.localStorage.setItem("hub.session", JSON.stringify(tokens));
-  });
-  for (const path of ["/app", "/app/videos", "/app/comments?state=pending"]) {
-    await page.goto(path);
-    await expect(heading(page, "No tienes acceso a esta página")).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Navegación" })).toHaveCount(0);
+  // Other tests' comments are pending too, and older ones come first: keep loading until both are there.
+  const more = page.getByRole("button", { name: "Cargar más" });
+  for (const name of names) {
+    await expect(async () => {
+      if (await more.isVisible()) await more.click();
+      await expect(rows.filter({ hasText: name })).toHaveCount(1, { timeout: 500 });
+    }).toPass({ timeout: 30_000 });
   }
-  await page.getByRole("button", { name: "Salir" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "No tienes acceso a esta página" })).toHaveCount(
-    0,
-  );
 });
 
-test("after signing out, going back asks to sign in again", async ({ page }) => {
-  await signIn(page);
-  await page
-    .getByRole("navigation", { name: "Navegación" })
-    .getByRole("link", { name: "Comentarios" })
-    .click();
-  await expect(heading(page, "Comentarios")).toBeVisible();
-  await openUserMenu(page);
-  await page.getByRole("menuitem", { name: "Salir" }).click();
-  await expect(page.getByRole("button", { name: "Tu cuenta" })).toHaveCount(0);
-  await page.goBack();
-  await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Comentarios" })).toHaveCount(0);
+// scenario: ver-los-comentarios-pendientes / Veo todos los comentarios con su estado
+// scenario: ver-los-comentarios-pendientes / Filtro los pendientes
+test("all comments show who, what, which video and the state; the filter leaves the pending, oldest first", async ({
+  page,
+}) => {
+  const [one, other] = [unique("Lavadero"), unique("Fuente")];
+  const first = unique("Ada");
+  const second = unique("Eva");
+  const published = unique("Gil");
+  const oneId = await addVideo(page, one);
+  const otherId = await addVideo(page, other);
+  await sendComment(page, oneId, first, "El primero.");
+  await approveComment(page, await sendComment(page, otherId, published, "El publicado."));
+  await sendComment(page, otherId, second, "El segundo.");
+  await signIn(page, "/app/comments");
+
+  const row = (name: string) => page.getByRole("listitem").filter({ hasText: name });
+  for (const [name, text, video, state] of [
+    [first, "El primero.", one, "Pendiente"],
+    [published, "El publicado.", other, "Publicado"],
+    [second, "El segundo.", other, "Pendiente"],
+  ] as const) {
+    for (const part of [name, text, video, state]) await expect(row(name)).toContainText(part);
+  }
+
+  await page.getByLabel("Mostrar").selectOption("Pendientes de revisar");
+  await expect(row(published)).toHaveCount(0);
+  await expect(row(second)).toHaveCount(1);
+  const rows = page.getByRole("region", { name: "Comentarios" }).getByRole("listitem");
+  await expect(rows.filter({ hasText: "Publicado" })).toHaveCount(0);
+  const names = await rows.getByRole("heading").allTextContents();
+  expect(names.indexOf(first)).toBeLessThan(names.indexOf(second));
+});
+
+// scenario: publicar-o-retirar-un-comentario / Repetir la acción no cambia nada
+test("publishing or hiding what was already done elsewhere is no error", async ({ page }) => {
+  const video = await addVideo(page, unique("Lavadero"));
+  const name = unique("Ada");
+  const comment = await sendComment(page, video, name);
+  await signIn(page, "/app/comments");
+  const row = page.getByRole("listitem").filter({ hasText: name });
+  await expect(row).toContainText("Pendiente");
+
+  await approveComment(page, comment);
+  await row.getByRole("button", { name: `Publicar el comentario de ${name}` }).click();
+  await expect(page.getByText(`He publicado el comentario de ${name}.`)).toBeVisible();
+  await expect(row).toContainText("Publicado");
+
+  await approveComment(page, comment, "unapprove");
+  await row.getByRole("button", { name: `Retirar el comentario de ${name}` }).click();
+  await expect(page.getByText(`He retirado el comentario de ${name}.`)).toBeVisible();
+  await expect(row).toContainText("Pendiente");
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });

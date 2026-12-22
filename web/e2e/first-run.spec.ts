@@ -20,6 +20,7 @@ test("an empty product says what will appear and offers the first action", async
   await expect(page.getByRole("link", { name: /La primera/ })).toBeVisible();
 });
 
+// scenario: ver-los-comentarios-pendientes / Sin pendientes, se me dice
 test("with nothing written yet, videos, links and comments say what will appear", async ({ page }) => {
   await signIn(page);
   await expect(page.getByText("No tienes comentarios por revisar.")).toBeVisible();

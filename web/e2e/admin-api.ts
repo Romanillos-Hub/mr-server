@@ -59,6 +59,30 @@ export async function sendComment(page: Page, video: string, name: string, text 
   return id;
 }
 
+export async function approveComment(page: Page, comment: string, action = "approve") {
+  const answer = await page.request.post(`/api/comments/${comment}/${action}`, {
+    headers: await adminHeaders(page),
+  });
+  expect(answer.ok(), await answer.text()).toBe(true);
+}
+
+/**
+ * Make the signed-in session one without the admin role. There is no way to
+ * create such an account over the API. The screen reads the roles from the
+ * token without verifying it, so they are rewritten there: what this proves is
+ * what the screen shows. The server decides on its own, and has its own tests.
+ */
+export async function becomeMember(page: Page) {
+  await page.evaluate(() => {
+    const tokens = JSON.parse(window.localStorage.getItem("hub.session") as string);
+    const [head, payload, signature] = tokens.accessToken.split(".");
+    const claims = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+    const changed = btoa(JSON.stringify({ ...claims, roles: ["member"] })).replace(/=+$/, "");
+    tokens.accessToken = [head, changed, signature].join(".");
+    window.localStorage.setItem("hub.session", JSON.stringify(tokens));
+  });
+}
+
 /** What somebody without an account is answered when asking for a comment. */
 export async function publicStatus(page: Page, comment: string): Promise<number> {
   return (await page.request.get(`/api/comments/${comment}`)).status();

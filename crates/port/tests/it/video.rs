@@ -251,7 +251,7 @@ async fn what_a_video_needs_cannot_be_emptied() {
 }
 
 // scenario: editar-un-video / No puedo editar un vídeo que ya se borró
-// story: borrar-un-video / Borrar dos veces avisa de que ya no existe
+// scenario: borrar-un-video / Borrar dos veces avisa de que ya no existe
 #[tokio::test]
 async fn a_deleted_video_stays_deleted() {
     let v = Village::new().await;
@@ -268,7 +268,7 @@ async fn a_deleted_video_stays_deleted() {
 
 // scenario: editar-un-video / Sin administrar no se puede editar
 // scenario: gestionar-los-enlaces-de-un-video / Sin administrar no se cambian los enlaces
-// story: borrar-un-video / Sin administrar no se puede borrar
+// scenario: borrar-un-video / Sin administrar no se puede borrar
 #[tokio::test]
 async fn only_an_admin_changes_a_video_or_its_links() {
     let v = Village::new().await;
@@ -299,7 +299,7 @@ async fn only_an_admin_changes_a_video_or_its_links() {
     assert_eq!(v.get(ANYONE, &path).await.ok(), before);
 }
 
-// story: borrar-un-video / Borro un vídeo tras confirmarlo
+// scenario: borrar-un-video / Borro un vídeo tras confirmarlo
 #[tokio::test]
 async fn deleting_a_video_takes_its_comments_with_it() {
     let v = Village::new().await;
