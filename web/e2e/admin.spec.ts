@@ -116,6 +116,9 @@ test("the QR shown and both downloads hold the panel's public address", async ({
   const drawn = page.getByRole("img", { name: `Código QR de «${title}»` });
   await expect(drawn).toBeVisible();
   expect(readQrImage(await drawn.screenshot())).toBe(address);
+  await page.emulateMedia({ colorScheme: "dark" });
+  expect(readQrImage(await drawn.screenshot())).toBe(address);
+  await page.emulateMedia({ colorScheme: null });
   const written = page.getByRole("link", { name: address });
   await expect(written).toHaveAttribute("href", address);
   // Opening it asks for that address. It is the real server's: answered here, not visited.

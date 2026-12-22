@@ -4,8 +4,9 @@ import { cn } from "./cn";
 
 /**
  * A QR code as inline SVG (no `<img>`, no inline style: the security policy
- * stays as it is). Always dark on light, in either theme: many cameras do not
- * read an inverted code.
+ * stays as it is). Always black on white, in either theme: many cameras do not
+ * read an inverted code. These are not brand colours, and `data-theme` on a
+ * part of the page does not turn the roles light in the built stylesheet.
  */
 function QrCode({
   value,
@@ -22,15 +23,15 @@ function QrCode({
   return (
     <svg
       data-slot="qr-code"
-      data-theme="light"
       role="img"
       aria-label={label}
       viewBox={`0 0 ${size} ${size}`}
       shapeRendering="crispEdges"
-      className={cn("aspect-square w-full max-w-64 rounded-md border bg-surface text-text", className)}
+      className={cn("aspect-square w-full max-w-64 rounded-md border", className)}
       {...props}
     >
-      <path d={path} fill="currentColor" />
+      <rect width={size} height={size} fill="white" />
+      <path d={path} fill="black" />
     </svg>
   );
 }

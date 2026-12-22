@@ -11,9 +11,11 @@ test("an independent decoder reads the drawn code back, exactly", () => {
   expect(readQr(screen.getByRole("img", { name: "QR" }))).toBe(value);
 });
 
-test("it is dark on light in either theme", () => {
+test("it is black on white whatever the theme", () => {
   render(<QrCode value={value} label="QR" />);
-  expect(screen.getByRole("img")).toHaveAttribute("data-theme", "light");
+  const svg = screen.getByRole("img");
+  expect(svg.querySelector("rect")).toHaveAttribute("fill", "white");
+  expect(svg.querySelector("path")).toHaveAttribute("fill", "black");
 });
 
 test("the SVG to download holds the same code, black on white", () => {

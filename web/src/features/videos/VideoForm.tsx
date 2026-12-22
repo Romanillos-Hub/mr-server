@@ -231,8 +231,9 @@ export function VideoForm({
       </fieldset>
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         {cancel}
-        <Button type="submit" pending={isSubmitting}>
-          {isSubmitting ? t("common.saving") : submitLabel}
+        {/* While it asks about the code nothing is being saved yet. */}
+        <Button type="submit" pending={isSubmitting && answer === null} disabled={isSubmitting}>
+          {isSubmitting && answer === null ? t("common.saving") : submitLabel}
         </Button>
       </div>
       <Dialog open={answer !== null} onOpenChange={(open) => !open && reply(false)}>

@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
-import { addVideo, sendComment } from "./admin-api";
+import { newId } from "../src/lib/prefixed-id";
+import { addVideo, adminHeaders, becomeMember, sendComment } from "./admin-api";
 import {
   ADMIN,
   expect,
@@ -175,6 +176,79 @@ for (const scheme of ["light", "dark"] as const) {
           .click();
         await expect(page.getByRole("dialog")).toBeVisible();
         await shot(page, "comment-delete");
+      });
+
+      test.describe("failures on purpose", () => {
+        test.use({ expectedErrors: [/status of 500/] });
+
+        test("signed in: the administration's other states", async ({ page }) => {
+          const video = await addVideo(page, "Fuente vieja", { qrCode: `fuente-${scheme}-${device}` });
+          const name = `Gil ${scheme} ${device}`;
+          const comment = await sendComment(page, video, name, "Qué agua tan fría.");
+          await signIn(page);
+          const list = /\/api\/(videos|links|comments)(\?.*)?$/;
+          const nothing = { data: [], links: { next: null } };
+          for (const place of ["videos", "links", "comments"]) {
+            await page.route(list, () => {}); // never answers: the page stays loading
+            await page.goto(`/app/${place}`);
+            await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+            await page.waitForTimeout(500);
+            await shot(page, `${place}-loading`);
+            await page.unrouteAll({ behavior: "ignoreErrors" });
+            await page.route(list, (route) => route.fulfill({ status: 500 }));
+            await page.goto(`/app/${place}`);
+            await expect(page.getByRole("alert")).toBeVisible({ timeout: 15_000 });
+            await shot(page, `${place}-failed`);
+            await page.unrouteAll({ behavior: "ignoreErrors" });
+            await page.route(list, (route) =>
+              route.fulfill({ contentType: "application/vnd.api+json", body: JSON.stringify(nothing) }),
+            );
+            await page.goto(`/app/${place}`);
+            await expect(page.getByText(/Aún no hay/)).toBeVisible();
+            await shot(page, `${place}-empty`);
+            if (place === "comments") {
+              await page.getByLabel("Mostrar").selectOption("Pendientes de revisar");
+              await expect(page.getByText("No hay nada por revisar")).toBeVisible();
+              await shot(page, "comments-none-pending");
+              await page.getByLabel("Mostrar").selectOption("Publicados");
+              await expect(page.getByText("No hay comentarios publicados")).toBeVisible();
+              await shot(page, "comments-none-published");
+            }
+            await page.unrouteAll({ behavior: "ignoreErrors" });
+          }
+
+          await page.goto(`/app/videos/${newId("vid")}`);
+          await expect(page.getByRole("heading", { level: 1, name: "No encuentro ese vídeo" })).toBeVisible();
+          await shot(page, "video-not-found");
+          await page.goto(`/app/links/${newId("link")}`);
+          await expect(
+            page.getByRole("heading", { level: 1, name: "No encuentro ese enlace" }),
+          ).toBeVisible();
+          await shot(page, "link-not-found");
+
+          await page.goto(`/app/videos/${video}/edit`);
+          await expect(page.getByLabel("Título")).toHaveValue("Fuente vieja");
+          await shot(page, "video-edit");
+          await page.goto(`/app/videos/${video}`);
+          await page.getByRole("button", { name: "Añadir un enlace" }).click();
+          await page.getByRole("button", { name: "Guardar el enlace" }).click();
+          await expect(page.getByText("Escribe un nombre.")).toBeVisible();
+          await shot(page, "video-link-new-invalid");
+
+          await page.goto("/app/comments?state=pending");
+          const row = page.getByRole("listitem").filter({ hasText: name });
+          await expect(row).toBeVisible();
+          await page.request.delete(`/api/comments/${comment}`, { headers: await adminHeaders(page) });
+          await row.getByRole("button", { name: /Borrar el comentario/ }).click();
+          await page.getByRole("dialog").getByRole("button", { name: "Borrar", exact: true }).click();
+          await expect(page.getByRole("dialog").getByRole("alert")).toBeVisible();
+          await shot(page, "comment-delete-gone");
+
+          await becomeMember(page);
+          await page.goto("/app/videos");
+          await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+          await shot(page, "not-allowed");
+        });
       });
 
       test("signed in: organizations, activities and sign-ups", async ({ page }) => {
