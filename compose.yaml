@@ -47,7 +47,7 @@ services:
       MAIL_FROM: MiRomanillos <no-reply@mr-server.local>
       # Generous in dev: hot reload and tests log in often.
       AUTH_RATE_LIMIT_PER_MINUTE: "0"
-      PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE: "0"
+      PUBLIC_WRITE_RATE_LIMIT_BURST: "0"
       DATABASE_URL: http://libsql:8080
     volumes:
       - .:/src

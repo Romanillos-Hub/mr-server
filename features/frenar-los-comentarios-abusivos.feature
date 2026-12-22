@@ -26,14 +26,14 @@ Característica: Frenar los comentarios abusivos
 
   Regla: Hay un máximo de envíos seguidos desde la misma conexión
 
-    Escenario: El sexto envío en un minuto se rechaza
-      Dado que desde mi conexión he enviado 5 comentarios en el último minuto
+    Escenario: El cuarto envío seguido se rechaza
+      Dado que desde mi conexión he enviado 3 comentarios seguidos
       Cuando envío otro
       Entonces veo que tengo que esperar antes de enviar más
       Y no se guarda
 
     Escenario: Pasado el tiempo puedo volver a enviar
-      Dado que me han pedido esperar y ha pasado un minuto
+      Dado que me han pedido esperar y han pasado 3 minutos
       Cuando envío un comentario
       Entonces queda pendiente
 
