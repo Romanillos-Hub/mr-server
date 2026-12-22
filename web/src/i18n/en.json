@@ -557,6 +557,60 @@
       "crumb": "Video"
     }
   },
+  "comments": {
+    "title": "Comments",
+    "loading": "Loading the comments…",
+    "loadError": "I couldn’t load the comments.",
+    "moreError": "I couldn’t load more comments.",
+    "empty": {
+      "title": "No comments yet",
+      "body": "When someone writes about a video, it will show up here for you to review."
+    },
+    "filter": {
+      "label": "Show",
+      "any": "Any state",
+      "pending": "Waiting for review",
+      "approved": "Published",
+      "clear": "Clear the filter"
+    },
+    "none": {
+      "pending": {
+        "title": "Nothing to review",
+        "body": "When a comment arrives, it will show up here."
+      },
+      "approved": {
+        "title": "No published comments",
+        "body": "The ones you publish will show up here."
+      }
+    },
+    "states": {
+      "pending": "Pending",
+      "approved": "Published"
+    },
+    "videoGone": "Deleted video",
+    "approve": "Publish",
+    "unapprove": "Hide",
+    "approveOne": "Publish the comment by {name}",
+    "unapproveOne": "Hide the comment by {name}",
+    "done": {
+      "approved": "I’ve published the comment by {name}.",
+      "unapproved": "I’ve hidden the comment by {name}.",
+      "deleted": "I’ve deleted the comment by {name}."
+    },
+    "delete": {
+      "action": "Delete",
+      "one": "Delete the comment by {name}",
+      "title": "Delete the comment by {name}?",
+      "body": "You can’t get it back.",
+      "yes": "Delete"
+    },
+    "pending": {
+      "title": "Comments to review",
+      "count": "{count, plural, =0 {You have no comments to review.} one {You have # comment to review.} other {You have # comments to review.}}",
+      "more": "You have more than {count} comments to review.",
+      "review": "Review the comments"
+    }
+  },
   "tour": {
     "skills": "Explained in: {skills}",
     "notes": {

@@ -557,6 +557,60 @@
       "crumb": "Vídeo"
     }
   },
+  "comments": {
+    "title": "Comentarios",
+    "loading": "Cargo los comentarios…",
+    "loadError": "No he podido cargar los comentarios.",
+    "moreError": "No he podido cargar más comentarios.",
+    "empty": {
+      "title": "Aún no hay comentarios",
+      "body": "Cuando alguien escriba sobre un vídeo, aparecerá aquí para que lo revises."
+    },
+    "filter": {
+      "label": "Mostrar",
+      "any": "Cualquier estado",
+      "pending": "Pendientes de revisar",
+      "approved": "Publicados",
+      "clear": "Quitar el filtro"
+    },
+    "none": {
+      "pending": {
+        "title": "No hay nada por revisar",
+        "body": "Cuando llegue un comentario, aparecerá aquí."
+      },
+      "approved": {
+        "title": "No hay comentarios publicados",
+        "body": "Los que publiques aparecerán aquí."
+      }
+    },
+    "states": {
+      "pending": "Pendiente",
+      "approved": "Publicado"
+    },
+    "videoGone": "Vídeo borrado",
+    "approve": "Publicar",
+    "unapprove": "Retirar",
+    "approveOne": "Publicar el comentario de {name}",
+    "unapproveOne": "Retirar el comentario de {name}",
+    "done": {
+      "approved": "He publicado el comentario de {name}.",
+      "unapproved": "He retirado el comentario de {name}.",
+      "deleted": "He borrado el comentario de {name}."
+    },
+    "delete": {
+      "action": "Borrar",
+      "one": "Borrar el comentario de {name}",
+      "title": "¿Borrar el comentario de {name}?",
+      "body": "No podrás recuperarlo.",
+      "yes": "Borrar"
+    },
+    "pending": {
+      "title": "Comentarios pendientes",
+      "count": "{count, plural, =0 {No tienes comentarios por revisar.} one {Tienes # comentario por revisar.} other {Tienes # comentarios por revisar.}}",
+      "more": "Tienes más de {count} comentarios por revisar.",
+      "review": "Revisar los comentarios"
+    }
+  },
   "tour": {
     "skills": "Lo explica: {skills}",
     "notes": {

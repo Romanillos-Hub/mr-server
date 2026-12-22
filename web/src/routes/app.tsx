@@ -4,6 +4,7 @@ import {
   FolderIcon,
   HouseIcon,
   LinkIcon,
+  MessageSquareIcon,
   NotebookTextIcon,
   UsersRoundIcon,
   VideoIcon,
@@ -75,6 +76,12 @@ function AppNav() {
         <Link to="/app/links" className={navLinkVariants()}>
           <LinkIcon aria-hidden="true" />
           {t("links.title")}
+        </Link>
+      </li>
+      <li>
+        <Link to="/app/comments" className={navLinkVariants()}>
+          <MessageSquareIcon aria-hidden="true" />
+          {t("comments.title")}
         </Link>
       </li>
       <li>
