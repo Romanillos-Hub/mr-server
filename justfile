@@ -51,7 +51,7 @@ features:
 
 # Bring the old API's videos and links into the server at <url>, with the admin
 # of IMPORT_ADMIN_EMAIL and IMPORT_ADMIN_PASSWORD. Also: --dry-run,
-# --overwrite, --from https://api.romanillos.net
+# --overwrite, --overwrite-qr-codes, --from https://api.romanillos.net
 import-old-data url *args:
     python3 -I -B script/import_old_data.py --to {{quote(url)}} {{args}}
 

@@ -200,6 +200,32 @@ class Import(unittest.TestCase):
         self.assertEqual(server.writes_made(), [("PATCH", f"/api/videos/{first}")])
         self.assertEqual(server.items[first]["title"], VIDEOS[0]["title"])
 
+    def test_a_qr_code_changed_by_the_admin_needs_an_option_of_its_own(self):
+        first, old = im.video_id(VIDEOS[0]), VIDEOS[0]["qr"]
+        for code_there in ("codigo-nuevo", None):
+            server = FakeServer()
+            run(server)
+            server.items[first].update(title="Corregido", qrCode=code_there)
+            shown = f"qrCode: server has {json.dumps(code_there)}, old data has {json.dumps(old)}"
+            code, said = run(server, "--overwrite", "--dry-run")
+            self.assertEqual((code, server.items[first]["title"]), (1, "Corregido"), said)
+            self.assertIn(shown, said)
+            code, said = run(server, "--overwrite")
+            self.assertEqual(code, 1, said)
+            self.assertIn(shown, said)
+            self.assertIn("--overwrite-qr-codes", said)
+            self.assertEqual(server.items[first]["title"], VIDEOS[0]["title"])
+            self.assertEqual(server.items[first]["qrCode"], code_there)
+            # Nothing else is different: nothing is sent.
+            server.calls.clear()
+            self.assertEqual(run(server, "--overwrite")[0], 1)
+            self.assertEqual(server.writes_made(), [])
+            code, said = run(server, "--overwrite", "--overwrite-qr-codes")
+            self.assertEqual(code, 0, said)
+            self.assertEqual(server.items[first]["qrCode"], old)
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            im.main(["--to", "http://localhost", "--overwrite-qr-codes"], environment=ENV)
+
     def test_nothing_is_ever_deleted(self):
         server = FakeServer()
         server.items["vid_of_the_admin"] = {"title": "Nuevo"}

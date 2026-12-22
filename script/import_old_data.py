@@ -2,14 +2,17 @@
 """Bring the videos and links of the old API into this server, through its own API.
 
     python3 -I -B script/import_old_data.py --to <url> [--from <old API url>]
-                                            [--dry-run] [--overwrite]
+                                            [--dry-run]
+                                            [--overwrite [--overwrite-qr-codes]]
 
 Reads script/qr-baseline.json (the old API's answers of its last day), or the
 old API itself with --from: GET only. The admin signs in with
 IMPORT_ADMIN_EMAIL and IMPORT_ADMIN_PASSWORD, never with arguments.
 
 Safe to run again: what is there and equal is left alone, what differs is
-reported and only written with --overwrite, and nothing is ever deleted. The
+reported and only written with --overwrite, and nothing is ever deleted. Not
+even --overwrite touches the `qrCode` of a video that is there: a panel with it
+may be on a wall. It stays reported, and --overwrite-qr-codes writes it too. The
 ids come from the old ones, so two runs cannot make two of anything. At the end
 every item is read back and compared, field by field.
 
@@ -264,7 +267,7 @@ class Api:
             raise Failure(f"{method} {path}: {status} {refusal(document)}")
 
 
-def run(api, items, dry_run=False, overwrite=False):
+def run(api, items, dry_run=False, overwrite=False, overwrite_qr_codes=False):
     """Returns the process's exit code."""
     added = changed = same = 0
     kept, failed = [], []
@@ -278,19 +281,25 @@ def run(api, items, dry_run=False, overwrite=False):
                 added += 1
                 print(f"{'would add' if dry_run else 'added'}: {name}")
                 continue
-            lines = differences(attributes, found)
-            if not lines:
-                same += 1
-            elif overwrite:
+            # What is written, and what is only reported. An attribute that is
+            # not sent stays as it is.
+            sent = attributes if overwrite else {}
+            if not overwrite_qr_codes:
+                sent = {key: value for key, value in sent.items() if key != "qrCode"}
+            lines = differences(sent, found)
+            left = differences({key: value for key, value in attributes.items() if key not in sent}, found)
+            if lines:
                 if not dry_run:
-                    api.write("PATCH", collection, item_id, attributes)
+                    api.write("PATCH", collection, item_id, sent)
                 changed += 1
                 print(f"{'would overwrite' if dry_run else 'overwritten'}: {name}")
                 print("".join(f"    {line}\n" for line in lines), end="")
-            else:
+            if left:
                 kept.append(name)
                 print(f"differs, not overwritten: {name}")
-                print("".join(f"    {line}\n" for line in lines), end="")
+                print("".join(f"    {line}\n" for line in left), end="")
+            if not lines and not left:
+                same += 1
         except Failure as failure:
             failed.append(name)
             print(f"failed: {name}: {failure}", file=sys.stderr)
@@ -310,8 +319,9 @@ def run(api, items, dry_run=False, overwrite=False):
             wrong += 1
             print(f"read back: {collection}/{item_id}: " + "; ".join(lines), file=sys.stderr)
     if wrong or failed:
+        option = "--overwrite-qr-codes writes the old QR codes" if overwrite else "--overwrite writes the old data"
         print(f"IMPORT NOT COMPLETE: {wrong} of {len(items)} items on the server are not as in the old data"
-              + (" (--overwrite writes the old data over them)" if kept else ""), file=sys.stderr)
+              + (f" ({option} over them)" if kept else ""), file=sys.stderr)
         return 1
     print(f"read back: all {len(items)} items are as in the old data")
     return 0
@@ -339,8 +349,12 @@ def main(argv=None, environment=os.environ, server=Server):
     parser.add_argument("--to", required=True, metavar="URL", help="the server to write to")
     parser.add_argument("--from", dest="source", metavar="URL", help="the old API, instead of the recorded answers")
     parser.add_argument("--dry-run", action="store_true", help="write nothing")
-    parser.add_argument("--overwrite", action="store_true", help="write over items that differ")
+    parser.add_argument("--overwrite", action="store_true", help="write over items that differ, except their QR codes")
+    parser.add_argument("--overwrite-qr-codes", action="store_true",
+                        help="with --overwrite: the QR codes too, though printed panels may have the ones that are there")
     args = parser.parse_args(argv)
+    if args.overwrite_qr_codes and not args.overwrite:
+        parser.error("--overwrite-qr-codes goes with --overwrite")
     try:
         target = server(args.to)
         email = password = None
@@ -353,7 +367,7 @@ def main(argv=None, environment=os.environ, server=Server):
         videos, links = fetched(Api(server(args.source)), args.source) if args.source else recorded()
         items = items_of(videos, links)
         print(f"{len(videos)} videos and {len(links)} links from {args.source or BASELINE.name}")
-        return run(Api(target, email, password), items, args.dry_run, args.overwrite)
+        return run(Api(target, email, password), items, args.dry_run, args.overwrite, args.overwrite_qr_codes)
     except Failure as failure:
         print(f"error: {failure}", file=sys.stderr)
         return 2
