@@ -21,7 +21,7 @@ export { session } from "./browser-session";
 export { data } from "./client";
 export { ApiError, isApiError, type Problem } from "./errors";
 export { type Flat, flatten, flattenPage, included } from "./jsonapi";
-export type { SessionState, SessionUser } from "./session";
+export { isAdmin, type SessionState, type SessionUser } from "./session";
 export type { UploadRequest } from "./upload";
 export { useSession } from "./useSession";
 

@@ -7,11 +7,13 @@ import { createRoot } from "react-dom/client";
 import { isApiError, session } from "./api";
 import { type ActivityNotice, dropActivityNoticeOnReload } from "./features/activities/ActivityNotice";
 import { dropFileNoticeOnReload, type FileNotice } from "./features/files/FileNotice";
+import { dropLinkNoticeOnReload, type LinkNotice } from "./features/links/LinkNotice";
 import { dropNoticeOnReload, type NoteNotice } from "./features/notes/NoteNotice";
 import {
   dropOrganizationNoticeOnReload,
   type OrganizationNotice,
 } from "./features/organizations/OrganizationNotice";
+import { dropVideoNoticeOnReload, type VideoNotice } from "./features/videos/VideoNotice";
 import type es from "./i18n/es.json";
 import { routeTree } from "./routeTree.gen";
 
@@ -33,6 +35,8 @@ session.subscribe(() => {
 });
 
 dropNoticeOnReload();
+dropLinkNoticeOnReload();
+dropVideoNoticeOnReload();
 dropFileNoticeOnReload();
 dropOrganizationNoticeOnReload();
 dropActivityNoticeOnReload();
@@ -67,6 +71,8 @@ declare module "@tanstack/react-router" {
     fileNotice?: FileNotice;
     organizationNotice?: OrganizationNotice;
     activityNotice?: ActivityNotice;
+    linkNotice?: LinkNotice;
+    videoNotice?: VideoNotice;
   }
 }
 

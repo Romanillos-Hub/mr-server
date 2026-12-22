@@ -65,48 +65,7 @@
   },
   "home": {
     "title": "Welcome",
-    "body": "This is the start of your project. This is what already works: try it, copy it for your own things and delete what you don't need."
-  },
-  "tour": {
-    "skills": "Explained in: {skills}",
-    "notes": {
-      "title": "Notes, end to end",
-      "body": "A complete example: list, write, edit and delete, with every state (loading, empty, failed, not found).",
-      "action": "See the notes"
-    },
-    "organizations": {
-      "title": "Organizations and activities",
-      "body": "The big example: members and managers, activities with limited places, sign-ups, sorting, filters and who can do what.",
-      "action": "See the organizations"
-    },
-    "files": {
-      "title": "Files: upload, view and delete",
-      "body": "I take files of up to 10 MB, decide their type from their content, and serve them through signed links that expire in minutes.",
-      "action": "See the files"
-    },
-    "site": {
-      "title": "The public website",
-      "body": "The same server renders it on its own domain, for search engines and AI agents: Markdown pages, a contact form, a sitemap and llms.txt.",
-      "action": "Go to the website"
-    },
-    "account": {
-      "title": "Your account",
-      "body": "At the top right you change the language and the theme, or sign out. The session renews itself, and signing out also ends it on the server."
-    },
-    "health": {
-      "title": "Health and metrics",
-      "body": "/health says whether the database and email answer; /metrics gives the numbers for the monitoring dashboard, with a token.",
-      "action": "See /health"
-    },
-    "mail": {
-      "title": "Email in development",
-      "body": "While you develop, every email the server sends lands in Mailpit instead of going out to the internet.",
-      "action": "Open Mailpit"
-    },
-    "ship": {
-      "title": "Ship it",
-      "body": "One command, just ship, checks, tests, builds and publishes to bunny.net. Secrets travel encrypted in the repository."
-    }
+    "body": "From here you look after the videos, links and comments of Romanillos siempre abierto."
   },
   "organizations": {
     "title": "Organizations",
@@ -469,5 +428,187 @@
     "comment-already-exists": "I already have a comment with that identifier. Send it again and I'll give it a new one.",
     "comment-not-found": "I can't find that comment.",
     "admins-only": "Only whoever is in charge of this site can do that."
+  },
+  "links": {
+    "title": "Links",
+    "new": "Add a link",
+    "loading": "Loading the links…",
+    "loadError": "I couldn’t load the links.",
+    "moreError": "I couldn’t load more links.",
+    "empty": {
+      "title": "No links yet",
+      "body": "The village’s general links go here: the blog, its history."
+    },
+    "edit": "Edit",
+    "editTitle": "Edit “{name}”",
+    "noDescription": "No description.",
+    "form": {
+      "name": "Name",
+      "href": "Address",
+      "hrefHelp": "It starts with http:// or https://.",
+      "kind": "Kind",
+      "kindHelp": "What it leads to, in one word: video, document, link.",
+      "icon": "Icon",
+      "iconHelp": "An icon’s name or an image’s address.",
+      "description": "Description",
+      "descriptionHelp": "Optional. Up to {max} characters.",
+      "add": "Save the link",
+      "save": "Save changes"
+    },
+    "done": {
+      "added": "I’ve added “{name}”.",
+      "edited": "I’ve saved the changes to “{name}”.",
+      "deleted": "I’ve deleted “{name}”."
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete “{name}”?",
+      "body": "It will no longer be among the links, and you can’t get it back.",
+      "yes": "Delete"
+    },
+    "notFound": {
+      "title": "I can’t find that link",
+      "body": "It may have been deleted, or the address is wrong.",
+      "back": "See the links",
+      "crumb": "Link"
+    }
+  },
+  "videos": {
+    "title": "Videos",
+    "new": "Add a video",
+    "loading": "Loading the videos…",
+    "loadError": "I couldn’t load the videos.",
+    "moreError": "I couldn’t load more videos.",
+    "empty": {
+      "title": "No videos yet",
+      "body": "Each video tells one place of the village. Add the first one."
+    },
+    "withQr": "Has a QR",
+    "withoutQr": "No QR",
+    "created": "Added on {date}",
+    "updated": "Changed on {date}",
+    "details": "Details",
+    "edit": "Edit",
+    "editTitle": "Edit “{title}”",
+    "form": {
+      "title": "Title",
+      "titleHelp": "Up to {max} characters.",
+      "description": "Description",
+      "addressHelp": "Addresses start with http:// or https://.",
+      "imageUrl": "Image",
+      "videoUrl": "Video",
+      "downloadUrl": "Download link",
+      "postUrl": "Blog post",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudeRequired": "Enter the latitude.",
+      "longitudeRequired": "Enter the longitude.",
+      "qrCode": "QR code",
+      "qrCodeHelp": "Optional: leave it empty if the place has no panel yet. Unaccented letters, numbers, hyphens and underscores.",
+      "add": "Save the video",
+      "save": "Save changes"
+    },
+    "newCode": {
+      "title": "Change the QR code?",
+      "warning": "Panels already printed with the code “{code}” will stop leading to this video: they will open the blog’s front page.",
+      "yes": "Change the code"
+    },
+    "qr": {
+      "title": "QR code",
+      "image": "QR code of “{title}”",
+      "help": "This is the address on its panel. Open it to try where it leads.",
+      "svg": "Download SVG",
+      "png": "Download PNG",
+      "pngFailed": "I couldn’t make the PNG. Download the SVG.",
+      "none": "This video has no code, so there is no QR to draw or download. Edit it to add the code of its panel."
+    },
+    "links": {
+      "title": "Links of this video",
+      "new": "Add a link",
+      "add": "Save the link",
+      "save": "Save changes",
+      "empty": "This video has no links of its own.",
+      "editOne": "Edit “{name}”",
+      "deleteOne": "Delete “{name}”",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteBody": "It will no longer be on this video, and you can’t get it back.",
+      "done": {
+        "added": "I’ve added “{name}”.",
+        "edited": "I’ve saved the changes to “{name}”.",
+        "deleted": "I’ve deleted “{name}”."
+      }
+    },
+    "done": {
+      "added": "I’ve added “{title}”.",
+      "edited": "I’ve saved the changes to “{title}”.",
+      "deleted": "I’ve deleted “{title}”."
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete “{title}”?",
+      "body": "Its links and comments are deleted too, and none of it can be recovered.",
+      "qr": "Its QR will lead to the blog’s front page.",
+      "yes": "Delete"
+    },
+    "notFound": {
+      "title": "I can’t find that video",
+      "body": "It may have been deleted, or the address is wrong.",
+      "back": "See the videos",
+      "crumb": "Video"
+    }
+  },
+  "comments": {
+    "title": "Comments",
+    "loading": "Loading the comments…",
+    "loadError": "I couldn’t load the comments.",
+    "moreError": "I couldn’t load more comments.",
+    "empty": {
+      "title": "No comments yet",
+      "body": "When someone writes about a video, it will show up here for you to review."
+    },
+    "filter": {
+      "label": "Show",
+      "any": "Any state",
+      "pending": "Waiting for review",
+      "approved": "Published",
+      "clear": "Clear the filter"
+    },
+    "none": {
+      "pending": {
+        "title": "Nothing to review",
+        "body": "When a comment arrives, it will show up here."
+      },
+      "approved": {
+        "title": "No published comments",
+        "body": "The ones you publish will show up here."
+      }
+    },
+    "states": {
+      "pending": "Pending",
+      "approved": "Published"
+    },
+    "videoGone": "Deleted video",
+    "approve": "Publish",
+    "unapprove": "Hide",
+    "approveOne": "Publish the comment by {name}",
+    "unapproveOne": "Hide the comment by {name}",
+    "done": {
+      "approved": "I’ve published the comment by {name}.",
+      "unapproved": "I’ve hidden the comment by {name}.",
+      "deleted": "I’ve deleted the comment by {name}."
+    },
+    "delete": {
+      "action": "Delete",
+      "one": "Delete the comment by {name}",
+      "title": "Delete the comment by {name}?",
+      "body": "You can’t get it back.",
+      "yes": "Delete"
+    },
+    "pending": {
+      "title": "Comments to review",
+      "count": "{count, plural, =0 {You have no comments to review.} one {You have # comment to review.} other {You have # comments to review.}}",
+      "more": "You have more than {count} comments to review.",
+      "review": "Review the comments"
+    }
   }
 }

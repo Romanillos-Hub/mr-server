@@ -38,6 +38,11 @@ export interface SessionUser {
 
 export type SessionState = { status: "anonymous" } | { status: "authenticated"; user: SessionUser };
 
+/** Whether the screens of the administration are for this session. The API decides again on each request. */
+export function isAdmin(state: SessionState): boolean {
+  return state.status === "authenticated" && state.user.roles.includes("admin");
+}
+
 /** Why the last session ended, for the login screen to explain. */
 export type EndReason = "logout" | "expired" | null;
 

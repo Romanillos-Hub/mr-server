@@ -13,29 +13,43 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppCommentsRouteRouteImport } from './routes/app/comments/route'
 import { Route as AppFilesRouteRouteImport } from './routes/app/files/route'
+import { Route as AppLinksRouteRouteImport } from './routes/app/links/route'
 import { Route as AppNotesRouteRouteImport } from './routes/app/notes/route'
 import { Route as AppOrganizationsRouteRouteImport } from './routes/app/organizations/route'
 import { Route as AppSignUpsRouteImport } from './routes/app/sign-ups'
+import { Route as AppVideosRouteRouteImport } from './routes/app/videos/route'
 import { Route as AppActivitiesIdRouteRouteImport } from './routes/app/activities/$id/route'
+import { Route as AppCommentsIndexRouteImport } from './routes/app/comments/index'
 import { Route as AppFilesIndexRouteImport } from './routes/app/files/index'
 import { Route as AppFilesIdRouteRouteImport } from './routes/app/files/$id/route'
 import { Route as AppFilesNewRouteImport } from './routes/app/files/new'
+import { Route as AppLinksIndexRouteImport } from './routes/app/links/index'
+import { Route as AppLinksIdRouteRouteImport } from './routes/app/links/$id/route'
+import { Route as AppLinksNewRouteImport } from './routes/app/links/new'
 import { Route as AppNotesIndexRouteImport } from './routes/app/notes/index'
 import { Route as AppNotesIdRouteRouteImport } from './routes/app/notes/$id/route'
 import { Route as AppNotesNewRouteImport } from './routes/app/notes/new'
 import { Route as AppOrganizationsIndexRouteImport } from './routes/app/organizations/index'
 import { Route as AppOrganizationsIdRouteRouteImport } from './routes/app/organizations/$id/route'
 import { Route as AppOrganizationsNewRouteImport } from './routes/app/organizations/new'
+import { Route as AppVideosIndexRouteImport } from './routes/app/videos/index'
+import { Route as AppVideosIdRouteRouteImport } from './routes/app/videos/$id/route'
+import { Route as AppVideosNewRouteImport } from './routes/app/videos/new'
 import { Route as AppActivitiesIdIndexRouteImport } from './routes/app/activities/$id/index'
 import { Route as AppActivitiesIdEditRouteImport } from './routes/app/activities/$id/edit'
 import { Route as AppFilesIdIndexRouteImport } from './routes/app/files/$id/index'
 import { Route as AppFilesIdReplaceRouteImport } from './routes/app/files/$id/replace'
+import { Route as AppLinksIdIndexRouteImport } from './routes/app/links/$id/index'
+import { Route as AppLinksIdEditRouteImport } from './routes/app/links/$id/edit'
 import { Route as AppNotesIdIndexRouteImport } from './routes/app/notes/$id/index'
 import { Route as AppNotesIdEditRouteImport } from './routes/app/notes/$id/edit'
 import { Route as AppOrganizationsIdIndexRouteImport } from './routes/app/organizations/$id/index'
 import { Route as AppOrganizationsIdEditRouteImport } from './routes/app/organizations/$id/edit'
 import { Route as AppOrganizationsIdMembersRouteImport } from './routes/app/organizations/$id/members'
+import { Route as AppVideosIdIndexRouteImport } from './routes/app/videos/$id/index'
+import { Route as AppVideosIdEditRouteImport } from './routes/app/videos/$id/edit'
 import { Route as AppOrganizationsIdActivitiesNewRouteImport } from './routes/app/organizations/$id/activities/new'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,9 +72,19 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCommentsRouteRoute = AppCommentsRouteRouteImport.update({
+  id: '/comments',
+  path: '/comments',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFilesRouteRoute = AppFilesRouteRouteImport.update({
   id: '/files',
   path: '/files',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLinksRouteRoute = AppLinksRouteRouteImport.update({
+  id: '/links',
+  path: '/links',
   getParentRoute: () => AppRoute,
 } as any)
 const AppNotesRouteRoute = AppNotesRouteRouteImport.update({
@@ -78,10 +102,20 @@ const AppSignUpsRoute = AppSignUpsRouteImport.update({
   path: '/sign-ups',
   getParentRoute: () => AppRoute,
 } as any)
+const AppVideosRouteRoute = AppVideosRouteRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppActivitiesIdRouteRoute = AppActivitiesIdRouteRouteImport.update({
   id: '/activities/$id',
   path: '/activities/$id',
   getParentRoute: () => AppRoute,
+} as any)
+const AppCommentsIndexRoute = AppCommentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppCommentsRouteRoute,
 } as any)
 const AppFilesIndexRoute = AppFilesIndexRouteImport.update({
   id: '/',
@@ -97,6 +131,21 @@ const AppFilesNewRoute = AppFilesNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => AppFilesRouteRoute,
+} as any)
+const AppLinksIndexRoute = AppLinksIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppLinksRouteRoute,
+} as any)
+const AppLinksIdRouteRoute = AppLinksIdRouteRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppLinksRouteRoute,
+} as any)
+const AppLinksNewRoute = AppLinksNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppLinksRouteRoute,
 } as any)
 const AppNotesIndexRoute = AppNotesIndexRouteImport.update({
   id: '/',
@@ -128,6 +177,21 @@ const AppOrganizationsNewRoute = AppOrganizationsNewRouteImport.update({
   path: '/new',
   getParentRoute: () => AppOrganizationsRouteRoute,
 } as any)
+const AppVideosIndexRoute = AppVideosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppVideosRouteRoute,
+} as any)
+const AppVideosIdRouteRoute = AppVideosIdRouteRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppVideosRouteRoute,
+} as any)
+const AppVideosNewRoute = AppVideosNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppVideosRouteRoute,
+} as any)
 const AppActivitiesIdIndexRoute = AppActivitiesIdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -147,6 +211,16 @@ const AppFilesIdReplaceRoute = AppFilesIdReplaceRouteImport.update({
   id: '/replace',
   path: '/replace',
   getParentRoute: () => AppFilesIdRouteRoute,
+} as any)
+const AppLinksIdIndexRoute = AppLinksIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppLinksIdRouteRoute,
+} as any)
+const AppLinksIdEditRoute = AppLinksIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AppLinksIdRouteRoute,
 } as any)
 const AppNotesIdIndexRoute = AppNotesIdIndexRouteImport.update({
   id: '/',
@@ -174,6 +248,16 @@ const AppOrganizationsIdMembersRoute =
     path: '/members',
     getParentRoute: () => AppOrganizationsIdRouteRoute,
   } as any)
+const AppVideosIdIndexRoute = AppVideosIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppVideosIdRouteRoute,
+} as any)
+const AppVideosIdEditRoute = AppVideosIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AppVideosIdRouteRoute,
+} as any)
 const AppOrganizationsIdActivitiesNewRoute =
   AppOrganizationsIdActivitiesNewRouteImport.update({
     id: '/activities/new',
@@ -185,30 +269,44 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/comments': typeof AppCommentsRouteRouteWithChildren
   '/app/files': typeof AppFilesRouteRouteWithChildren
+  '/app/links': typeof AppLinksRouteRouteWithChildren
   '/app/notes': typeof AppNotesRouteRouteWithChildren
   '/app/organizations': typeof AppOrganizationsRouteRouteWithChildren
+  '/app/videos': typeof AppVideosRouteRouteWithChildren
   '/app/sign-ups': typeof AppSignUpsRoute
   '/app/': typeof AppIndexRoute
   '/app/activities/$id': typeof AppActivitiesIdRouteRouteWithChildren
   '/app/files/$id': typeof AppFilesIdRouteRouteWithChildren
+  '/app/links/$id': typeof AppLinksIdRouteRouteWithChildren
   '/app/notes/$id': typeof AppNotesIdRouteRouteWithChildren
   '/app/organizations/$id': typeof AppOrganizationsIdRouteRouteWithChildren
+  '/app/videos/$id': typeof AppVideosIdRouteRouteWithChildren
   '/app/files/new': typeof AppFilesNewRoute
+  '/app/links/new': typeof AppLinksNewRoute
   '/app/notes/new': typeof AppNotesNewRoute
   '/app/organizations/new': typeof AppOrganizationsNewRoute
+  '/app/videos/new': typeof AppVideosNewRoute
+  '/app/comments/': typeof AppCommentsIndexRoute
   '/app/files/': typeof AppFilesIndexRoute
+  '/app/links/': typeof AppLinksIndexRoute
   '/app/notes/': typeof AppNotesIndexRoute
   '/app/organizations/': typeof AppOrganizationsIndexRoute
+  '/app/videos/': typeof AppVideosIndexRoute
   '/app/activities/$id/edit': typeof AppActivitiesIdEditRoute
   '/app/files/$id/replace': typeof AppFilesIdReplaceRoute
+  '/app/links/$id/edit': typeof AppLinksIdEditRoute
   '/app/notes/$id/edit': typeof AppNotesIdEditRoute
   '/app/organizations/$id/edit': typeof AppOrganizationsIdEditRoute
   '/app/organizations/$id/members': typeof AppOrganizationsIdMembersRoute
+  '/app/videos/$id/edit': typeof AppVideosIdEditRoute
   '/app/activities/$id/': typeof AppActivitiesIdIndexRoute
   '/app/files/$id/': typeof AppFilesIdIndexRoute
+  '/app/links/$id/': typeof AppLinksIdIndexRoute
   '/app/notes/$id/': typeof AppNotesIdIndexRoute
   '/app/organizations/$id/': typeof AppOrganizationsIdIndexRoute
+  '/app/videos/$id/': typeof AppVideosIdIndexRoute
   '/app/organizations/$id/activities/new': typeof AppOrganizationsIdActivitiesNewRoute
 }
 export interface FileRoutesByTo {
@@ -217,20 +315,29 @@ export interface FileRoutesByTo {
   '/app/sign-ups': typeof AppSignUpsRoute
   '/app': typeof AppIndexRoute
   '/app/files/new': typeof AppFilesNewRoute
+  '/app/links/new': typeof AppLinksNewRoute
   '/app/notes/new': typeof AppNotesNewRoute
   '/app/organizations/new': typeof AppOrganizationsNewRoute
+  '/app/videos/new': typeof AppVideosNewRoute
+  '/app/comments': typeof AppCommentsIndexRoute
   '/app/files': typeof AppFilesIndexRoute
+  '/app/links': typeof AppLinksIndexRoute
   '/app/notes': typeof AppNotesIndexRoute
   '/app/organizations': typeof AppOrganizationsIndexRoute
+  '/app/videos': typeof AppVideosIndexRoute
   '/app/activities/$id/edit': typeof AppActivitiesIdEditRoute
   '/app/files/$id/replace': typeof AppFilesIdReplaceRoute
+  '/app/links/$id/edit': typeof AppLinksIdEditRoute
   '/app/notes/$id/edit': typeof AppNotesIdEditRoute
   '/app/organizations/$id/edit': typeof AppOrganizationsIdEditRoute
   '/app/organizations/$id/members': typeof AppOrganizationsIdMembersRoute
+  '/app/videos/$id/edit': typeof AppVideosIdEditRoute
   '/app/activities/$id': typeof AppActivitiesIdIndexRoute
   '/app/files/$id': typeof AppFilesIdIndexRoute
+  '/app/links/$id': typeof AppLinksIdIndexRoute
   '/app/notes/$id': typeof AppNotesIdIndexRoute
   '/app/organizations/$id': typeof AppOrganizationsIdIndexRoute
+  '/app/videos/$id': typeof AppVideosIdIndexRoute
   '/app/organizations/$id/activities/new': typeof AppOrganizationsIdActivitiesNewRoute
 }
 export interface FileRoutesById {
@@ -238,30 +345,44 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/comments': typeof AppCommentsRouteRouteWithChildren
   '/app/files': typeof AppFilesRouteRouteWithChildren
+  '/app/links': typeof AppLinksRouteRouteWithChildren
   '/app/notes': typeof AppNotesRouteRouteWithChildren
   '/app/organizations': typeof AppOrganizationsRouteRouteWithChildren
+  '/app/videos': typeof AppVideosRouteRouteWithChildren
   '/app/sign-ups': typeof AppSignUpsRoute
   '/app/': typeof AppIndexRoute
   '/app/activities/$id': typeof AppActivitiesIdRouteRouteWithChildren
   '/app/files/$id': typeof AppFilesIdRouteRouteWithChildren
+  '/app/links/$id': typeof AppLinksIdRouteRouteWithChildren
   '/app/notes/$id': typeof AppNotesIdRouteRouteWithChildren
   '/app/organizations/$id': typeof AppOrganizationsIdRouteRouteWithChildren
+  '/app/videos/$id': typeof AppVideosIdRouteRouteWithChildren
   '/app/files/new': typeof AppFilesNewRoute
+  '/app/links/new': typeof AppLinksNewRoute
   '/app/notes/new': typeof AppNotesNewRoute
   '/app/organizations/new': typeof AppOrganizationsNewRoute
+  '/app/videos/new': typeof AppVideosNewRoute
+  '/app/comments/': typeof AppCommentsIndexRoute
   '/app/files/': typeof AppFilesIndexRoute
+  '/app/links/': typeof AppLinksIndexRoute
   '/app/notes/': typeof AppNotesIndexRoute
   '/app/organizations/': typeof AppOrganizationsIndexRoute
+  '/app/videos/': typeof AppVideosIndexRoute
   '/app/activities/$id/edit': typeof AppActivitiesIdEditRoute
   '/app/files/$id/replace': typeof AppFilesIdReplaceRoute
+  '/app/links/$id/edit': typeof AppLinksIdEditRoute
   '/app/notes/$id/edit': typeof AppNotesIdEditRoute
   '/app/organizations/$id/edit': typeof AppOrganizationsIdEditRoute
   '/app/organizations/$id/members': typeof AppOrganizationsIdMembersRoute
+  '/app/videos/$id/edit': typeof AppVideosIdEditRoute
   '/app/activities/$id/': typeof AppActivitiesIdIndexRoute
   '/app/files/$id/': typeof AppFilesIdIndexRoute
+  '/app/links/$id/': typeof AppLinksIdIndexRoute
   '/app/notes/$id/': typeof AppNotesIdIndexRoute
   '/app/organizations/$id/': typeof AppOrganizationsIdIndexRoute
+  '/app/videos/$id/': typeof AppVideosIdIndexRoute
   '/app/organizations/$id/activities/new': typeof AppOrganizationsIdActivitiesNewRoute
 }
 export interface FileRouteTypes {
@@ -270,30 +391,44 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/login'
+    | '/app/comments'
     | '/app/files'
+    | '/app/links'
     | '/app/notes'
     | '/app/organizations'
+    | '/app/videos'
     | '/app/sign-ups'
     | '/app/'
     | '/app/activities/$id'
     | '/app/files/$id'
+    | '/app/links/$id'
     | '/app/notes/$id'
     | '/app/organizations/$id'
+    | '/app/videos/$id'
     | '/app/files/new'
+    | '/app/links/new'
     | '/app/notes/new'
     | '/app/organizations/new'
+    | '/app/videos/new'
+    | '/app/comments/'
     | '/app/files/'
+    | '/app/links/'
     | '/app/notes/'
     | '/app/organizations/'
+    | '/app/videos/'
     | '/app/activities/$id/edit'
     | '/app/files/$id/replace'
+    | '/app/links/$id/edit'
     | '/app/notes/$id/edit'
     | '/app/organizations/$id/edit'
     | '/app/organizations/$id/members'
+    | '/app/videos/$id/edit'
     | '/app/activities/$id/'
     | '/app/files/$id/'
+    | '/app/links/$id/'
     | '/app/notes/$id/'
     | '/app/organizations/$id/'
+    | '/app/videos/$id/'
     | '/app/organizations/$id/activities/new'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -302,50 +437,73 @@ export interface FileRouteTypes {
     | '/app/sign-ups'
     | '/app'
     | '/app/files/new'
+    | '/app/links/new'
     | '/app/notes/new'
     | '/app/organizations/new'
+    | '/app/videos/new'
+    | '/app/comments'
     | '/app/files'
+    | '/app/links'
     | '/app/notes'
     | '/app/organizations'
+    | '/app/videos'
     | '/app/activities/$id/edit'
     | '/app/files/$id/replace'
+    | '/app/links/$id/edit'
     | '/app/notes/$id/edit'
     | '/app/organizations/$id/edit'
     | '/app/organizations/$id/members'
+    | '/app/videos/$id/edit'
     | '/app/activities/$id'
     | '/app/files/$id'
+    | '/app/links/$id'
     | '/app/notes/$id'
     | '/app/organizations/$id'
+    | '/app/videos/$id'
     | '/app/organizations/$id/activities/new'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/login'
+    | '/app/comments'
     | '/app/files'
+    | '/app/links'
     | '/app/notes'
     | '/app/organizations'
+    | '/app/videos'
     | '/app/sign-ups'
     | '/app/'
     | '/app/activities/$id'
     | '/app/files/$id'
+    | '/app/links/$id'
     | '/app/notes/$id'
     | '/app/organizations/$id'
+    | '/app/videos/$id'
     | '/app/files/new'
+    | '/app/links/new'
     | '/app/notes/new'
     | '/app/organizations/new'
+    | '/app/videos/new'
+    | '/app/comments/'
     | '/app/files/'
+    | '/app/links/'
     | '/app/notes/'
     | '/app/organizations/'
+    | '/app/videos/'
     | '/app/activities/$id/edit'
     | '/app/files/$id/replace'
+    | '/app/links/$id/edit'
     | '/app/notes/$id/edit'
     | '/app/organizations/$id/edit'
     | '/app/organizations/$id/members'
+    | '/app/videos/$id/edit'
     | '/app/activities/$id/'
     | '/app/files/$id/'
+    | '/app/links/$id/'
     | '/app/notes/$id/'
     | '/app/organizations/$id/'
+    | '/app/videos/$id/'
     | '/app/organizations/$id/activities/new'
   fileRoutesById: FileRoutesById
 }
@@ -385,11 +543,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/comments': {
+      id: '/app/comments'
+      path: '/comments'
+      fullPath: '/app/comments'
+      preLoaderRoute: typeof AppCommentsRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/files': {
       id: '/app/files'
       path: '/files'
       fullPath: '/app/files'
       preLoaderRoute: typeof AppFilesRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/links': {
+      id: '/app/links'
+      path: '/links'
+      fullPath: '/app/links'
+      preLoaderRoute: typeof AppLinksRouteRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/notes': {
@@ -413,12 +585,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSignUpsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/videos': {
+      id: '/app/videos'
+      path: '/videos'
+      fullPath: '/app/videos'
+      preLoaderRoute: typeof AppVideosRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/activities/$id': {
       id: '/app/activities/$id'
       path: '/activities/$id'
       fullPath: '/app/activities/$id'
       preLoaderRoute: typeof AppActivitiesIdRouteRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/app/comments/': {
+      id: '/app/comments/'
+      path: '/'
+      fullPath: '/app/comments/'
+      preLoaderRoute: typeof AppCommentsIndexRouteImport
+      parentRoute: typeof AppCommentsRouteRoute
     }
     '/app/files/': {
       id: '/app/files/'
@@ -440,6 +626,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/files/new'
       preLoaderRoute: typeof AppFilesNewRouteImport
       parentRoute: typeof AppFilesRouteRoute
+    }
+    '/app/links/': {
+      id: '/app/links/'
+      path: '/'
+      fullPath: '/app/links/'
+      preLoaderRoute: typeof AppLinksIndexRouteImport
+      parentRoute: typeof AppLinksRouteRoute
+    }
+    '/app/links/$id': {
+      id: '/app/links/$id'
+      path: '/$id'
+      fullPath: '/app/links/$id'
+      preLoaderRoute: typeof AppLinksIdRouteRouteImport
+      parentRoute: typeof AppLinksRouteRoute
+    }
+    '/app/links/new': {
+      id: '/app/links/new'
+      path: '/new'
+      fullPath: '/app/links/new'
+      preLoaderRoute: typeof AppLinksNewRouteImport
+      parentRoute: typeof AppLinksRouteRoute
     }
     '/app/notes/': {
       id: '/app/notes/'
@@ -483,6 +690,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOrganizationsNewRouteImport
       parentRoute: typeof AppOrganizationsRouteRoute
     }
+    '/app/videos/': {
+      id: '/app/videos/'
+      path: '/'
+      fullPath: '/app/videos/'
+      preLoaderRoute: typeof AppVideosIndexRouteImport
+      parentRoute: typeof AppVideosRouteRoute
+    }
+    '/app/videos/$id': {
+      id: '/app/videos/$id'
+      path: '/$id'
+      fullPath: '/app/videos/$id'
+      preLoaderRoute: typeof AppVideosIdRouteRouteImport
+      parentRoute: typeof AppVideosRouteRoute
+    }
+    '/app/videos/new': {
+      id: '/app/videos/new'
+      path: '/new'
+      fullPath: '/app/videos/new'
+      preLoaderRoute: typeof AppVideosNewRouteImport
+      parentRoute: typeof AppVideosRouteRoute
+    }
     '/app/activities/$id/': {
       id: '/app/activities/$id/'
       path: '/'
@@ -510,6 +738,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/files/$id/replace'
       preLoaderRoute: typeof AppFilesIdReplaceRouteImport
       parentRoute: typeof AppFilesIdRouteRoute
+    }
+    '/app/links/$id/': {
+      id: '/app/links/$id/'
+      path: '/'
+      fullPath: '/app/links/$id/'
+      preLoaderRoute: typeof AppLinksIdIndexRouteImport
+      parentRoute: typeof AppLinksIdRouteRoute
+    }
+    '/app/links/$id/edit': {
+      id: '/app/links/$id/edit'
+      path: '/edit'
+      fullPath: '/app/links/$id/edit'
+      preLoaderRoute: typeof AppLinksIdEditRouteImport
+      parentRoute: typeof AppLinksIdRouteRoute
     }
     '/app/notes/$id/': {
       id: '/app/notes/$id/'
@@ -546,6 +788,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOrganizationsIdMembersRouteImport
       parentRoute: typeof AppOrganizationsIdRouteRoute
     }
+    '/app/videos/$id/': {
+      id: '/app/videos/$id/'
+      path: '/'
+      fullPath: '/app/videos/$id/'
+      preLoaderRoute: typeof AppVideosIdIndexRouteImport
+      parentRoute: typeof AppVideosIdRouteRoute
+    }
+    '/app/videos/$id/edit': {
+      id: '/app/videos/$id/edit'
+      path: '/edit'
+      fullPath: '/app/videos/$id/edit'
+      preLoaderRoute: typeof AppVideosIdEditRouteImport
+      parentRoute: typeof AppVideosIdRouteRoute
+    }
     '/app/organizations/$id/activities/new': {
       id: '/app/organizations/$id/activities/new'
       path: '/activities/new'
@@ -555,6 +811,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AppCommentsRouteRouteChildren {
+  AppCommentsIndexRoute: typeof AppCommentsIndexRoute
+}
+
+const AppCommentsRouteRouteChildren: AppCommentsRouteRouteChildren = {
+  AppCommentsIndexRoute: AppCommentsIndexRoute,
+}
+
+const AppCommentsRouteRouteWithChildren =
+  AppCommentsRouteRoute._addFileChildren(AppCommentsRouteRouteChildren)
 
 interface AppFilesIdRouteRouteChildren {
   AppFilesIdReplaceRoute: typeof AppFilesIdReplaceRoute
@@ -584,6 +851,36 @@ const AppFilesRouteRouteChildren: AppFilesRouteRouteChildren = {
 
 const AppFilesRouteRouteWithChildren = AppFilesRouteRoute._addFileChildren(
   AppFilesRouteRouteChildren,
+)
+
+interface AppLinksIdRouteRouteChildren {
+  AppLinksIdEditRoute: typeof AppLinksIdEditRoute
+  AppLinksIdIndexRoute: typeof AppLinksIdIndexRoute
+}
+
+const AppLinksIdRouteRouteChildren: AppLinksIdRouteRouteChildren = {
+  AppLinksIdEditRoute: AppLinksIdEditRoute,
+  AppLinksIdIndexRoute: AppLinksIdIndexRoute,
+}
+
+const AppLinksIdRouteRouteWithChildren = AppLinksIdRouteRoute._addFileChildren(
+  AppLinksIdRouteRouteChildren,
+)
+
+interface AppLinksRouteRouteChildren {
+  AppLinksIdRouteRoute: typeof AppLinksIdRouteRouteWithChildren
+  AppLinksNewRoute: typeof AppLinksNewRoute
+  AppLinksIndexRoute: typeof AppLinksIndexRoute
+}
+
+const AppLinksRouteRouteChildren: AppLinksRouteRouteChildren = {
+  AppLinksIdRouteRoute: AppLinksIdRouteRouteWithChildren,
+  AppLinksNewRoute: AppLinksNewRoute,
+  AppLinksIndexRoute: AppLinksIndexRoute,
+}
+
+const AppLinksRouteRouteWithChildren = AppLinksRouteRoute._addFileChildren(
+  AppLinksRouteRouteChildren,
 )
 
 interface AppNotesIdRouteRouteChildren {
@@ -653,6 +950,35 @@ const AppOrganizationsRouteRouteWithChildren =
     AppOrganizationsRouteRouteChildren,
   )
 
+interface AppVideosIdRouteRouteChildren {
+  AppVideosIdEditRoute: typeof AppVideosIdEditRoute
+  AppVideosIdIndexRoute: typeof AppVideosIdIndexRoute
+}
+
+const AppVideosIdRouteRouteChildren: AppVideosIdRouteRouteChildren = {
+  AppVideosIdEditRoute: AppVideosIdEditRoute,
+  AppVideosIdIndexRoute: AppVideosIdIndexRoute,
+}
+
+const AppVideosIdRouteRouteWithChildren =
+  AppVideosIdRouteRoute._addFileChildren(AppVideosIdRouteRouteChildren)
+
+interface AppVideosRouteRouteChildren {
+  AppVideosIdRouteRoute: typeof AppVideosIdRouteRouteWithChildren
+  AppVideosNewRoute: typeof AppVideosNewRoute
+  AppVideosIndexRoute: typeof AppVideosIndexRoute
+}
+
+const AppVideosRouteRouteChildren: AppVideosRouteRouteChildren = {
+  AppVideosIdRouteRoute: AppVideosIdRouteRouteWithChildren,
+  AppVideosNewRoute: AppVideosNewRoute,
+  AppVideosIndexRoute: AppVideosIndexRoute,
+}
+
+const AppVideosRouteRouteWithChildren = AppVideosRouteRoute._addFileChildren(
+  AppVideosRouteRouteChildren,
+)
+
 interface AppActivitiesIdRouteRouteChildren {
   AppActivitiesIdEditRoute: typeof AppActivitiesIdEditRoute
   AppActivitiesIdIndexRoute: typeof AppActivitiesIdIndexRoute
@@ -667,18 +993,24 @@ const AppActivitiesIdRouteRouteWithChildren =
   AppActivitiesIdRouteRoute._addFileChildren(AppActivitiesIdRouteRouteChildren)
 
 interface AppRouteChildren {
+  AppCommentsRouteRoute: typeof AppCommentsRouteRouteWithChildren
   AppFilesRouteRoute: typeof AppFilesRouteRouteWithChildren
+  AppLinksRouteRoute: typeof AppLinksRouteRouteWithChildren
   AppNotesRouteRoute: typeof AppNotesRouteRouteWithChildren
   AppOrganizationsRouteRoute: typeof AppOrganizationsRouteRouteWithChildren
+  AppVideosRouteRoute: typeof AppVideosRouteRouteWithChildren
   AppSignUpsRoute: typeof AppSignUpsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppActivitiesIdRouteRoute: typeof AppActivitiesIdRouteRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppCommentsRouteRoute: AppCommentsRouteRouteWithChildren,
   AppFilesRouteRoute: AppFilesRouteRouteWithChildren,
+  AppLinksRouteRoute: AppLinksRouteRouteWithChildren,
   AppNotesRouteRoute: AppNotesRouteRouteWithChildren,
   AppOrganizationsRouteRoute: AppOrganizationsRouteRouteWithChildren,
+  AppVideosRouteRoute: AppVideosRouteRouteWithChildren,
   AppSignUpsRoute: AppSignUpsRoute,
   AppIndexRoute: AppIndexRoute,
   AppActivitiesIdRouteRoute: AppActivitiesIdRouteRouteWithChildren,

@@ -20,6 +20,21 @@ test("an empty product says what will appear and offers the first action", async
   await expect(page.getByRole("link", { name: /La primera/ })).toBeVisible();
 });
 
+// scenario: ver-los-comentarios-pendientes / Sin pendientes, se me dice
+test("with nothing written yet, videos, links and comments say what will appear", async ({ page }) => {
+  await signIn(page);
+  await expect(page.getByText("No tienes comentarios por revisar.")).toBeVisible();
+  await page.goto("/app/videos");
+  await expect(page.getByText("Aún no hay vídeos")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Añadir un vídeo" })).toBeVisible();
+  await page.goto("/app/links");
+  await expect(page.getByText("Aún no hay enlaces")).toBeVisible();
+  await page.goto("/app/comments");
+  await expect(page.getByText("Aún no hay comentarios")).toBeVisible();
+  await page.getByLabel("Mostrar").selectOption("Pendientes de revisar");
+  await expect(page.getByText("No hay nada por revisar")).toBeVisible();
+});
+
 test.describe("a list longer than a page", () => {
   test.use({ expectedErrors: [/ERR_CONNECTION_REFUSED/] });
 
