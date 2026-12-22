@@ -1,13 +1,20 @@
 //! The addresses outside `/api` that must never change. The recorded answers
 //! of the API they come from are checked in the service crate.
-use app::command::{AddLink, AddVideo};
+use std::sync::Arc;
+
+use app::{
+    command::{AddLink, AddVideo},
+    io::VideoView,
+    query::{CreationSort, VideoReadModel},
+};
 use axum::http::{Method, header::CACHE_CONTROL};
+use common::paginate::{Page, SortedCursor, SortedRequest};
 use domain::{
     Actor, Role, UserId, WebAddress,
     link::{LinkContent, LinkIcon, LinkId, LinkKind, LinkName},
     video::{
-        Latitude, Longitude, Position, QrCode, VideoContent, VideoDescription, VideoId, VideoLinks,
-        VideoTitle,
+        Latitude, Longitude, Position, QrCode, VideoContent, VideoDescription, VideoError, VideoId,
+        VideoLinks, VideoTitle,
     },
 };
 use serde_json::json;
@@ -44,12 +51,58 @@ async fn a_panel_leads_to_its_post_and_an_unknown_one_to_the_blog() {
     }
     for unknown in ["no-existe", "CODIGO-LAVADERO", "pe%C3%B1a", "%FF", "a%2Fb"] {
         let path = format!("/siempre-abierto/video/qr/{unknown}");
-        assert_eq!(
-            v.get(ANYONE, &path).await.leads_to(),
-            (307, BLOG),
-            "{unknown}"
-        );
+        let answer = v.get(ANYONE, &path).await;
+        assert_eq!(answer.leads_to(), (307, BLOG), "{unknown}");
+        assert_eq!(answer.headers[CACHE_CONTROL], "no-store");
     }
+}
+
+#[tokio::test]
+async fn a_slash_behind_a_panels_address_changes_nothing() {
+    let v = Village::new().await;
+    lavadero(&v).await;
+    for path in [PANEL, APP, "/siempre-abierto/video/qr/no-existe"] {
+        let (without, with) = (
+            v.get(ANYONE, path).await,
+            v.get(ANYONE, &format!("{path}/?utm_source=panel")).await,
+        );
+        assert_eq!(with.status, 307, "{path}/");
+        assert_eq!(with.leads_to(), without.leads_to(), "{path}/");
+        assert_eq!(with.headers[CACHE_CONTROL], "no-store");
+    }
+    let v = v.get(ANYONE, "/siempre-abierto/app/qr/otro/").await;
+    assert_eq!(v.status, 404);
+}
+
+/// Where the database is not there.
+struct NoDatabase;
+
+#[async_trait::async_trait]
+impl VideoReadModel for NoDatabase {
+    async fn by_qr_code(&self, _: &QrCode) -> Result<Option<VideoView>, VideoError> {
+        Err(VideoError::infra("connection refused"))
+    }
+    async fn list(
+        &self,
+        _: &SortedRequest<CreationSort>,
+    ) -> Result<Page<VideoView, SortedCursor>, VideoError> {
+        Err(VideoError::infra("connection refused"))
+    }
+    async fn by_id(&self, _: VideoId) -> Result<VideoView, VideoError> {
+        Err(VideoError::infra("connection refused"))
+    }
+    async fn by_ids(&self, _: &[VideoId]) -> Result<Vec<VideoView>, VideoError> {
+        Err(VideoError::infra("connection refused"))
+    }
+}
+
+#[tokio::test]
+async fn a_panel_leads_to_the_blog_when_the_database_fails_and_nobody_keeps_it() {
+    let v = Village::reading_videos_from(Arc::new(NoDatabase)).await;
+    let answer = v.get(ANYONE, PANEL).await;
+    assert_eq!(answer.leads_to(), (307, BLOG));
+    assert_eq!(answer.headers[CACHE_CONTROL], "no-store");
+    assert_eq!(v.get(ANYONE, "/api/videos").await.status, 500);
 }
 
 // scenario: escanear-el-qr-de-un-video / Si cambia la entrada del blog, el mismo panel lleva a la nueva

@@ -41,8 +41,12 @@ pub const PREFIXES: [&str; 6] = [
 
 pub fn router(app: Arc<Application>) -> Router {
     Router::new()
+        // The panels' addresses, and the same with a slash behind: some
+        // readers and people add one, and the server before this one took it.
         .route("/siempre-abierto/video/qr/{code}", get(video_qr::handle))
+        .route("/siempre-abierto/video/qr/{code}/", get(video_qr::handle))
         .route(app_qr::PATH, get(app_qr::handle))
+        .route(&format!("{}/", app_qr::PATH), get(app_qr::handle))
         .route(
             "/.well-known/assetlinks.json",
             get(android_declaration::handle),

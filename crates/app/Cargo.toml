@@ -25,7 +25,7 @@ uuid.workspace = true
 # dev-dependency only: Cargo.toml still keeps app from using adapter.
 adapter.workspace = true
 tempfile.workspace = true
-tokio.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
 
 [lints]
 workspace = true

@@ -17,6 +17,7 @@ time.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
+async-trait.workspace = true
 serde_json.workspace = true
 uuid.workspace = true
 common = { workspace = true, features = ["http"] }

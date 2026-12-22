@@ -15,6 +15,7 @@ use adapter::{
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
     command::{CreateUser, PasswordGrant},
+    query::VideoReadModel,
     token_issuer::TokenConfig,
 };
 use axum::{
@@ -110,6 +111,19 @@ impl Village {
     /// From one address, `burst` comments at once, then one every `refill`;
     /// a `burst` of 0 is no limit.
     pub async fn with_limit(burst: i64, refill: Duration) -> Self {
+        Self::build(burst, refill, None).await
+    }
+
+    /// Where videos are read from somewhere else than they are written to.
+    pub async fn reading_videos_from(videos_read: Arc<dyn VideoReadModel>) -> Self {
+        Self::build(0, Duration::from_secs(1), Some(videos_read)).await
+    }
+
+    async fn build(
+        burst: i64,
+        refill: Duration,
+        videos_read: Option<Arc<dyn VideoReadModel>>,
+    ) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let signer =
             TokenSignerEd25519::load_or_generate(&dir.path().join("auth.key"), ISSUER, AUDIENCE)
@@ -124,7 +138,7 @@ impl Village {
         let clock = Arc::new(TestClock(AtomicI64::new(1_800_000_000)));
         let application = Arc::new(Application::new(Outputs {
             videos: videos.clone(),
-            videos_read: videos,
+            videos_read: videos_read.unwrap_or(videos),
             links: links.clone(),
             links_read: links,
             comments: comments.clone(),
