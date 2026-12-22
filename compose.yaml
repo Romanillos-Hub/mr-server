@@ -5,7 +5,6 @@
 #                           in production)
 #   http://localhost:8080   the Rust server directly (restarts on every change
 #                           to crates/, db/, site/ or Cargo.*)
-#   http://localhost:8025   Mailpit: every email the server sends lands here
 #
 # Sign in as admin@mr-server.local / mr-server-dev-password (created at start by
 # BOOTSTRAP_ADMIN_*; dev only). `docker compose down -v` starts from zero.
@@ -43,8 +42,6 @@ services:
       BOOTSTRAP_ADMIN_EMAIL: admin@mr-server.local
       BOOTSTRAP_ADMIN_PASSWORD: mr-server-dev-password
       AUTH_ISSUER: http://localhost:5173
-      SMTP_URL: smtp://mailpit:1025
-      MAIL_FROM: MiRomanillos <no-reply@mr-server.local>
       # Generous in dev: hot reload and tests log in often.
       AUTH_RATE_LIMIT_PER_MINUTE: "0"
       PUBLIC_WRITE_RATE_LIMIT_BURST: "0"
@@ -58,7 +55,6 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
-      - mailpit
       - libsql
     stop_grace_period: 20s
 
@@ -79,12 +75,6 @@ services:
       - "127.0.0.1:5173:5173"
     depends_on: [server]
 
-
-  mailpit:
-    image: axllent/mailpit:v1.27
-    ports:
-      - "127.0.0.1:8025:8025"
-
   # The libSQL server Bunny Database is built on, over HTTP like in production.
   libsql:
     image: ghcr.io/tursodatabase/libsql-server:v0.24.33
@@ -92,7 +82,6 @@ services:
       SQLD_NODE: primary
     volumes:
       - libsql-data:/var/lib/sqld
-
 
 volumes:
   cargo-registry:

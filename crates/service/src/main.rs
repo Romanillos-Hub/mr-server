@@ -4,7 +4,7 @@
 //!     event: database (runs migrations) -> outbox
 //!            dispatchers. No application, no token keys: it never reads or
 //!            writes the signing key file.
-//!     http:  database and mailer (health checks; a bad setting
+//!     http:  database (health check; a bad setting
 //!            fails the start) -> token keys -> application (+ the
 //!            bootstrap admin) -> router (the app; with `--kind site`, also
 //!            the public site, each on its own host) -> serve
@@ -17,7 +17,6 @@ mod app;
 mod config;
 mod db;
 mod event;
-mod health;
 mod http;
 #[cfg(test)]
 mod qr_baseline;

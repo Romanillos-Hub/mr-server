@@ -1,7 +1,7 @@
 //! Adapters: everything that talks to the outside world on the way OUT.
 //!
 //! Grouped by entity or third-party capability, never by backend: a folder
-//! when there are several implementations (`video/`, `mailer/`...), a single
+//! when there are several implementations (`video/`, `identity/`...), a single
 //! file when there is one (`token_signer_ed25519.rs`). File names say everything
 //! an editor tab needs, `<entity>_<tech>_<role>.rs`, and the folder module
 //! re-exports the types (`adapter::video::VideoLibsqlRepository`).
@@ -14,7 +14,6 @@
 pub mod comment; // comments: repository + read model per backend
 pub mod identity; // users + refresh tokens: one store per backend
 pub mod link; // general links: repository + read model per backend
-pub mod mailer; // outbound email: memory, log, SMTP
 pub mod password_hasher_argon2; // Argon2id
 pub mod random_bytes_os; // the OS CSPRNG
 pub mod token_signer_ed25519; // Ed25519 JWT access tokens

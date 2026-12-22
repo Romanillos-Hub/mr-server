@@ -11,7 +11,7 @@ use common::{
 use port::http::permanent_address;
 use rust_embed::RustEmbed;
 
-use crate::{db::DbHealth, health::MailerHealth};
+use crate::db::DbHealth;
 
 use crate::{config::SERVICE, service::Service};
 
@@ -47,7 +47,6 @@ pub async fn router(service: &Service) -> anyhow::Result<Router> {
         env!("CARGO_PKG_VERSION"),
         vec![
             Arc::new(DbHealth(service.db().await?.clone())), // critical
-            Arc::new(MailerHealth(service.mailer().await?.clone())),
         ],
     ));
     let operations = operations_router(service, health.clone());

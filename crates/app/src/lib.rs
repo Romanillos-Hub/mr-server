@@ -7,7 +7,6 @@
 pub mod access_token_signer;
 pub mod command;
 pub mod io;
-pub mod mailer;
 pub mod password_hasher;
 pub mod query;
 pub mod random_bytes;

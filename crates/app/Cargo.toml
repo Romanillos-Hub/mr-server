@@ -1,6 +1,6 @@
 # The use cases: one command or query per file, orchestrating the domain
 # through traits (repositories from the domain, read models declared in
-# `query`, outbound ports in `mailer`, `password_hasher`...). It
+# `query`, outbound ports in `password_hasher`, `random_bytes`...). It
 # knows no database, storage or transport. Its tests (tests/it, one file per
 # command and query) run over the memory adapters.
 [package]
@@ -15,7 +15,6 @@ domain.workspace = true
 async-trait.workspace = true
 base64.workspace = true
 sha2.workspace = true
-thiserror.workspace = true
 time.workspace = true
 tokio.workspace = true
 tracing.workspace = true

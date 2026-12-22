@@ -2,14 +2,14 @@
 //! that builds it on first use. What a unit asks for, it builds: the `event`
 //! unit asks only for the database (never the application or the token
 //! keys, so it cannot write a key file), and the `http` unit asks for
-//! everything. The getters are lazy, but `http` calls the database and
-//! mailer getters while building its health checks, so a bad `DATABASE_URL`
-//! or mail setting fails the start (fail-fast), not
+//! everything. The getters are lazy, but `http` calls the database
+//! getter while building its health check, so a bad `DATABASE_URL` fails the
+//! start (fail-fast), not
 //! the first request. Constructor injection, nothing clever: every adapter
 //! is chosen here, and nothing below knows which database is running.
 use std::sync::{Arc, Mutex};
 
-use app::{Application, mailer::Mailer};
+use app::Application;
 use common::telemetry::Telemetry;
 use tokio::sync::{Notify, OnceCell};
 
@@ -31,7 +31,6 @@ pub struct Service {
     wake: Arc<Notify>,
     db: OnceCell<Db>,
     adapters: OnceCell<Adapters>,
-    mailer: OnceCell<Arc<dyn Mailer>>,
     auth: OnceCell<Auth>,
     app: OnceCell<Arc<Application>>,
 }
@@ -46,7 +45,6 @@ impl Service {
             wake: Arc::new(Notify::new()),
             db: OnceCell::new(),
             adapters: OnceCell::new(),
-            mailer: OnceCell::new(),
             auth: OnceCell::new(),
             app: OnceCell::new(),
         }
@@ -82,18 +80,6 @@ impl Service {
     pub async fn adapters(&self) -> anyhow::Result<&Adapters> {
         self.adapters
             .get_or_try_init(|| async { Ok(Adapters::new(self.db().await?, &self.wake)) })
-            .await
-    }
-
-    pub async fn mailer(&self) -> anyhow::Result<&Arc<dyn Mailer>> {
-        self.mailer
-            .get_or_try_init(|| async {
-                crate::adapter::mailer(
-                    self.config.smtp_url.as_deref(),
-                    self.config.mail_from.as_deref(),
-                )
-                .map_err(anyhow::Error::msg)
-            })
             .await
     }
 

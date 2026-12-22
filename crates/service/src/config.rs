@@ -90,8 +90,6 @@ pub struct Config {
     /// Never set it in a deployment.
     pub test_access_token_ttl_secs: Option<i64>,
     pub default_locale: Locale,
-    pub smtp_url: Option<String>,
-    pub mail_from: Option<String>,
 }
 
 impl Config {
@@ -191,8 +189,6 @@ impl Config {
             )?,
             test_access_token_ttl_secs,
             default_locale,
-            smtp_url: get("SMTP_URL"),
-            mail_from: get("MAIL_FROM"),
         })
     }
 }
