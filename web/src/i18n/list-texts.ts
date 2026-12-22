@@ -1,9 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 /** The sentences of a `PagedList`: the shared ones and the three each list has of its own. */
-export function useListTexts(
-  list: "organizations" | "members" | "activities" | "signUps" | "videos" | "links" | "comments",
-) {
+export function useListTexts(list: "videos" | "links" | "comments") {
   const { t } = useTranslation();
   return {
     loading: t(`${list}.loading`),

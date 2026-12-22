@@ -10,7 +10,6 @@ use std::sync::{
     atomic::{AtomicU64, Ordering},
 };
 
-use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
     comment::CommentMemoryRepository,
     file::FileMemoryRepository,
@@ -114,10 +113,6 @@ impl World {
             note_read: Arc::new(NoteMemoryRepository::default()),
             files: files.clone(),
             file_read: files.clone(),
-            organizations: Arc::<OrganizationMemoryRepository>::default(),
-            organizations_read: Arc::<OrganizationMemoryRepository>::default(),
-            activities: Arc::new(ActivityMemoryRepository::new(Arc::default())),
-            activities_read: Arc::new(ActivityMemoryRepository::new(Arc::default())),
             storage: storage.clone(),
             clock: Arc::new(SystemClock),
             identity: IdentityOutputs {

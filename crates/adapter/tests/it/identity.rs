@@ -5,7 +5,6 @@
 //! shared by every test: each test uses its own ids and emails.
 use std::{any::Any, sync::Arc};
 
-use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
     comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
     link::LinkMemoryRepository, note::NoteMemoryRepository,
@@ -247,10 +246,6 @@ fn identity_over(store: &Arc<dyn Store>, dir: &tempfile::TempDir) -> Application
         note_read: Arc::new(NoteMemoryRepository::default()),
         files: Arc::new(FileMemoryRepository::default()),
         file_read: Arc::new(FileMemoryRepository::default()),
-        organizations: Arc::<OrganizationMemoryRepository>::default(),
-        organizations_read: Arc::<OrganizationMemoryRepository>::default(),
-        activities: Arc::new(ActivityMemoryRepository::new(Arc::default())),
-        activities_read: Arc::new(ActivityMemoryRepository::new(Arc::default())),
         storage: Arc::new(StorageMemory::new()),
         clock: Arc::new(SystemClock),
         identity: IdentityOutputs {

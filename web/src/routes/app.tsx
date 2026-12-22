@@ -1,12 +1,10 @@
 import { createFileRoute, Link, Outlet, redirect, useRouter } from "@tanstack/react-router";
 import {
-  CalendarCheckIcon,
   FolderIcon,
   HouseIcon,
   LinkIcon,
   MessageSquareIcon,
   NotebookTextIcon,
-  UsersRoundIcon,
   VideoIcon,
 } from "lucide-react";
 import { useEffect } from "react";
@@ -86,18 +84,6 @@ function AppNav() {
         <Link to="/app/comments" className={navLinkVariants()}>
           <MessageSquareIcon aria-hidden="true" />
           {t("comments.title")}
-        </Link>
-      </li>
-      <li>
-        <Link to="/app/organizations" className={navLinkVariants()}>
-          <UsersRoundIcon aria-hidden="true" />
-          {t("organizations.title")}
-        </Link>
-      </li>
-      <li>
-        <Link to="/app/sign-ups" className={navLinkVariants()}>
-          <CalendarCheckIcon aria-hidden="true" />
-          {t("signUps.title")}
         </Link>
       </li>
       <li>

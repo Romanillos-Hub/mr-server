@@ -8,9 +8,8 @@ use std::sync::{
 use std::time::Duration;
 
 use adapter::{
-    activity::ActivityMemoryRepository, comment::CommentMemoryRepository,
-    file::FileMemoryRepository, identity::IdentityMemoryStore, link::LinkMemoryRepository,
-    note::NoteMemoryRepository, organization::OrganizationMemoryRepository,
+    comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
+    link::LinkMemoryRepository, note::NoteMemoryRepository,
     password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
     storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
@@ -139,10 +138,6 @@ impl Village {
             note_read: Arc::<NoteMemoryRepository>::default(),
             files: Arc::<FileMemoryRepository>::default(),
             file_read: Arc::<FileMemoryRepository>::default(),
-            organizations: Arc::<OrganizationMemoryRepository>::default(),
-            organizations_read: Arc::<OrganizationMemoryRepository>::default(),
-            activities: Arc::new(ActivityMemoryRepository::new(Arc::default())),
-            activities_read: Arc::new(ActivityMemoryRepository::new(Arc::default())),
             storage: Arc::new(StorageMemory::new()),
             clock: clock.clone(),
             identity: IdentityOutputs {

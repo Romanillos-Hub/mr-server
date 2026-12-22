@@ -3,31 +3,24 @@
 //! (the database and storage), never the `Application` or the token keys.
 use std::{sync::Arc, time::Duration};
 
-use app::{
-    command::{ReleaseMemberHandler, RemoveBlobHandler},
-    storage::FileStorage,
-};
+use app::{command::RemoveBlobHandler, storage::FileStorage};
 use common::{
-    clock::SystemClock,
     messaging::{EventHandler, RetryPolicy},
     outbox,
 };
-use port::event::{LogNoteActivity, ReleaseFormerMember, RemoveUnusedContent};
+use port::event::{LogNoteActivity, RemoveUnusedContent};
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
-use crate::{adapter::Adapters, service::Service};
+use crate::service::Service;
 
 /// How often a dispatcher looks at the outbox when nothing woke it.
 const POLL: Duration = Duration::from_secs(5);
 
 /// Every event handler. Register a new one here, giving it just the ports
 /// it uses.
-fn handlers(adapters: &Adapters, storage: &Arc<dyn FileStorage>) -> Vec<Arc<dyn EventHandler>> {
+fn handlers(storage: &Arc<dyn FileStorage>) -> Vec<Arc<dyn EventHandler>> {
     vec![
         Arc::new(LogNoteActivity),
-        Arc::new(ReleaseFormerMember::new(Arc::new(
-            ReleaseMemberHandler::new(adapters.activities.clone(), Arc::new(SystemClock)),
-        ))),
         Arc::new(RemoveUnusedContent::new(Arc::new(RemoveBlobHandler::new(
             storage.clone(),
         )))),
@@ -40,7 +33,7 @@ pub async fn spawn(service: &Service, cancel: CancellationToken) -> anyhow::Resu
     let storage = service.storage().await?;
     Ok(outbox::spawn_dispatchers(
         adapters.outbox.clone(),
-        handlers(adapters, storage),
+        handlers(storage),
         RetryPolicy::default(),
         service.wake(),
         POLL,

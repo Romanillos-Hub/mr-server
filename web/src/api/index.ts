@@ -2,17 +2,13 @@
  * Everything the app knows about the server: the session, and one typed
  * client per bounded context (one per file in api/openapi/).
  */
-import type { paths as ActivitiesPaths } from "./activity";
 import { session } from "./browser-session";
 import { createApiClient } from "./client";
 import type { paths as CommentsPaths } from "./comment";
 import type { paths as FilesPaths } from "./file";
 import type { paths as IdentityPaths } from "./identity";
 import type { paths as LinksPaths } from "./link";
-import type { paths as MembershipsPaths } from "./membership";
 import type { paths as NotesPaths } from "./note";
-import type { paths as OrganizationsPaths } from "./organization";
-import type { paths as SignUpsPaths } from "./sign_up";
 import type { paths as SitePaths } from "./site";
 import { createUploader } from "./upload";
 import type { paths as VideosPaths } from "./video";
@@ -28,10 +24,6 @@ export { useSession } from "./useSession";
 export const identityApi = createApiClient<IdentityPaths>(session);
 export const notesApi = createApiClient<NotesPaths>(session);
 export const filesApi = createApiClient<FilesPaths>(session);
-export const organizationsApi = createApiClient<OrganizationsPaths>(session);
-export const membershipsApi = createApiClient<MembershipsPaths>(session);
-export const activitiesApi = createApiClient<ActivitiesPaths>(session);
-export const signUpsApi = createApiClient<SignUpsPaths>(session);
 export const videosApi = createApiClient<VideosPaths>(session);
 export const linksApi = createApiClient<LinksPaths>(session);
 export const commentsApi = createApiClient<CommentsPaths>(session);

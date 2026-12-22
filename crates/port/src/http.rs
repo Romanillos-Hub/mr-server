@@ -3,16 +3,12 @@
 //! `/api`: every body a JSON:API document (`common::jsonapi`), every route
 //! behind the correlation-id middleware, every handler authenticated through
 //! `common::auth::AuthActor` (`AuthViewer` where anyone may read).
-mod activity;
 mod comment;
 pub mod file;
 pub mod identity;
 mod link;
-mod membership;
 pub mod note;
-mod organization;
 pub mod permanent_address;
-mod sign_up;
 mod video;
 
 use std::sync::Arc;
@@ -47,10 +43,6 @@ pub fn router(
         .merge(note::router())
         .merge(file::router(&file))
         .merge(identity::router())
-        .merge(organization::router())
-        .merge(membership::router())
-        .merge(activity::router())
-        .merge(sign_up::router())
         .merge(video::router())
         .merge(link::router())
         .merge(comment::router());

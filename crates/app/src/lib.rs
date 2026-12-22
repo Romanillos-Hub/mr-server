@@ -9,7 +9,6 @@ mod blob;
 pub mod command;
 pub mod io;
 pub mod mailer;
-mod membership_access;
 pub mod password_hasher;
 pub mod query;
 pub mod random_bytes;
@@ -22,13 +21,11 @@ use access_token_signer::AccessTokenSigner;
 pub use blob::blob_key;
 pub use common::clock::Clock;
 use domain::{
-    activity::ActivityRepository,
     comment::CommentRepository,
     file::FileRepository,
     identity::{RefreshStore, UserStore},
     link::LinkRepository,
     note::NoteRepository,
-    organization::OrganizationRepository,
     video::VideoRepository,
 };
 use password_hasher::PasswordHasher;
@@ -60,18 +57,6 @@ pub struct Commands {
     pub replace_file: command::ReplaceFileHandler,
     pub delete_file: command::DeleteFileHandler,
     pub remove_blob: command::RemoveBlobHandler,
-    pub register_organization: command::RegisterOrganizationHandler,
-    pub rename_organization: command::RenameOrganizationHandler,
-    pub add_member: command::AddMemberHandler,
-    pub promote_member: command::PromoteMemberHandler,
-    pub demote_member: command::DemoteMemberHandler,
-    pub remove_member: command::RemoveMemberHandler,
-    pub plan_activity: command::PlanActivityHandler,
-    pub edit_activity: command::EditActivityHandler,
-    pub publish_activity: command::PublishActivityHandler,
-    pub cancel_activity: command::CancelActivityHandler,
-    pub sign_up: command::SignUpHandler,
-    pub cancel_sign_up: command::CancelSignUpHandler,
     pub create_user: command::CreateUserHandler,
     pub bootstrap_admin: command::BootstrapAdminHandler,
     pub password_grant: command::PasswordGrantHandler,
@@ -95,14 +80,6 @@ pub struct Queries {
     pub list_files: query::ListFilesHandler,
     pub get_file: query::GetFileHandler,
     pub get_file_content: query::GetFileContentHandler,
-    pub list_organizations: query::ListOrganizationsHandler,
-    pub get_organization: query::GetOrganizationHandler,
-    pub list_memberships: query::ListMembershipsHandler,
-    pub get_membership: query::GetMembershipHandler,
-    pub list_activities: query::ListActivitiesHandler,
-    pub get_activity: query::GetActivityHandler,
-    pub list_sign_ups: query::ListSignUpsHandler,
-    pub get_sign_up: query::GetSignUpHandler,
     pub get_me: query::GetMeHandler,
 }
 
@@ -118,10 +95,6 @@ pub struct Outputs {
     pub note_read: Arc<dyn query::NoteReadModel>,
     pub files: Arc<dyn FileRepository>,
     pub file_read: Arc<dyn query::FileReadModel>,
-    pub organizations: Arc<dyn OrganizationRepository>,
-    pub organizations_read: Arc<dyn query::OrganizationReadModel>,
-    pub activities: Arc<dyn ActivityRepository>,
-    pub activities_read: Arc<dyn query::ActivityReadModel>,
     /// Where file bytes live (S3 or a local folder; memory in tests).
     pub storage: Arc<dyn FileStorage>,
     pub clock: Arc<dyn Clock>,
@@ -153,10 +126,6 @@ impl Application {
             note_read,
             files,
             file_read,
-            organizations,
-            organizations_read,
-            activities,
-            activities_read,
             storage,
             clock,
             identity,
@@ -210,59 +179,6 @@ impl Application {
                 ),
                 delete_file: command::DeleteFileHandler::new(files),
                 remove_blob: command::RemoveBlobHandler::new(storage.clone()),
-                register_organization: command::RegisterOrganizationHandler::new(
-                    organizations.clone(),
-                    users.clone(),
-                    clock.clone(),
-                ),
-                rename_organization: command::RenameOrganizationHandler::new(
-                    organizations.clone(),
-                    clock.clone(),
-                ),
-                add_member: command::AddMemberHandler::new(
-                    organizations.clone(),
-                    users.clone(),
-                    clock.clone(),
-                ),
-                promote_member: command::PromoteMemberHandler::new(
-                    organizations.clone(),
-                    clock.clone(),
-                ),
-                demote_member: command::DemoteMemberHandler::new(
-                    organizations.clone(),
-                    clock.clone(),
-                ),
-                remove_member: command::RemoveMemberHandler::new(organizations.clone()),
-                plan_activity: command::PlanActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                edit_activity: command::EditActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                publish_activity: command::PublishActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                cancel_activity: command::CancelActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                sign_up: command::SignUpHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                cancel_sign_up: command::CancelSignUpHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
                 bootstrap_admin: command::BootstrapAdminHandler::new(
                     users.clone(),
                     create_user.clone(),
@@ -299,43 +215,6 @@ impl Application {
                 list_files: query::ListFilesHandler::new(file_read.clone()),
                 get_file: query::GetFileHandler::new(file_read.clone()),
                 get_file_content: query::GetFileContentHandler::new(file_read, storage),
-                list_organizations: query::ListOrganizationsHandler::new(
-                    organizations_read.clone(),
-                ),
-                get_organization: query::GetOrganizationHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                ),
-                list_memberships: query::ListMembershipsHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                ),
-                get_membership: query::GetMembershipHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                ),
-                list_activities: query::ListActivitiesHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                    activities_read.clone(),
-                ),
-                get_activity: query::GetActivityHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                    activities.clone(),
-                    activities_read.clone(),
-                ),
-                list_sign_ups: query::ListSignUpsHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                    activities.clone(),
-                    activities_read.clone(),
-                ),
-                get_sign_up: query::GetSignUpHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    activities_read.clone(),
-                ),
                 get_me: query::GetMeHandler::new(users),
             },
         }

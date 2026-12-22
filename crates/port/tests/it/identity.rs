@@ -5,7 +5,6 @@ use std::sync::{
     atomic::{AtomicI64, Ordering},
 };
 
-use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
     comment::CommentMemoryRepository,
     file::FileMemoryRepository,
@@ -82,10 +81,6 @@ fn world() -> World {
         note_read: Arc::new(NoteMemoryRepository::default()),
         files: Arc::new(FileMemoryRepository::default()),
         file_read: Arc::new(FileMemoryRepository::default()),
-        organizations: Arc::<OrganizationMemoryRepository>::default(),
-        organizations_read: Arc::<OrganizationMemoryRepository>::default(),
-        activities: Arc::new(ActivityMemoryRepository::new(Arc::default())),
-        activities_read: Arc::new(ActivityMemoryRepository::new(Arc::default())),
         storage: Arc::new(StorageMemory::new()),
         clock: clock.clone(),
         identity: IdentityOutputs {

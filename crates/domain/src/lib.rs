@@ -4,7 +4,6 @@
 //! for the business, `Note::rehydrate` for repositories); `note/update.rs`
 //! the changes; then a file per value object, the access policy, events,
 //! errors and the repository trait it is stored through. No I/O.
-pub mod activity;
 mod admins_only;
 pub mod comment;
 pub mod file;
@@ -12,7 +11,6 @@ pub mod identity;
 pub mod link;
 pub mod note;
 mod old_id;
-pub mod organization;
 pub mod video;
 mod web_address;
 
