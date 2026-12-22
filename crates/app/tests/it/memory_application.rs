@@ -7,13 +7,13 @@ use std::sync::{
 
 use adapter::{
     comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
-    link::LinkMemoryRepository, note::NoteMemoryRepository,
-    password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
-    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
+    link::LinkMemoryRepository, password_hasher_argon2::PasswordHasherArgon2,
+    random_bytes_os::RandomBytesOs, storage::StorageMemory,
+    token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
-    command::{AddVideo, CreateUser, UploadFile, WriteNote},
+    command::{AddVideo, CreateUser, UploadFile},
     token_issuer::TokenConfig,
 };
 use bytes::Bytes;
@@ -21,7 +21,6 @@ use domain::{
     Actor, Role, UserId, WebAddress,
     file::{FileId, FileName},
     identity::{Email, Locale, PlainPassword, RoleName},
-    note::{Body, NoteId, Title},
     video::{
         Latitude, Longitude, Position, QrCode, VideoContent, VideoDescription, VideoId, VideoLinks,
         VideoTitle,
@@ -46,7 +45,6 @@ impl Clock for TestClock {
 
 pub struct MemoryApplication {
     pub app: Application,
-    pub notes: Arc<NoteMemoryRepository>,
     pub files: Arc<FileMemoryRepository>,
     pub videos: Arc<VideoMemoryRepository>,
     pub storage: Arc<StorageMemory>,
@@ -60,7 +58,6 @@ impl MemoryApplication {
         let signer =
             TokenSignerEd25519::load_or_generate(&dir.path().join("auth.key"), "iss", "aud")
                 .unwrap();
-        let notes = Arc::new(NoteMemoryRepository::default());
         let files = Arc::new(FileMemoryRepository::default());
         let storage = Arc::new(StorageMemory::new());
         let identity = Arc::new(IdentityMemoryStore::default());
@@ -75,8 +72,6 @@ impl MemoryApplication {
             links_read: links,
             comments: comments.clone(),
             comments_read: comments,
-            notes: notes.clone(),
-            note_read: notes.clone(),
             files: files.clone(),
             file_read: files.clone(),
             storage: storage.clone(),
@@ -92,7 +87,6 @@ impl MemoryApplication {
         });
         Self {
             app,
-            notes,
             files,
             videos,
             storage,
@@ -148,22 +142,6 @@ impl MemoryApplication {
         };
         self.app.command.add_video.handle(cmd).await.unwrap();
         video_id
-    }
-
-    pub async fn write_note(&self, by: &Actor, title: &str) -> NoteId {
-        let note_id = NoteId::generate();
-        self.app
-            .command
-            .write_note
-            .handle(WriteNote {
-                note_id,
-                actor: *by,
-                title: Title::new(title).unwrap(),
-                body: Body::new("").unwrap(),
-            })
-            .await
-            .unwrap();
-        note_id
     }
 
     pub async fn upload_file(&self, by: &Actor, name: &str, bytes: &'static [u8]) -> FileId {

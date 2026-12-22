@@ -7,7 +7,6 @@ import { createRoot } from "react-dom/client";
 import { isApiError, session } from "./api";
 import { dropFileNoticeOnReload, type FileNotice } from "./features/files/FileNotice";
 import { dropLinkNoticeOnReload, type LinkNotice } from "./features/links/LinkNotice";
-import { dropNoticeOnReload, type NoteNotice } from "./features/notes/NoteNotice";
 import { dropVideoNoticeOnReload, type VideoNotice } from "./features/videos/VideoNotice";
 import type es from "./i18n/es.json";
 import { routeTree } from "./routeTree.gen";
@@ -29,7 +28,6 @@ session.subscribe(() => {
   if (session.getState().status === "anonymous") queryClient.clear();
 });
 
-dropNoticeOnReload();
 dropLinkNoticeOnReload();
 dropVideoNoticeOnReload();
 dropFileNoticeOnReload();
@@ -59,8 +57,6 @@ declare module "@tanstack/react-router" {
   }
   interface HistoryState {
     /** What a command just did, shown once on the page it led to. */
-    notice?: NoteNotice;
-    /** The same, for files. */
     fileNotice?: FileNotice;
     linkNotice?: LinkNotice;
     videoNotice?: VideoNotice;

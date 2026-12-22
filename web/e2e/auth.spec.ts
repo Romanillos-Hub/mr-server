@@ -58,20 +58,20 @@ test("signing in, the form stays locked until the app is on screen", async ({ pa
 });
 
 test("a deep link survives the login", async ({ page }) => {
-  await page.goto("/app/notes");
-  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fnotes$/);
+  await page.goto("/app/videos");
+  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fvideos$/);
   await expect(page.getByRole("heading", { level: 1, name: "Entra en tu cuenta" })).toBeVisible();
 
   await login(page);
 
-  await expect(page).toHaveURL(/\/app\/notes$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
+  await expect(page).toHaveURL(/\/app\/videos$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Vídeos" })).toBeVisible();
 });
 
 test("the session survives a reload", async ({ page }) => {
-  await signIn(page, "/app/notes");
+  await signIn(page, "/app/videos");
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Vídeos" })).toBeVisible();
 });
 
 test("a wrong password says so without saying which part was wrong", async ({ page }) => {
@@ -136,8 +136,8 @@ test("signing out revokes the session on the server: a copy of its tokens no lon
     const tokens = JSON.parse(value);
     window.localStorage.setItem("hub.session", JSON.stringify({ ...tokens, expiresAt: 0 }));
   }, stolen);
-  await page.goto("/app/notes");
-  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fnotes$/);
+  await page.goto("/app/videos");
+  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fvideos$/);
   await expect(page.getByRole("status")).toContainText("Tu sesión ha caducado.");
 });
 
@@ -158,8 +158,8 @@ test("signing out in one tab signs out the other", async ({ context }) => {
   const one = await context.newPage();
   await signIn(one);
   const two = await context.newPage();
-  await two.goto("/app/notes");
-  await expect(two.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
+  await two.goto("/app/videos");
+  await expect(two.getByRole("heading", { level: 1, name: "Vídeos" })).toBeVisible();
 
   await openUserMenu(one);
   await one.getByRole("menuitem", { name: "Salir" }).click();

@@ -140,3 +140,47 @@ test.each([
     data: { attributes: { qrCode: code } },
   });
 });
+
+test("the contract's limits are checked here too", async () => {
+  const sent = fakeServer(() => ({ status: 201, body: videoDocument() }));
+  const { user } = await renderPage(<AddVideoScreen cancel={null} onAdded={async () => {}} />);
+  await fillAll(user);
+  const title = screen.getByLabelText("Título");
+  await user.clear(title);
+  await user.click(title);
+  await user.paste("x".repeat(121));
+  await save(user);
+
+  expect(await screen.findByText("El título puede tener hasta 120 caracteres.")).toBeInTheDocument();
+  expect(sent).toHaveLength(0);
+});
+
+test("what is sent is trimmed", async () => {
+  const sent = fakeServer(() => ({ status: 201, body: videoDocument() }));
+  const { user } = await renderPage(<AddVideoScreen cancel={null} onAdded={async () => {}} />);
+  await fillAll(user, { Título: "  Palomar  " });
+  await save(user);
+
+  await waitFor(() => expect(sent).toHaveLength(1));
+  expect(sent[0]?.body).toMatchObject({ data: { attributes: { title: "Palomar" } } });
+});
+
+test("what the server refuses lands on its field, with the server's numbers", async () => {
+  fakeServer(() => refusal(400, "video-title-too-long", "/data/attributes/title", { max: 3 }));
+  const { user } = await renderPage(<AddVideoScreen cancel={null} onAdded={async () => {}} />);
+  await fillAll(user);
+  await save(user);
+
+  expect(await screen.findByText("El título puede tener hasta 3 caracteres.")).toBeInTheDocument();
+  expect(screen.getByLabelText("Título")).toHaveAttribute("aria-invalid", "true");
+});
+
+test("a refusal about no field goes above the form", async () => {
+  fakeServer(() => refusal(409, "video-already-exists"));
+  const { user } = await renderPage(<AddVideoScreen cancel={null} onAdded={async () => {}} />);
+  await fillAll(user);
+  await save(user);
+
+  expect(await screen.findByRole("alert")).toHaveTextContent("Ya hay un vídeo");
+  expect(screen.getByLabelText("Título")).toHaveAttribute("aria-invalid", "false");
+});

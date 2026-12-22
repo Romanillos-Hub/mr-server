@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { newId } from "../src/lib/prefixed-id";
 import { addVideo, adminHeaders, becomeMember, sendComment } from "./admin-api";
-import { expect, login, NEXT_NOTES, openUserMenu, shortFirstPage, signIn, test, writeNote } from "./fixtures";
+import { expect, login, NEXT_VIDEOS, openUserMenu, shortFirstPage, signIn, test } from "./fixtures";
 
 // Screenshots of every page and state, to look at, not to compare:
 // `just web-screens` (or `SCREENS_DIR=/some/dir pnpm e2e screens`).
@@ -46,54 +46,21 @@ for (const scheme of ["light", "dark"] as const) {
         await shot(page, "not-found");
       });
 
-      test("signed in: home, notes and their states", async ({ page }) => {
+      test("signed in: home, the navigation and the user menu", async ({ page }) => {
         await signIn(page);
         await shot(page, "home");
+
+        if (device === "phone") {
+          await page.getByRole("button", { name: "Abrir el menú" }).click();
+          await expect(page.getByRole("dialog")).toBeVisible();
+          await shot(page, "navigation");
+          await page.keyboard.press("Escape");
+          await expect(page.getByRole("dialog")).toHaveCount(0);
+        }
 
         await openUserMenu(page);
         await shot(page, "user-menu");
         await page.keyboard.press("Escape");
-
-        await page.goto("/app/notes/new");
-        await page.getByRole("button", { name: "Guardar la nota" }).click();
-        await expect(page.getByLabel("Título")).toHaveAttribute("aria-invalid", "true");
-        await shot(page, "note-new-invalid");
-
-        await writeNote(
-          page,
-          "Ideas para el huerto",
-          "Tomates en marzo.\nRegar al atardecer.\n\nPreguntar a Rosa por las semillas de calabaza.",
-        );
-        await shot(page, "note-saved");
-
-        await page.getByRole("link", { name: "Editar" }).click();
-        await expect(page.getByRole("button", { name: "Guardar los cambios" })).toBeVisible();
-        await shot(page, "note-edit");
-
-        await page.goBack();
-        await page.getByRole("button", { name: "Borrar" }).click();
-        const dialog = page.getByRole("dialog");
-        await expect(dialog).toBeVisible();
-        await shot(page, "note-delete");
-        await dialog.getByRole("button", { name: "Cancelar" }).click();
-
-        await page.goto("/app/notes");
-        await expect(page.getByRole("link", { name: /Ideas para el huerto/ }).first()).toBeVisible();
-        await shot(page, "notes");
-
-        for (const title of ["Llamar a Rosa", "La compra"]) await writeNote(page, title, "Sin prisa.");
-        await shortFirstPage(page, 2);
-        await page.goto("/app/notes");
-        await expect(page.getByRole("button", { name: "Cargar más" })).toBeVisible();
-        await shot(page, "notes-more");
-        await page.route(NEXT_NOTES, (route) => route.fulfill({ status: 404 }));
-        await page.getByRole("button", { name: "Cargar más" }).click();
-        await expect(page.getByRole("alert")).toBeVisible();
-        await shot(page, "notes-more-failed");
-
-        await page.goto("/app/notes/00000000-0000-7000-8000-000000000000");
-        await expect(page.getByRole("heading", { level: 1, name: "No encuentro esa nota" })).toBeVisible();
-        await shot(page, "note-not-found");
 
         await page.goto("/app/no-existe");
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -122,6 +89,15 @@ for (const scheme of ["light", "dark"] as const) {
         await page.goto("/app/videos");
         await expect(page.getByRole("listitem").first()).toBeVisible();
         await shot(page, "videos");
+        await shortFirstPage(page, 1);
+        await page.goto("/app/videos");
+        await expect(page.getByRole("button", { name: "Cargar más" })).toBeVisible();
+        await shot(page, "videos-more");
+        await page.route(NEXT_VIDEOS, (route) => route.fulfill({ status: 404 }));
+        await page.getByRole("button", { name: "Cargar más" }).click();
+        await expect(page.getByRole("alert")).toBeVisible();
+        await shot(page, "videos-more-failed");
+        await page.unrouteAll({ behavior: "ignoreErrors" });
         await page.goto(`/app/videos/${video}`);
         await expect(page.getByRole("img", { name: /Código QR/ })).toBeVisible();
         await shot(page, "video");

@@ -5,15 +5,15 @@ import i18n, { errorMessage, pickLocale } from "./index";
 beforeAll(() => i18n.changeLanguage("es"));
 
 test("an API error is translated by slug and filled with its params", () => {
-  const error = new ApiError(400, "note-title-too-long", { max: 120 });
+  const error = new ApiError(400, "video-title-too-long", { max: 120 });
   expect(errorMessage(error)).toBe("El título puede tener hasta 120 caracteres.");
 });
 
 test("values the API did not send come from the caller's defaults; the API's win", () => {
-  expect(errorMessage(new ApiError(400, "note-title-too-long"), { max: 120 })).toBe(
+  expect(errorMessage(new ApiError(400, "video-title-too-long"), { max: 120 })).toBe(
     "El título puede tener hasta 120 caracteres.",
   );
-  expect(errorMessage(new ApiError(400, "note-title-too-long", { max: 80 }), { max: 120 })).toBe(
+  expect(errorMessage(new ApiError(400, "video-title-too-long", { max: 80 }), { max: 120 })).toBe(
     "El título puede tener hasta 80 caracteres.",
   );
 });
@@ -27,7 +27,7 @@ test("plurals follow the language", async () => {
 });
 
 test("a slug this version has no text for gets the generic sentence, never the API's message", () => {
-  const future = new ApiError(409, "note-overlaps-holiday", { day: "2026-12-25" });
+  const future = new ApiError(409, "video-overlaps-holiday", { day: "2026-12-25" });
   expect(errorMessage(future)).toBe("Ha pasado algo que no esperaba. Prueba de nuevo.");
   expect(errorMessage(new Error("title must be at most 120 characters"))).toBe(
     "Ha pasado algo que no esperaba. Prueba de nuevo.",

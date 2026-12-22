@@ -108,7 +108,7 @@ test("the shell's parts render to static HTML, closed menus and sheets included"
       <BrandSymbol className="size-8 [--rh-star:var(--color-accent)]" />
       <NavList>
         <li>
-          <a href="/app/notes" aria-current="page" className={navLinkVariants()}>
+          <a href="/app/videos" aria-current="page" className={navLinkVariants()}>
             Notas
           </a>
         </li>

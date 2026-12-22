@@ -25,7 +25,6 @@ use domain::{
     file::FileRepository,
     identity::{RefreshStore, UserStore},
     link::LinkRepository,
-    note::NoteRepository,
     video::VideoRepository,
 };
 use password_hasher::PasswordHasher;
@@ -50,9 +49,6 @@ pub struct Commands {
     pub approve_comment: command::ApproveCommentHandler,
     pub unapprove_comment: command::UnapproveCommentHandler,
     pub delete_comment: command::DeleteCommentHandler,
-    pub write_note: command::WriteNoteHandler,
-    pub edit_note: command::EditNoteHandler,
-    pub delete_note: command::DeleteNoteHandler,
     pub upload_file: command::UploadFileHandler,
     pub replace_file: command::ReplaceFileHandler,
     pub delete_file: command::DeleteFileHandler,
@@ -75,8 +71,6 @@ pub struct Queries {
     pub follow_old_link_address: query::FollowOldLinkAddressHandler,
     pub list_comments: query::ListCommentsHandler,
     pub get_comment: query::GetCommentHandler,
-    pub list_notes: query::ListNotesHandler,
-    pub get_note: query::GetNoteHandler,
     pub list_files: query::ListFilesHandler,
     pub get_file: query::GetFileHandler,
     pub get_file_content: query::GetFileContentHandler,
@@ -91,8 +85,6 @@ pub struct Outputs {
     pub links_read: Arc<dyn query::LinkReadModel>,
     pub comments: Arc<dyn CommentRepository>,
     pub comments_read: Arc<dyn query::CommentReadModel>,
-    pub notes: Arc<dyn NoteRepository>,
-    pub note_read: Arc<dyn query::NoteReadModel>,
     pub files: Arc<dyn FileRepository>,
     pub file_read: Arc<dyn query::FileReadModel>,
     /// Where file bytes live (S3 or a local folder; memory in tests).
@@ -113,7 +105,6 @@ pub struct IdentityOutputs {
 }
 
 impl Application {
-    #[expect(clippy::too_many_lines, reason = "one line per use case, no logic")]
     pub fn new(out: Outputs) -> Self {
         let Outputs {
             videos,
@@ -122,8 +113,6 @@ impl Application {
             links_read,
             comments,
             comments_read,
-            notes,
-            note_read,
             files,
             file_read,
             storage,
@@ -164,9 +153,6 @@ impl Application {
                     clock.clone(),
                 ),
                 delete_comment: command::DeleteCommentHandler::new(comments),
-                write_note: command::WriteNoteHandler::new(notes.clone(), clock.clone()),
-                edit_note: command::EditNoteHandler::new(notes.clone(), clock.clone()),
-                delete_note: command::DeleteNoteHandler::new(notes),
                 upload_file: command::UploadFileHandler::new(
                     files.clone(),
                     storage.clone(),
@@ -210,8 +196,6 @@ impl Application {
                 follow_old_link_address: query::FollowOldLinkAddressHandler::new(links_read),
                 list_comments: query::ListCommentsHandler::new(comments_read.clone(), videos_read),
                 get_comment: query::GetCommentHandler::new(comments_read),
-                list_notes: query::ListNotesHandler::new(note_read.clone()),
-                get_note: query::GetNoteHandler::new(note_read),
                 list_files: query::ListFilesHandler::new(file_read.clone()),
                 get_file: query::GetFileHandler::new(file_read.clone()),
                 get_file_content: query::GetFileContentHandler::new(file_read, storage),

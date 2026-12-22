@@ -1,5 +1,5 @@
 //! One contract suite for the comment repository and read model, run against
-//! every implementation: see `note.rs`. The libSQL database is shared by
+//! every implementation: see `video.rs`. The libSQL database is shared by
 //! every test, so assertions look only at the test's own videos.
 use std::sync::Arc;
 

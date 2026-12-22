@@ -4,7 +4,10 @@ import { Alert, AlertDescription } from "@/ui/alert";
 
 export type VideoNotice = { kind: "added" | "edited" | "deleted"; title: string };
 
-/** As the notes' notice: it travels in the history entry's state (`main.tsx`). */
+/**
+ * What a command just did, shown once on the page it led to. It travels in
+ * the history entry's state (`main.tsx`), dropped on reload.
+ */
 export function VideoNoticeAlert() {
   const { t } = useTranslation();
   const notice = useRouterState({ select: (state) => state.location.state.videoNotice });

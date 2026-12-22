@@ -1,5 +1,5 @@
 //! One contract suite for the link repository and read model, run against
-//! every implementation: see `note.rs`. The libSQL database is shared by
+//! every implementation: see `video.rs`. The libSQL database is shared by
 //! every test, so assertions look only at the test's own ids.
 use std::sync::Arc;
 

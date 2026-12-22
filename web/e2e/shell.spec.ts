@@ -1,38 +1,38 @@
-import { expect, openUserMenu, signIn, test, unique, writeNote } from "./fixtures";
+import { addVideo } from "./admin-api";
+import { expect, openUserMenu, signIn, test, unique } from "./fixtures";
 
-test("the breadcrumb follows the routes, names the note and links back", async ({ page }) => {
-  await signIn(page);
+test("the breadcrumb follows the routes, names the video and links back", async ({ page }) => {
   const title = unique("Ruta");
-  const id = await writeNote(page, title);
-  await page.goto(`/app/notes/${id}/edit`);
+  const id = await addVideo(page, title);
+  await signIn(page, `/app/videos/${id}/edit`);
 
   const crumbs = page.getByRole("navigation", { name: "Ruta" });
-  await expect(crumbs.getByRole("listitem")).toHaveText(["Inicio", "Notas", title, "Editar"]);
+  await expect(crumbs.getByRole("listitem")).toHaveText(["Inicio", "Vídeos", title, "Editar"]);
   await expect(crumbs.getByText("Editar")).toHaveAttribute("aria-current", "page");
 
   await crumbs.getByRole("link", { name: title }).click();
-  await expect(page).toHaveURL(new RegExp(`/app/notes/${id}$`));
-  await expect(crumbs.getByRole("listitem")).toHaveText(["Inicio", "Notas", title]);
+  await expect(page).toHaveURL(new RegExp(`/app/videos/${id}$`));
+  await expect(crumbs.getByRole("listitem")).toHaveText(["Inicio", "Vídeos", title]);
 
-  await crumbs.getByRole("link", { name: "Notas" }).click();
-  await expect(page).toHaveURL(/\/app\/notes$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
+  await crumbs.getByRole("link", { name: "Vídeos" }).click();
+  await expect(page).toHaveURL(/\/app\/videos$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Vídeos" })).toBeVisible();
 });
 
 test("the sidebar lists the product's places, not actions, and marks the current one", async ({ page }) => {
   await signIn(page);
   const nav = page.getByRole("navigation", { name: "Navegación" });
-  await nav.getByRole("link", { name: "Notas" }).click();
-  await expect(page).toHaveURL(/\/app\/notes$/);
-  await expect(nav.getByRole("link", { name: "Notas" })).toHaveAttribute("data-status", "active");
+  await nav.getByRole("link", { name: "Vídeos" }).click();
+  await expect(page).toHaveURL(/\/app\/videos$/);
+  await expect(nav.getByRole("link", { name: "Vídeos" })).toHaveAttribute("data-status", "active");
   await expect(nav.getByRole("link", { name: "Inicio" })).not.toHaveAttribute("data-status", "active");
 
   // Creating is an action on the list page, not a place: the sidebar has no
-  // "write a note", and Notes stays marked on the pages under it.
-  await expect(nav.getByRole("link", { name: "Escribir una nota" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Escribir una nota" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Escribir una nota" })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Notas" })).toHaveAttribute("data-status", "active");
+  // "add a video", and Videos stays marked on the pages under it.
+  await expect(nav.getByRole("link", { name: "Añadir un vídeo" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Añadir un vídeo" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Añadir un vídeo" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Vídeos" })).toHaveAttribute("data-status", "active");
 });
 
 test("the user menu says who is signed in", async ({ page }) => {
@@ -69,9 +69,9 @@ test.describe("on a phone", () => {
     await page.getByRole("button", { name: "Abrir el menú" }).click();
     const sheet = page.getByRole("dialog", { name: "MiRomanillos" });
     await expect(sheet).toBeVisible();
-    await sheet.getByRole("link", { name: "Notas" }).click();
+    await sheet.getByRole("link", { name: "Vídeos" }).click();
 
-    await expect(page).toHaveURL(/\/app\/notes$/);
+    await expect(page).toHaveURL(/\/app\/videos$/);
     await expect(sheet).toBeHidden();
   });
 
@@ -80,17 +80,15 @@ test.describe("on a phone", () => {
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(await overflow(), "login").toBeLessThanOrEqual(0);
 
-    await signIn(page);
-    const id = await writeNote(
-      page,
-      unique("Una nota con un título bastante largo para un teléfono"),
-      "x ".repeat(400),
-    );
-    expect(await overflow(), "note").toBeLessThanOrEqual(0);
-    await page.goto(`/app/notes/${id}/edit`);
+    const title = unique("Un vídeo con un título bastante largo para un teléfono");
+    const id = await addVideo(page, title, { description: "x ".repeat(400) });
+    await signIn(page, `/app/videos/${id}`);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    expect(await overflow(), "video").toBeLessThanOrEqual(0);
+    await page.goto(`/app/videos/${id}/edit`);
     await expect(page.getByLabel("Título")).toBeVisible();
     expect(await overflow(), "edit").toBeLessThanOrEqual(0);
-    await page.goto("/app/notes");
+    await page.goto("/app/videos");
     await expect(page.getByRole("listitem").first()).toBeVisible();
     expect(await overflow(), "list").toBeLessThanOrEqual(0);
 

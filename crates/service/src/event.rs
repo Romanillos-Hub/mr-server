@@ -8,7 +8,7 @@ use common::{
     messaging::{EventHandler, RetryPolicy},
     outbox,
 };
-use port::event::{LogNoteActivity, RemoveUnusedContent};
+use port::event::RemoveUnusedContent;
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 use crate::service::Service;
@@ -19,12 +19,9 @@ const POLL: Duration = Duration::from_secs(5);
 /// Every event handler. Register a new one here, giving it just the ports
 /// it uses.
 fn handlers(storage: &Arc<dyn FileStorage>) -> Vec<Arc<dyn EventHandler>> {
-    vec![
-        Arc::new(LogNoteActivity),
-        Arc::new(RemoveUnusedContent::new(Arc::new(RemoveBlobHandler::new(
-            storage.clone(),
-        )))),
-    ]
+    vec![Arc::new(RemoveUnusedContent::new(Arc::new(
+        RemoveBlobHandler::new(storage.clone()),
+    )))]
 }
 
 /// Start the dispatchers; they stop when `cancel` fires.

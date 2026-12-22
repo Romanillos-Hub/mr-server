@@ -14,8 +14,8 @@ use std::sync::Arc;
 
 use adapter::comment::CommentMemoryRepository;
 use adapter::link::LinkMemoryRepository;
+use adapter::storage::StorageMemory;
 use adapter::video::VideoMemoryRepository;
-use adapter::{note::NoteMemoryRepository, storage::StorageMemory};
 use app::{
     Application, Outputs, blob_key,
     command::{DeleteFile, RemoveBlobHandler, ReplaceFile, UploadFile},
@@ -76,8 +76,6 @@ async fn unused_content_is_removed_after_delivery(
         links_read: Arc::<LinkMemoryRepository>::default(),
         comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
         comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
-        notes: Arc::new(NoteMemoryRepository::default()),
-        note_read: Arc::new(NoteMemoryRepository::default()),
         files: repo,
         file_read: read.clone(),
         storage: storage.clone(),
@@ -152,8 +150,6 @@ async fn memory_unused_content_is_removed_and_redelivery_is_harmless() {
         links_read: Arc::<LinkMemoryRepository>::default(),
         comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
         comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
-        notes: Arc::new(NoteMemoryRepository::default()),
-        note_read: Arc::new(NoteMemoryRepository::default()),
         files: files.clone(),
         file_read: files.clone(),
         storage: storage.clone(),

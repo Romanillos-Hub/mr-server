@@ -8,7 +8,6 @@ import type { paths as CommentsPaths } from "./comment";
 import type { paths as FilesPaths } from "./file";
 import type { paths as IdentityPaths } from "./identity";
 import type { paths as LinksPaths } from "./link";
-import type { paths as NotesPaths } from "./note";
 import type { paths as SitePaths } from "./site";
 import { createUploader } from "./upload";
 import type { paths as VideosPaths } from "./video";
@@ -22,7 +21,6 @@ export type { UploadRequest } from "./upload";
 export { useSession } from "./useSession";
 
 export const identityApi = createApiClient<IdentityPaths>(session);
-export const notesApi = createApiClient<NotesPaths>(session);
 export const filesApi = createApiClient<FilesPaths>(session);
 export const videosApi = createApiClient<VideosPaths>(session);
 export const linksApi = createApiClient<LinksPaths>(session);

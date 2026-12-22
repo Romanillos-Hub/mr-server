@@ -1,17 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { addVideo, sendComment } from "./admin-api";
-import {
-  expect,
-  login,
-  openUserMenu,
-  SIGNED_OUT,
-  shortFirstPage,
-  signIn,
-  test,
-  unique,
-  writeNote,
-} from "./fixtures";
+import { expect, login, openUserMenu, SIGNED_OUT, shortFirstPage, signIn, test, unique } from "./fixtures";
 
 async function expectNoA11yViolations(page: Page, where: string) {
   // Something still fading in is measured half transparent, and its text
@@ -68,35 +58,6 @@ for (const scheme of ["light", "dark"] as const) {
       await expectNoA11yViolations(page, "user menu");
       await page.keyboard.press("Escape");
 
-      const title = unique("Accesible");
-      const id = await writeNote(page, title, "Una nota para mirar.");
-      await expectNoA11yViolations(page, "note, just written");
-
-      await page.getByRole("button", { name: "Borrar" }).click();
-      await opened(page);
-      await expectNoA11yViolations(page, "delete dialog");
-      await page.keyboard.press("Escape");
-
-      await page.goto(`/app/notes/${id}/edit`);
-      await page.getByLabel("Título").fill("");
-      await page.getByRole("button", { name: "Guardar los cambios" }).click();
-      await expect(page.getByText("Escribe un título.")).toBeVisible();
-      await expectNoA11yViolations(page, "edit, refused");
-
-      await page.goto("/app/notes");
-      await expect(page.getByRole("link", { name: new RegExp(title) })).toBeVisible();
-      await expectNoA11yViolations(page, "list");
-
-      await writeNote(page, unique("Otra"));
-      await shortFirstPage(page, 1);
-      await page.goto("/app/notes");
-      await expect(page.getByRole("button", { name: "Cargar más" })).toBeVisible();
-      await expectNoA11yViolations(page, "list with more to load");
-
-      await page.goto("/app/notes/note_2HtQUwPKVvfDfZquL3oTVM");
-      await expect(page.getByRole("heading", { level: 1, name: "No encuentro esa nota" })).toBeVisible();
-      await expectNoA11yViolations(page, "note not found");
-
       await page.setViewportSize({ width: 390, height: 844 });
       await page.getByRole("button", { name: "Abrir el menú" }).click();
       await opened(page);
@@ -117,6 +78,15 @@ for (const scheme of ["light", "dark"] as const) {
       await page.goto("/app/videos");
       await expect(page.getByRole("listitem").filter({ hasText: "Accesible" }).first()).toBeVisible();
       await check("videos");
+      await addVideo(page, unique("Otro"));
+      await shortFirstPage(page, 1);
+      await page.goto("/app/videos");
+      await expect(page.getByRole("button", { name: "Cargar más" })).toBeVisible();
+      await check("videos, with more to load");
+      await page.unroute("**/api/videos");
+      await page.goto("/app/videos/vid_2HtQUwPKVvfDfZquL3oTVM");
+      await expect(page.getByRole("heading", { level: 1, name: "No encuentro ese vídeo" })).toBeVisible();
+      await check("video not found");
       await page.goto("/app/videos/new");
       await page.getByRole("button", { name: "Guardar el vídeo" }).click();
       await expect(page.getByText("Escribe la latitud.")).toBeVisible();

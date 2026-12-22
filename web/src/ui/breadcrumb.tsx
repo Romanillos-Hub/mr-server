@@ -29,7 +29,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   );
 }
 
-/** A link to an ancestor page. Give it the router's link: `render={<Link to="/app/notes" />}`. */
+/** A link to an ancestor page. Give it the router's link: `render={<Link to="/app/videos" />}`. */
 function BreadcrumbLink({ className, render, ...props }: useRender.ComponentProps<"a">) {
   return useRender({
     defaultTagName: "a",

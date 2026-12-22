@@ -1,5 +1,5 @@
-//! HTTP ports, one module per resource of `api/openapi` (`note.rs` +
-//! `note/<operation>.rs`). `router` is the JSON API the server nests under
+//! HTTP ports, one module per resource of `api/openapi` (`video.rs` +
+//! `video/<operation>.rs`). `router` is the JSON API the server nests under
 //! `/api`: every body a JSON:API document (`common::jsonapi`), every route
 //! behind the correlation-id middleware, every handler authenticated through
 //! `common::auth::AuthActor` (`AuthViewer` where anyone may read).
@@ -7,7 +7,6 @@ mod comment;
 pub mod file;
 pub mod identity;
 mod link;
-pub mod note;
 pub mod permanent_address;
 mod video;
 
@@ -40,7 +39,6 @@ pub fn router(
 ) -> Router {
     let routes = Router::new()
         .merge(public_write_limit.layer(public_writes()))
-        .merge(note::router())
         .merge(file::router(&file))
         .merge(identity::router())
         .merge(video::router())

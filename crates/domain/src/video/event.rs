@@ -1,4 +1,7 @@
-//! Facts about videos, as a wire contract: see `note/event.rs`.
+//! Facts about videos, in the past tense. They are a wire contract, so they
+//! carry primitives and ids, never other value objects. Besides the ids, they
+//! are the only domain types that derive serde. Never rename one in
+//! production: add `...V2`.
 use serde::{Deserialize, Serialize};
 
 use super::VideoId;

@@ -1,7 +1,7 @@
-//! The business rules, one module per aggregate (`note.rs` + `note/`), one
-//! file per concept: `note.rs` holds the entity (private fields, getters)
-//! and re-exports the rest; `note/factory.rs` its constructors (`Note::write`
-//! for the business, `Note::rehydrate` for repositories); `note/update.rs`
+//! The business rules, one module per aggregate (`video.rs` + `video/`), one
+//! file per concept: `video.rs` holds the entity (private fields, getters)
+//! and re-exports the rest; `video/factory.rs` its constructors (`Video::add`
+//! for the business, `Video::rehydrate` for repositories); `video/update.rs`
 //! the changes; then a file per value object, the access policy, events,
 //! errors and the repository trait it is stored through. No I/O.
 mod admins_only;
@@ -9,7 +9,6 @@ pub mod comment;
 pub mod file;
 pub mod identity;
 pub mod link;
-pub mod note;
 mod old_id;
 pub mod video;
 mod web_address;

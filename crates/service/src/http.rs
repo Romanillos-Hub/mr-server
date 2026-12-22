@@ -153,10 +153,6 @@ mod tests {
         let router = router(&service).await.unwrap();
         assert_eq!(status(&router, "/healthz").await, StatusCode::NO_CONTENT);
         assert_eq!(status(&router, "/health").await, StatusCode::OK);
-        assert_eq!(
-            status(&router, "/api/notes").await,
-            StatusCode::UNAUTHORIZED
-        );
         assert_eq!(status(&router, "/api/me").await, StatusCode::UNAUTHORIZED);
         service.close().await;
     }
@@ -169,7 +165,7 @@ mod tests {
         };
         let router = router(&service).await.unwrap();
         let bearer = bearer(&service).await;
-        for path in ["/api/me", "/api/notes"] {
+        for path in ["/api/me", "/api/videos"] {
             let request = Request::get(path)
                 .header(header::AUTHORIZATION, &bearer)
                 .body(Body::empty())
@@ -214,24 +210,24 @@ mod tests {
         };
         let router = router(&service).await.unwrap();
         let bearer = bearer(&service).await;
-        let note = format!("/api/notes/note_{}", "2".repeat(22));
+        let video = format!("/api/videos/vid_{}", "2".repeat(22));
         let big = "x".repeat(3 * 1024 * 1024);
         let extension = format!("{MEDIA_TYPE}; ext=\"https://jsonapi.org/ext/atomic\"");
         // (method, path, signed in, Accept, Content-Type, body) -> (status, code)
         let get = |path, signed_in, accept| ("GET", path, signed_in, accept, "", "");
-        let post = |kind, body| ("POST", "/api/notes", true, "*/*", kind, body);
+        let post = |kind, body| ("POST", "/api/videos", true, "*/*", kind, body);
         for ((method, path, signed_in, accept, kind, body), status, code) in [
-            (get("/api/notes", false, "*/*"), 401, "unauthenticated"),
+            (get("/api/me", false, "*/*"), 401, "unauthenticated"),
             (get("/api/nothing", true, "*/*"), 404, "not-found"),
-            (get(&note, true, "*/*"), 404, "note-not-found"),
-            (get("/api/notes", true, &extension), 406, "not-acceptable"),
+            (get(&video, true, "*/*"), 404, "video-not-found"),
+            (get("/api/videos", true, &extension), 406, "not-acceptable"),
             (
-                get("/api/notes?include=owner", true, "*/*"),
+                get("/api/videos?include=owner", true, "*/*"),
                 400,
                 "invalid-request",
             ),
             (
-                ("PUT", note.as_str(), true, "*/*", MEDIA_TYPE, "{}"),
+                ("PUT", video.as_str(), true, "*/*", MEDIA_TYPE, "{}"),
                 405,
                 "method-not-allowed",
             ),
@@ -243,7 +239,7 @@ mod tests {
             (post(MEDIA_TYPE, &big), 413, "request-too-large"),
             (post(MEDIA_TYPE, "{"), 400, "invalid-request"),
             // The ninth one the limit counts (an unknown route is not one).
-            (get("/api/notes", true, "*/*"), 429, "rate-limited"),
+            (get("/api/videos", true, "*/*"), 429, "rate-limited"),
         ] {
             let mut request = Request::builder()
                 .method(method)

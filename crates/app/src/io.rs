@@ -7,7 +7,6 @@ mod file_view;
 mod link_content_view;
 mod link_view;
 mod me;
-mod note_view;
 mod video_view;
 
 pub use comment_view::CommentView;
@@ -16,5 +15,4 @@ pub use file_view::FileView;
 pub use link_content_view::LinkContentView;
 pub use link_view::LinkView;
 pub use me::Me;
-pub use note_view::NoteView;
 pub use video_view::VideoView;

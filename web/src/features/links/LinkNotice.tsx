@@ -4,7 +4,7 @@ import { Alert, AlertDescription } from "@/ui/alert";
 
 export type LinkNotice = { kind: "added" | "edited" | "deleted"; name: string };
 
-/** As the notes' notice: it travels in the history entry's state (`main.tsx`). */
+/** As the videos' notice: it travels in the history entry's state (`main.tsx`). */
 export function LinkNoticeAlert() {
   const { t } = useTranslation();
   const notice = useRouterState({ select: (state) => state.location.state.linkNotice });

@@ -5,8 +5,6 @@ mod file;
 mod file_outbox;
 mod identity;
 mod link;
-mod note;
-mod note_outbox;
 mod video;
 mod video_outbox;
 

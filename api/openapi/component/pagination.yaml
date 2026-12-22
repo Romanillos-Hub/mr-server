@@ -4,7 +4,7 @@
 #
 # How every list is read a page at a time (hub-backend,
 # references/openapi.md). A list operation takes both parameters and answers
-# a collection document of its own spec (`NoteCollectionDocument`) with the
+# a collection document of its own spec (`VideoCollectionDocument`) with the
 # resources in `data` and the way on in `links`.
 # Not an API itself: it has no paths, and the generators only read the specs
 # in the folder above, which point here with

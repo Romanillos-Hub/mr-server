@@ -1,6 +1,8 @@
 //! One contract suite for the video repository and read model, run against
-//! every implementation: see `note.rs`. The libSQL database is shared by
-//! every test, so assertions look only at the test's own ids.
+//! every implementation (memory, libSQL). libSQL cases run only when
+//! `LIBSQL_TEST_URL` is set (plus `LIBSQL_TEST_AUTH_TOKEN` for a server that
+//! wants one); `just test` sets it. That database is shared by every test, so
+//! assertions look only at the test's own ids, never at counts of the table.
 use std::sync::Arc;
 
 use adapter::video::{VideoLibsqlRepository, VideoMemoryRepository};

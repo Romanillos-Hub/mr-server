@@ -1,4 +1,4 @@
-//! HTTP port for `api/openapi/comment.yaml`: see `note.rs`. The example of a
+//! HTTP port for `api/openapi/comment.yaml`: see `video.rs`. The example of a
 //! resource that people without an account read (`AuthViewer`) and write
 //! (`public_writes`).
 mod approve_comment;

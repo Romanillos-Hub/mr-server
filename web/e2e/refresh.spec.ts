@@ -20,13 +20,16 @@ function countTokenRequests(pages: Page[]) {
 }
 
 test("work continues after the access token expires, without the person noticing", async ({ page }) => {
-  await signIn(page, "/app/notes/new");
+  await signIn(page, "/app/links/new");
   const tokenRequests = countTokenRequests([page]);
   const title = unique("Tras caducar");
 
   await page.waitForTimeout(EXPIRED);
-  await page.getByLabel("Título").fill(title);
-  await page.getByRole("button", { name: "Guardar la nota" }).click();
+  await page.getByLabel("Nombre").fill(title);
+  await page.getByLabel("Dirección").fill("https://ejemplo.org/tras-caducar");
+  await page.getByLabel("Tipo").fill("link");
+  await page.getByLabel("Icono").fill("book");
+  await page.getByRole("button", { name: "Guardar el enlace" }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
   // One refresh served the command and the page load that followed.
@@ -36,15 +39,15 @@ test("work continues after the access token expires, without the person noticing
 test("two tabs whose tokens expire together both keep working (refresh tokens rotate)", async ({
   context,
 }) => {
-  // The heading is there before the notes are. Only the loaded list proves the
+  // The heading is there before the videos are. Only the loaded list proves the
   // tab got its token, so that the next wait outlives it.
   const loaded = (page: Page) =>
-    expect(page.getByRole("region", { name: "Notas" })).toHaveAttribute("aria-busy", "false");
+    expect(page.getByRole("region", { name: "Vídeos" })).toHaveAttribute("aria-busy", "false");
   const one = await context.newPage();
-  await signIn(one, "/app/notes");
+  await signIn(one, "/app/videos");
   await loaded(one);
   const two = await context.newPage();
-  await two.goto("/app/notes");
+  await two.goto("/app/videos");
   await loaded(two);
   const tokenRequests = countTokenRequests([one, two]);
 
@@ -54,7 +57,7 @@ test("two tabs whose tokens expire together both keep working (refresh tokens ro
     await Promise.all([one.reload(), two.reload()]);
     for (const page of [one, two]) {
       await loaded(page);
-      await expect(page).toHaveURL(/\/app\/notes$/);
+      await expect(page).toHaveURL(/\/app\/videos$/);
     }
     // The tab that waited for the lock found the other tab's new tokens.
     expect(tokenRequests, `round ${round}`).toEqual(Array(round).fill("refresh_token"));
@@ -64,8 +67,8 @@ test("two tabs whose tokens expire together both keep working (refresh tokens ro
 test("when the server no longer accepts the refresh token the person is asked to sign in again, and returns to where they were", async ({
   page,
 }) => {
-  await signIn(page, "/app/notes");
-  await expect(page.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
+  await signIn(page, "/app/videos");
+  await expect(page.getByRole("heading", { level: 1, name: "Vídeos" })).toBeVisible();
   // What "signed out everywhere" or a 30-day absence looks like to this tab.
   await page.evaluate(() => {
     const stored = JSON.parse(window.localStorage.getItem("hub.session") as string);
@@ -75,9 +78,9 @@ test("when the server no longer accepts the refresh token the person is asked to
   await page.waitForTimeout(EXPIRED);
   await page.reload();
 
-  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fnotes$/);
+  await expect(page).toHaveURL(/\/login\?next=%2Fapp%2Fvideos$/);
   await expect(page.getByText("Tu sesión ha caducado.")).toBeVisible();
   await login(page);
-  await expect(page).toHaveURL(/\/app\/notes$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
+  await expect(page).toHaveURL(/\/app\/videos$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Vídeos" })).toBeVisible();
 });

@@ -75,7 +75,7 @@ export function useEditLink(id: string) {
   });
 }
 
-/** As the notes': the caller `forget`s the link once it has left its page. */
+/** As the videos': the caller `forget`s the link once it has left its page. */
 export function useDeleteLink(id: string) {
   const queryClient = useQueryClient();
   const mutation = useMutation({

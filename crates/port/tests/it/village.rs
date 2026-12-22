@@ -9,9 +9,9 @@ use std::time::Duration;
 
 use adapter::{
     comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
-    link::LinkMemoryRepository, note::NoteMemoryRepository,
-    password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
-    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
+    link::LinkMemoryRepository, password_hasher_argon2::PasswordHasherArgon2,
+    random_bytes_os::RandomBytesOs, storage::StorageMemory,
+    token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
@@ -134,8 +134,6 @@ impl Village {
             links_read: links,
             comments: comments.clone(),
             comments_read: comments,
-            notes: Arc::<NoteMemoryRepository>::default(),
-            note_read: Arc::<NoteMemoryRepository>::default(),
             files: Arc::<FileMemoryRepository>::default(),
             file_read: Arc::<FileMemoryRepository>::default(),
             storage: Arc::new(StorageMemory::new()),

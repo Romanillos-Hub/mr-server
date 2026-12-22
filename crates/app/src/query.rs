@@ -10,12 +10,10 @@ mod get_file;
 mod get_file_content;
 mod get_link;
 mod get_me;
-mod get_note;
 mod get_video;
 mod list_comments;
 mod list_files;
 mod list_links;
-mod list_notes;
 mod list_videos;
 
 pub use follow_old_link_address::{FollowOldLinkAddress, FollowOldLinkAddressHandler};
@@ -26,15 +24,13 @@ pub use get_file::{GetFile, GetFileHandler};
 pub use get_file_content::{GetFileContent, GetFileContentHandler};
 pub use get_link::{GetLink, GetLinkHandler};
 pub use get_me::{GetMe, GetMeHandler};
-pub use get_note::{GetNote, GetNoteHandler};
 pub use get_video::{GetVideo, GetVideoHandler};
 pub use list_comments::{CommentList, ListComments, ListCommentsHandler};
 pub use list_files::{ListFiles, ListFilesHandler};
 pub use list_links::{ListLinks, ListLinksHandler};
-pub use list_notes::{ListNotes, ListNotesHandler};
 pub use list_videos::{ListVideos, ListVideosHandler};
 
-use crate::io::{CommentView, FileView, LinkView, NoteView, VideoView};
+use crate::io::{CommentView, FileView, LinkView, VideoView};
 
 use common::paginate::{Page, PageRequest, SortField, SortedCursor, SortedRequest};
 use domain::{
@@ -42,26 +38,8 @@ use domain::{
     comment::{CommentError, CommentId, CommentState},
     file::{FileError, FileId},
     link::{LinkError, LinkId},
-    note::{NoteError, NoteId},
     video::{QrCode, VideoError, VideoId},
 };
-
-#[async_trait::async_trait]
-pub trait NoteReadModel: Send + Sync {
-    /// The notes `actor` may see, most recently updated first (ties: newest
-    /// id first). Authorization for collections is a filter in the query
-    /// itself: own notes, or every note for an admin.
-    /// One page: the ones after `page.after()`.
-    async fn visible_to(
-        &self,
-        actor: &Actor,
-        page: PageRequest,
-    ) -> Result<Page<NoteView>, NoteError>;
-
-    /// `NotFound` if missing or not visible to `actor` (checked with the
-    /// domain's `may_access` after loading).
-    async fn by_id(&self, id: NoteId, actor: &Actor) -> Result<NoteView, NoteError>;
-}
 
 #[async_trait::async_trait]
 pub trait FileReadModel: Send + Sync {

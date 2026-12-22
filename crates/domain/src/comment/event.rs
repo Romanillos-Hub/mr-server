@@ -1,4 +1,4 @@
-//! Facts about comments, as a wire contract: see `note/event.rs`. They never
+//! Facts about comments, as a wire contract: see `video/event.rs`. They never
 //! carry the name or the text: those are personal data, and an event is kept
 //! after its comment is deleted.
 use serde::{Deserialize, Serialize};

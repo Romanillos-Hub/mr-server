@@ -1,5 +1,8 @@
-//! HTTP port for `api/openapi/video.yaml`: see `note.rs`. Anyone reads; the
-//! repository refuses the writes of whoever is not an admin.
+//! HTTP port for `api/openapi/video.yaml` (nested under `/api` by the
+//! service): the routes, and one file per operation. Handlers translate, call
+//! the application, translate back. A wire type used by one operation lives
+//! in its file; one shared by several gets its own (`video_resource`).
+//! Anyone reads; the repository refuses the writes of whoever is not an admin.
 mod add_video;
 mod delete_video;
 mod edit_video;

@@ -14,7 +14,6 @@ use adapter::{
     comment::CommentMemoryRepository,
     file::FileMemoryRepository,
     link::LinkMemoryRepository,
-    note::NoteMemoryRepository,
     storage::{S3Config, StorageLocal, StorageMemory, StorageS3},
     video::VideoMemoryRepository,
 };
@@ -109,8 +108,6 @@ impl World {
             links_read: Arc::<LinkMemoryRepository>::default(),
             comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
             comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
-            notes: Arc::new(NoteMemoryRepository::default()),
-            note_read: Arc::new(NoteMemoryRepository::default()),
             files: files.clone(),
             file_read: files.clone(),
             storage: storage.clone(),

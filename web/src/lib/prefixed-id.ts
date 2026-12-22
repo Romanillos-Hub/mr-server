@@ -1,5 +1,5 @@
 /**
- * Ids as the API writes them: `note_2HtQUwPKVvfDfZquL3oTVM`. The prefix says
+ * Ids as the API writes them: `vid_2HtQUwPKVvfDfZquL3oTVM`. The prefix says
  * what the id names; the rest is a UUID in the 22 characters of the Python
  * `shortuuid` package. The server's side is `crates/common/src/prefixed_id.rs`.
  */

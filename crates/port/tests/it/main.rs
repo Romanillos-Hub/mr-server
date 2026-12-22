@@ -5,7 +5,6 @@ mod file;
 mod identity;
 mod json_api;
 mod link;
-mod note;
 mod permanent_address;
 mod public_access;
 mod video;

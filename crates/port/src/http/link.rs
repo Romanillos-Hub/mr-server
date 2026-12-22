@@ -1,4 +1,4 @@
-//! HTTP port for `api/openapi/link.yaml`: see `note.rs`. Anyone reads; the
+//! HTTP port for `api/openapi/link.yaml`: see `video.rs`. Anyone reads; the
 //! repository refuses the writes of whoever is not an admin.
 mod add_link;
 mod delete_link;

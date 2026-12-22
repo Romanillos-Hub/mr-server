@@ -13,7 +13,7 @@ import {
 /**
  * Where the person is, from the routes that matched: every route with a
  * `staticData.crumb` adds one step. A crumb is a catalogue key, or a
- * component for names that come from data (a note's title). On a small
+ * component for names that come from data (a video's title). On a small
  * screen only the last two steps are shown.
  */
 export function Breadcrumbs({ className }: { className?: string }) {

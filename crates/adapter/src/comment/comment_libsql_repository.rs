@@ -1,5 +1,5 @@
 //! libSQL repository and read model (Bunny Database, libsql-server): see
-//! `note_libsql_repository.rs`.
+//! `video_libsql_repository.rs`.
 use std::sync::Arc;
 
 use async_trait::async_trait;

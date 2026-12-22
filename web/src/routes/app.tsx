@@ -1,12 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect, useRouter } from "@tanstack/react-router";
-import {
-  FolderIcon,
-  HouseIcon,
-  LinkIcon,
-  MessageSquareIcon,
-  NotebookTextIcon,
-  VideoIcon,
-} from "lucide-react";
+import { FolderIcon, HouseIcon, LinkIcon, MessageSquareIcon, VideoIcon } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { isAdmin, session, useSession } from "@/api";
@@ -84,12 +77,6 @@ function AppNav() {
         <Link to="/app/comments" className={navLinkVariants()}>
           <MessageSquareIcon aria-hidden="true" />
           {t("comments.title")}
-        </Link>
-      </li>
-      <li>
-        <Link to="/app/notes" className={navLinkVariants()}>
-          <NotebookTextIcon aria-hidden="true" />
-          {t("notes.title")}
         </Link>
       </li>
       <li>

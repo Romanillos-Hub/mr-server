@@ -67,47 +67,6 @@
     "title": "Te doy la bienvenida",
     "body": "Desde aquí cuidas los vídeos, los enlaces y los comentarios de Romanillos siempre abierto."
   },
-  "notes": {
-    "title": "Notas",
-    "new": "Escribir una nota",
-    "loading": "Cargo las notas…",
-    "loadError": "No he podido cargar las notas.",
-    "moreError": "No he podido cargar más notas.",
-    "empty": {
-      "title": "Aún no hay notas",
-      "body": "Escribe la primera y aparecerá aquí."
-    },
-    "updated": "Editada el {date}",
-    "created": "Escrita el {date}",
-    "noBody": "Esta nota no tiene texto.",
-    "edit": "Editar",
-    "editTitle": "Editar «{title}»",
-    "form": {
-      "title": "Título",
-      "titleHelp": "Hasta {max} caracteres.",
-      "body": "Texto",
-      "bodyHelp": "Opcional. Hasta {max} caracteres.",
-      "write": "Guardar la nota",
-      "save": "Guardar los cambios"
-    },
-    "done": {
-      "written": "He guardado «{title}».",
-      "edited": "He guardado los cambios en «{title}».",
-      "deleted": "He borrado «{title}»."
-    },
-    "delete": {
-      "action": "Borrar",
-      "title": "¿Borrar «{title}»?",
-      "body": "No podrás recuperarla.",
-      "yes": "Borrar"
-    },
-    "notFound": {
-      "title": "No encuentro esa nota",
-      "body": "Puede que se haya borrado, que el enlace esté mal o que no sea tuya.",
-      "back": "Ver las notas",
-      "crumb": "Nota"
-    }
-  },
   "files": {
     "title": "Archivos",
     "new": "Subir un archivo",
@@ -193,11 +152,6 @@
     "request-too-large": "Es demasiado grande para enviármelo. Acórtalo y prueba de nuevo.",
     "resource-mismatch": "Lo que me llega no corresponde a esta página. Recárgala y prueba de nuevo.",
     "read-only-member": "Ese dato no se puede cambiar.",
-    "note-title-required": "Escribe un título.",
-    "note-title-too-long": "El título puede tener hasta {max} caracteres.",
-    "note-body-too-long": "El texto puede tener hasta {max} caracteres.",
-    "note-already-exists": "Ya hay una nota con ese identificador. Guárdala otra vez y le doy uno nuevo.",
-    "note-not-found": "No encuentro esa nota.",
     "file-name-required": "El archivo necesita un nombre.",
     "file-name-too-long": "El nombre del archivo puede tener hasta {max} caracteres.",
     "file-empty": "El archivo está vacío.",

@@ -16,10 +16,15 @@ export async function adminHeaders(page: Page) {
   return { authorization: `Bearer ${(await grant.json()).access_token}`, "content-type": JSON_API };
 }
 
-export async function addVideo(page: Page, title: string, attributes: Record<string, unknown> = {}) {
+export async function addVideo(
+  page: Page,
+  title: string,
+  attributes: Record<string, unknown> = {},
+  headers?: Awaited<ReturnType<typeof adminHeaders>>,
+) {
   const id = newId("vid");
   const answer = await page.request.post("/api/videos", {
-    headers: await adminHeaders(page),
+    headers: headers ?? (await adminHeaders(page)),
     data: {
       data: {
         type: "videos",
@@ -39,6 +44,16 @@ export async function addVideo(page: Page, title: string, attributes: Record<str
   });
   expect(answer.status(), await answer.text()).toBe(201);
   return id;
+}
+
+/**
+ * Many videos in this order, for a list longer than a page. Only on the
+ * first-run server: on the shared one they would push the other tests' rows
+ * off the first page.
+ */
+export async function addVideos(page: Page, titles: string[]) {
+  const headers = await adminHeaders(page);
+  for (const title of titles) await addVideo(page, title, {}, headers);
 }
 
 /** Send a comment as anybody does: no token. It arrives pending. */

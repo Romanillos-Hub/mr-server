@@ -12,7 +12,7 @@ use adapter::{
 };
 use app::{
     mailer::Mailer,
-    query::{CommentReadModel, FileReadModel, LinkReadModel, NoteReadModel, VideoReadModel},
+    query::{CommentReadModel, FileReadModel, LinkReadModel, VideoReadModel},
     storage::{FileStorage, StorageError},
 };
 use common::outbox::{self, OutboxStore};
@@ -23,7 +23,6 @@ use domain::{
     file::FileRepository,
     identity::{RefreshStore, UserStore},
     link::LinkRepository,
-    note::NoteRepository,
     video::VideoRepository,
 };
 use tokio::sync::Notify;
@@ -33,8 +32,6 @@ use tokio::sync::Notify;
 pub struct Adapters {
     pub users: Arc<dyn UserStore>,
     pub refresh: Arc<dyn RefreshStore>,
-    pub notes: Arc<dyn NoteRepository>,
-    pub notes_read: Arc<dyn NoteReadModel>,
     pub files: Arc<dyn FileRepository>,
     pub files_read: Arc<dyn FileReadModel>,
     pub videos: Arc<dyn VideoRepository>,
@@ -54,11 +51,9 @@ impl Adapters {
                 use adapter::file::FileLibsqlRepository;
                 use adapter::identity::IdentityLibsqlStore;
                 use adapter::link::LinkLibsqlRepository;
-                use adapter::note::NoteLibsqlRepository;
                 use adapter::video::VideoLibsqlRepository;
                 // One Database (one HTTP client) for the whole app.
                 let identity = Arc::new(IdentityLibsqlStore::new(database.clone()));
-                let notes = Arc::new(NoteLibsqlRepository::new(database.clone(), wake.clone()));
                 let files = Arc::new(FileLibsqlRepository::new(database.clone(), wake.clone()));
                 let videos = Arc::new(VideoLibsqlRepository::new(database.clone(), wake.clone()));
                 let links = Arc::new(LinkLibsqlRepository::new(database.clone()));
@@ -67,8 +62,6 @@ impl Adapters {
                 Self {
                     users: identity.clone(),
                     refresh: identity,
-                    notes: notes.clone(),
-                    notes_read: notes,
                     files: files.clone(),
                     files_read: files,
                     videos: videos.clone(),

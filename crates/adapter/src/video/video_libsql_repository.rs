@@ -1,5 +1,8 @@
-//! libSQL repository and read model (Bunny Database, libsql-server): see
-//! `note_libsql_repository.rs`.
+//! libSQL repository and read model (Bunny Database, libsql-server). The SQL
+//! and the stored shapes are SQLite's (same migrations); the client is the
+//! `libsql` crate over HTTP. A write is one interactive transaction: it
+//! starts with `BEGIN IMMEDIATE` (SQLite's `SELECT ... FOR UPDATE`), and the
+//! outbox insert rides in it with the change, all or nothing.
 use std::sync::Arc;
 
 use async_trait::async_trait;

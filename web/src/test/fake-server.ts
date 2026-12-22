@@ -36,12 +36,18 @@ export function fakeServer(answer: (request: Sent) => Answer) {
 }
 
 /** An error document with one problem. */
-export function refusal(status: number, code: string, pointer?: string) {
+export function refusal(status: number, code: string, pointer?: string, meta?: Record<string, unknown>) {
   return {
     status,
     body: {
       errors: [
-        { status: String(status), code, title: "developer text", ...(pointer && { source: { pointer } }) },
+        {
+          status: String(status),
+          code,
+          title: "developer text",
+          ...(pointer && { source: { pointer } }),
+          ...(meta && { meta }),
+        },
       ],
     },
   };

@@ -92,7 +92,7 @@ export function useChangeVideoLinks(id: string) {
   });
 }
 
-/** As the notes': the caller `forget`s the video once it has left its page. */
+/** The caller `forget`s the video once it has left its page. */
 export function useDeleteVideo(id: string) {
   const queryClient = useQueryClient();
   const mutation = useMutation({

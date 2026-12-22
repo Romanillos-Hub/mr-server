@@ -40,7 +40,7 @@ pub(crate) const NOT_STORED: HeaderValue = HeaderValue::from_static("private, no
 /// A kind of resource: one constant per kind, next to its wire type.
 #[derive(Debug, Clone, Copy)]
 pub struct ResourceType {
-    /// The `type` member. The same word as the collection's path: `notes`.
+    /// The `type` member. The same word as the collection's path: `videos`.
     pub name: &'static str,
     /// Attributes and relationships a client sees but never sends: a request
     /// that carries one is a 403, not a silent no-op.

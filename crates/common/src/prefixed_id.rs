@@ -1,4 +1,4 @@
-//! Ids as the outside world sees them: `note_2HtQUwPKVvfDfZquL3oTVM`. A
+//! Ids as the outside world sees them: `vid_2HtQUwPKVvfDfZquL3oTVM`. A
 //! prefix of 2 to 4 letters says what the id names, so one found in a log, a
 //! URL or an email explains itself and cannot be used where another kind is
 //! expected; the rest is the UUID as the Python `shortuuid` package writes it.
