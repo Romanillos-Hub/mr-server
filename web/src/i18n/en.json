@@ -473,6 +473,90 @@
       "crumb": "Link"
     }
   },
+  "videos": {
+    "title": "Videos",
+    "new": "Add a video",
+    "loading": "Loading the videos…",
+    "loadError": "I couldn’t load the videos.",
+    "moreError": "I couldn’t load more videos.",
+    "empty": {
+      "title": "No videos yet",
+      "body": "Each video tells one place of the village. Add the first one."
+    },
+    "withQr": "Has a QR",
+    "withoutQr": "No QR",
+    "created": "Added on {date}",
+    "updated": "Changed on {date}",
+    "details": "Details",
+    "edit": "Edit",
+    "editTitle": "Edit “{title}”",
+    "form": {
+      "title": "Title",
+      "titleHelp": "Up to {max} characters.",
+      "description": "Description",
+      "addressHelp": "Addresses start with http:// or https://.",
+      "imageUrl": "Image",
+      "videoUrl": "Video",
+      "downloadUrl": "Download link",
+      "postUrl": "Blog post",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudeRequired": "Enter the latitude.",
+      "longitudeRequired": "Enter the longitude.",
+      "qrCode": "QR code",
+      "qrCodeHelp": "Optional: leave it empty if the place has no panel yet. Unaccented letters, numbers, hyphens and underscores.",
+      "add": "Save the video",
+      "save": "Save changes"
+    },
+    "newCode": {
+      "title": "Change the QR code?",
+      "warning": "Panels already printed with the code “{code}” will stop leading to this video: they will open the blog’s front page.",
+      "yes": "Change the code"
+    },
+    "qr": {
+      "title": "QR code",
+      "image": "QR code of “{title}”",
+      "help": "This is the address on its panel. Open it to try where it leads.",
+      "svg": "Download SVG",
+      "png": "Download PNG",
+      "pngFailed": "I couldn’t make the PNG. Download the SVG.",
+      "none": "This video has no code, so there is no QR to draw or download. Edit it to add the code of its panel."
+    },
+    "links": {
+      "title": "Links of this video",
+      "new": "Add a link",
+      "add": "Save the link",
+      "save": "Save changes",
+      "empty": "This video has no links of its own.",
+      "editOne": "Edit “{name}”",
+      "deleteOne": "Delete “{name}”",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteBody": "It will no longer be on this video, and you can’t get it back.",
+      "done": {
+        "added": "I’ve added “{name}”.",
+        "edited": "I’ve saved the changes to “{name}”.",
+        "deleted": "I’ve deleted “{name}”."
+      }
+    },
+    "done": {
+      "added": "I’ve added “{title}”.",
+      "edited": "I’ve saved the changes to “{title}”.",
+      "deleted": "I’ve deleted “{title}”."
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete “{title}”?",
+      "body": "Its links and comments are deleted too, and none of it can be recovered.",
+      "qr": "Its QR will lead to the blog’s front page.",
+      "yes": "Delete"
+    },
+    "notFound": {
+      "title": "I can’t find that video",
+      "body": "It may have been deleted, or the address is wrong.",
+      "back": "See the videos",
+      "crumb": "Video"
+    }
+  },
   "tour": {
     "skills": "Explained in: {skills}",
     "notes": {

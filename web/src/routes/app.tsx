@@ -6,6 +6,7 @@ import {
   LinkIcon,
   NotebookTextIcon,
   UsersRoundIcon,
+  VideoIcon,
 } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -62,6 +63,12 @@ function AppNav() {
         <Link to="/app" activeOptions={{ exact: true }} className={navLinkVariants()}>
           <HouseIcon aria-hidden="true" />
           {t("shell.home")}
+        </Link>
+      </li>
+      <li>
+        <Link to="/app/videos" className={navLinkVariants()}>
+          <VideoIcon aria-hidden="true" />
+          {t("videos.title")}
         </Link>
       </li>
       <li>

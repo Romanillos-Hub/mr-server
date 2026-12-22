@@ -473,6 +473,90 @@
       "crumb": "Enlace"
     }
   },
+  "videos": {
+    "title": "Vídeos",
+    "new": "Añadir un vídeo",
+    "loading": "Cargo los vídeos…",
+    "loadError": "No he podido cargar los vídeos.",
+    "moreError": "No he podido cargar más vídeos.",
+    "empty": {
+      "title": "Aún no hay vídeos",
+      "body": "Cada vídeo cuenta un sitio del pueblo. Añade el primero."
+    },
+    "withQr": "Con QR",
+    "withoutQr": "Sin QR",
+    "created": "Añadido el {date}",
+    "updated": "Cambiado el {date}",
+    "details": "Datos",
+    "edit": "Editar",
+    "editTitle": "Editar «{title}»",
+    "form": {
+      "title": "Título",
+      "titleHelp": "Hasta {max} caracteres.",
+      "description": "Descripción",
+      "addressHelp": "Las direcciones empiezan por http:// o https://.",
+      "imageUrl": "Imagen",
+      "videoUrl": "Vídeo",
+      "downloadUrl": "Enlace de descarga",
+      "postUrl": "Entrada del blog",
+      "latitude": "Latitud",
+      "longitude": "Longitud",
+      "latitudeRequired": "Escribe la latitud.",
+      "longitudeRequired": "Escribe la longitud.",
+      "qrCode": "Código QR",
+      "qrCodeHelp": "Opcional: déjalo vacío si el sitio aún no tiene panel. Letras sin tilde, números, guiones y guiones bajos.",
+      "add": "Guardar el vídeo",
+      "save": "Guardar los cambios"
+    },
+    "newCode": {
+      "title": "¿Cambiar el código QR?",
+      "warning": "Los paneles ya impresos con el código «{code}» dejarán de llevar a este vídeo: abrirán la portada del blog.",
+      "yes": "Cambiar el código"
+    },
+    "qr": {
+      "title": "Código QR",
+      "image": "Código QR de «{title}»",
+      "help": "Es la dirección de su panel. Ábrela para probar a dónde lleva.",
+      "svg": "Descargar SVG",
+      "png": "Descargar PNG",
+      "pngFailed": "No he podido crear el PNG. Descarga el SVG.",
+      "none": "Este vídeo no tiene código, así que no hay QR que dibujar ni descargar. Edítalo para añadir el código de su panel."
+    },
+    "links": {
+      "title": "Enlaces del vídeo",
+      "new": "Añadir un enlace",
+      "add": "Guardar el enlace",
+      "save": "Guardar los cambios",
+      "empty": "Este vídeo no tiene enlaces propios.",
+      "editOne": "Editar «{name}»",
+      "deleteOne": "Borrar «{name}»",
+      "deleteTitle": "¿Borrar «{name}»?",
+      "deleteBody": "Dejará de verse en este vídeo y no podrás recuperarlo.",
+      "done": {
+        "added": "He añadido «{name}».",
+        "edited": "He guardado los cambios en «{name}».",
+        "deleted": "He borrado «{name}»."
+      }
+    },
+    "done": {
+      "added": "He añadido «{title}».",
+      "edited": "He guardado los cambios en «{title}».",
+      "deleted": "He borrado «{title}»."
+    },
+    "delete": {
+      "action": "Borrar",
+      "title": "¿Borrar «{title}»?",
+      "body": "Se borran también sus enlaces y sus comentarios, y no podrás recuperar nada.",
+      "qr": "Su QR llevará a la portada del blog.",
+      "yes": "Borrar"
+    },
+    "notFound": {
+      "title": "No encuentro ese vídeo",
+      "body": "Puede que se haya borrado o que la dirección esté mal.",
+      "back": "Ver los vídeos",
+      "crumb": "Vídeo"
+    }
+  },
   "tour": {
     "skills": "Lo explica: {skills}",
     "notes": {
