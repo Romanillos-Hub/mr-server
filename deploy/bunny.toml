@@ -24,7 +24,7 @@ storage_region = "eu-west-1"  # where the data rests; the ids are in GET /databa
 # host part of these variables. DNS is yours (CNAME to the endpoint's
 # address); free certificates are requested once DNS points at it.
 [hostnames]
-from_env = ["APP_URL", "SITE_URL"]
+from_env = ["DEPLOY_HOSTNAMES"]
 # Pull zone settings the service needs: the container must see the visitor's
 # Host, and the cache must keep one entry per host (hub-devops bunny.md).
 forward_host_header = true

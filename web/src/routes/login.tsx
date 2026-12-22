@@ -1,7 +1,6 @@
 import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { session } from "@/api";
 import { LoginScreen } from "@/features/session/LoginScreen";
-import { useSiteUrl } from "@/features/site/useSiteUrl";
 import { safeNext } from "@/lib/safe-next";
 
 // Without a valid `next`, signing in leads to the app's first page.
@@ -20,14 +19,13 @@ export const Route = createFileRoute("/login")({
 function LoginRoute() {
   const { next } = Route.useSearch();
   const router = useRouter();
-  const site = useSiteUrl();
   return (
     <LoginScreen
       expired={session.endReason() === "expired"}
       // navigate, not history.push: its promise resolves once the next page
       // has loaded, and the form waits for it.
       onLoggedIn={() => router.navigate({ href: safeNext(next, AFTER_LOGIN) })}
-      home={site ? { href: site, isSite: true } : { href: "/", isSite: false }}
+      home={{ href: "/", isSite: false }}
     />
   );
 }

@@ -7,7 +7,6 @@ import { createApiClient } from "./client";
 import type { paths as CommentsPaths } from "./comment";
 import type { paths as IdentityPaths } from "./identity";
 import type { paths as LinksPaths } from "./link";
-import type { paths as SitePaths } from "./site";
 import type { paths as VideosPaths } from "./video";
 
 export { session } from "./browser-session";
@@ -21,4 +20,3 @@ export const identityApi = createApiClient<IdentityPaths>(session);
 export const videosApi = createApiClient<VideosPaths>(session);
 export const linksApi = createApiClient<LinksPaths>(session);
 export const commentsApi = createApiClient<CommentsPaths>(session);
-export const siteApi = createApiClient<SitePaths>(session);
