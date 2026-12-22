@@ -11,8 +11,9 @@ import {
 } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { session, useSession } from "@/api";
+import { isAdmin, session, useSession } from "@/api";
 import { AppShell } from "@/features/shell/AppShell";
+import { NotAllowed } from "@/features/shell/NotAllowed";
 import { buttonVariants } from "@/ui/button";
 import { NavList, navLinkVariants } from "@/ui/nav";
 import { PageMessage } from "@/ui/page-message";
@@ -48,6 +49,9 @@ function AppLayout() {
   }, [state.status, router]);
 
   if (state.status === "anonymous") return null;
+  // The administration is for the admin role. The API refuses anyway; this
+  // spares showing pages that could not work.
+  if (!isAdmin(state)) return <NotAllowed onLogout={() => void session.logout()} />;
   return (
     <AppShell nav={<AppNav />}>
       <Outlet />

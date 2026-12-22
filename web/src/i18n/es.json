@@ -65,7 +65,7 @@
   },
   "home": {
     "title": "Te doy la bienvenida",
-    "body": "Este es el principio de tu proyecto. Esto es lo que ya funciona: pruébalo, cópialo para lo tuyo y borra lo que sobre."
+    "body": "Desde aquí cuidas los vídeos, los enlaces y los comentarios de Romanillos siempre abierto."
   },
   "organizations": {
     "title": "Organizaciones",
@@ -609,47 +609,6 @@
       "count": "{count, plural, =0 {No tienes comentarios por revisar.} one {Tienes # comentario por revisar.} other {Tienes # comentarios por revisar.}}",
       "more": "Tienes más de {count} comentarios por revisar.",
       "review": "Revisar los comentarios"
-    }
-  },
-  "tour": {
-    "skills": "Lo explica: {skills}",
-    "notes": {
-      "title": "Notas, de principio a fin",
-      "body": "Un ejemplo completo: lista, escribir, editar y borrar, con cada estado (cargando, vacía, error, no encontrada).",
-      "action": "Ver las notas"
-    },
-    "organizations": {
-      "title": "Organizaciones y actividades",
-      "body": "El ejemplo grande: miembros y gestoras, actividades con plazas limitadas, inscripciones, orden, filtros y quién puede hacer qué.",
-      "action": "Ver las organizaciones"
-    },
-    "files": {
-      "title": "Archivos: subir, ver y borrar",
-      "body": "Subo archivos de hasta 10 MB, decido su tipo por el contenido y los sirvo con enlaces firmados que caducan en minutos.",
-      "action": "Ver los archivos"
-    },
-    "site": {
-      "title": "La web pública",
-      "body": "La sirve el mismo servidor en su propio dominio, para buscadores y agentes de IA: páginas en Markdown, formulario de contacto, sitemap y llms.txt.",
-      "action": "Ir a la web"
-    },
-    "account": {
-      "title": "Tu cuenta",
-      "body": "Arriba a la derecha cambias el idioma y el tema, o sales. La sesión se renueva sola, y al salir la cierro también en el servidor."
-    },
-    "health": {
-      "title": "Salud y métricas",
-      "body": "/health dice si la base de datos y el correo responden; /metrics da los números para el panel de monitorización, con token.",
-      "action": "Ver /health"
-    },
-    "mail": {
-      "title": "Correo en desarrollo",
-      "body": "Mientras desarrollas, cada correo que envía el servidor llega a Mailpit en vez de salir a internet.",
-      "action": "Abrir Mailpit"
-    },
-    "ship": {
-      "title": "Publicar",
-      "body": "Una sola orden, just ship, comprueba, prueba, construye y publica en bunny.net. Los secretos viajan cifrados en el repositorio."
     }
   }
 }
