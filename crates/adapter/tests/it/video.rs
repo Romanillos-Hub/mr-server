@@ -201,6 +201,8 @@ async fn an_id_and_a_code_are_used_once(b: Backend) {
     };
     let same_id = add(first.id(), None).await;
     assert!(matches!(same_id, Err(VideoError::AlreadyExists)));
+    let events = b.outbox.events_for(first.id()).await;
+    assert_eq!(events, [VideoEvent::ADDED], "nothing for the refused one");
     let refused = VideoId::generate();
     let same_code = add(refused, Some(code.clone())).await;
     assert!(matches!(same_code, Err(VideoError::QrCodeTaken)));
@@ -310,6 +312,71 @@ async fn the_pages_follow_one_another_both_ways(b: Backend) {
     }
 }
 
+/// Twenty concurrent edits of one video: if the lock were missing, some
+/// would read the same old title and their changes would be lost.
+async fn concurrent_edits_never_lose_an_update(b: Backend) {
+    let id = added(&b, None, t0()).await.id();
+    let start = Arc::new(tokio::sync::Barrier::new(20));
+    let mut tasks = tokio::task::JoinSet::new();
+    for _ in 0..20 {
+        let (repo, start) = (b.repo.clone(), start.clone());
+        tasks.spawn(async move {
+            let admin = person(Role::Admin);
+            start.wait().await;
+            let append: VideoUpdateFn<'_> = Box::new(move |video| {
+                let title = format!("{}x", VideoView::from(&*video).title);
+                let changes = VideoChanges {
+                    title: Some(VideoTitle::new(&title).unwrap()),
+                    ..Default::default()
+                };
+                Ok(video.edit(&admin, changes, t0()))
+            });
+            repo.update(id, &admin, append).await
+        });
+    }
+    for result in tasks.join_all().await {
+        result.unwrap();
+    }
+    let title = b.read.by_id(id).await.unwrap().title;
+    assert_eq!(title, format!("Lavadero{}", "x".repeat(20)));
+}
+
+async fn a_refused_delete_keeps_the_video(b: Backend) {
+    let video = added(&b, None, t0()).await;
+    let admin = person(Role::Admin);
+    let f = Box::new(|_: &Video| Err(VideoError::TitleRequired));
+    let refused = b.repo.delete(video.id(), &admin, f).await;
+    assert!(matches!(refused, Err(VideoError::TitleRequired)));
+    let kept = b.read.by_id(video.id()).await.unwrap();
+    assert_eq!(kept, VideoView::from(&video));
+    let events = b.outbox.events_for(video.id()).await;
+    assert_eq!(events, [VideoEvent::ADDED]);
+}
+
+/// A cursor is a place, not a row: deleting the last video of a page neither
+/// skips nor repeats any of the ones still to come.
+async fn a_cursor_outlives_the_deletion_of_its_video(b: Backend) {
+    // Older than every other test's video, so an oldest-first list of the
+    // shared database starts with these four.
+    let at = t0() - Duration::days(365 * 30);
+    let mut ids = Vec::new();
+    for n in 0..4 {
+        ids.push(added(&b, None, at + Duration::microseconds(n)).await.id());
+    }
+    let sort: Sort<CreationSort> = "createdAt".parse().unwrap();
+    let request = SortedRequest::new(Some(2), sort, None).unwrap();
+    let first = b.read.list(&request).await.unwrap();
+    assert_eq!(first.items[1].id, ids[1]);
+    let admin = person(Role::Admin);
+    let gone = Box::new(move |video: &Video| Ok(video.delete(&admin)));
+    b.repo.delete(ids[1], &admin, gone).await.unwrap();
+
+    let request = SortedRequest::new(Some(2), sort, first.next).unwrap();
+    let rest = b.read.list(&request).await.unwrap();
+    let rest: Vec<VideoId> = rest.items.iter().map(|video| video.id).collect();
+    assert_eq!(rest, [ids[2], ids[3]]);
+}
+
 /// Ten videos want the same code at once: one gets it.
 async fn a_code_wanted_at_once_goes_to_one_video(b: Backend) {
     let code = new_code();
@@ -357,4 +424,7 @@ contract_suite!(
     only_an_admin_changes_one_and_a_missing_one_is_not_found,
     the_pages_follow_one_another_both_ways,
     a_code_wanted_at_once_goes_to_one_video,
+    concurrent_edits_never_lose_an_update,
+    a_refused_delete_keeps_the_video,
+    a_cursor_outlives_the_deletion_of_its_video,
 );

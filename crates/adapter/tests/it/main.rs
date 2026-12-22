@@ -10,6 +10,7 @@ mod note;
 mod note_outbox;
 mod organization;
 mod video;
+mod video_outbox;
 
 use std::sync::Arc;
 

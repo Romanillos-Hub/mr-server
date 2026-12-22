@@ -5,6 +5,7 @@ mod club;
 mod comment;
 mod file;
 mod identity;
+mod json_api;
 mod link;
 mod membership;
 mod note;

@@ -1,4 +1,4 @@
-//! The world of the video, link, comment and permanent address tests: the
+//! The world of the video, link, comment, JSON:API and permanent address tests: the
 //! real routers where the server puts them, people with and without an
 //! account, the in-memory adapters and a controllable clock.
 use std::sync::{
@@ -22,12 +22,14 @@ use app::{
 use axum::{
     Router,
     body::Body,
-    http::{HeaderMap, Method, Request, header},
+    http::{self, HeaderMap, Method, Request, header},
+    response::Response,
 };
 use common::{
     auth::JwtAuthenticator,
     file::{DEFAULT_MAX_UPLOAD_BYTES, LinkSigner},
     jsonapi::MEDIA_TYPE,
+    messaging::Envelope,
     rate_limit::RateLimit,
 };
 use domain::{
@@ -99,6 +101,7 @@ pub struct Village {
     router: Router,
     application: Arc<Application>,
     clock: Arc<TestClock>,
+    videos: Arc<VideoMemoryRepository>,
     pub admin: Person,
     /// Signed in, without the admin role.
     pub member: Person,
@@ -121,6 +124,7 @@ impl Village {
             JwtAuthenticator::new(signer.public_key_pem().as_bytes(), ISSUER, AUDIENCE).unwrap();
         let store = Arc::new(IdentityMemoryStore::default());
         let videos = Arc::new(VideoMemoryRepository::default());
+        let outbox = videos.clone();
         let links = Arc::new(LinkMemoryRepository::default());
         let comments = Arc::new(CommentMemoryRepository::new(videos.clone()));
         let clock = Arc::new(TestClock(AtomicI64::new(1_800_000_000)));
@@ -164,6 +168,7 @@ impl Village {
                 .merge(permanent_address::router(application.clone())),
             application,
             clock,
+            videos: outbox,
             admin,
             member,
             _dir: dir,
@@ -177,6 +182,20 @@ impl Village {
 
     pub fn application(&self) -> &Application {
         &self.application
+    }
+
+    /// The events of videos and comments, oldest first.
+    pub fn outbox(&self) -> Vec<Envelope> {
+        self.videos.outbox()
+    }
+
+    /// Someone signed in with `role`.
+    pub async fn person(&self, role: &str) -> Person {
+        person(&self.application, role).await
+    }
+
+    pub async fn send(&self, request: Request<Body>) -> Response {
+        self.router.clone().oneshot(request).await.unwrap()
     }
 
     /// `path` is whole: `/api/videos`, `/video`.
@@ -315,6 +334,15 @@ async fn person(application: &Application, role: &str) -> Person {
     };
     let pair = command.password_grant.handle(grant).await.unwrap();
     Person(format!("Bearer {}", pair.access_token))
+}
+
+/// For a request the methods of `Village` cannot make.
+pub fn request(by: Option<&Person>, path: &str) -> http::request::Builder {
+    let request = Request::builder().uri(path);
+    match by {
+        Some(Person(bearer)) => request.header(header::AUTHORIZATION, bearer),
+        None => request,
+    }
 }
 
 /// A whole video to add; `attributes` go over the usual ones.
