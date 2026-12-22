@@ -108,8 +108,9 @@ going to be removed; nothing of the product uses them.
   - name of 1 to 50 characters and text of 1 to 1 000, after trimming. It is
     text: markup is kept as it was written and means nothing. Control
     characters are dropped (line breaks stay in the text);
-  - the video exists (`comment-video-unknown`), decided by the foreign key, so
-    a comment cannot outlive a video deleted at that moment;
+  - the video exists (`comment-video-unknown`), checked in the
+    transaction that stores the comment, so none outlives a video deleted at
+    that moment;
   - approving an approved one, or unapproving a pending one, changes nothing
     and records nothing;
   - at most 5 sent per minute from one address
