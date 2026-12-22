@@ -16,7 +16,7 @@ hooks:
     @echo "git hooks enabled: pushing now runs just check"
 
 # Everything that must pass before a change is done.
-check: fmt-check lint deny features migrations toolchain infra-test web-check
+check: fmt-check lint deny features migrations toolchain infra-test old-data-test web-check
 
 fmt-check:
     cargo fmt --all --check
@@ -48,6 +48,22 @@ toolchain:
 # Every scenario in features/ has a test that points at it.
 features:
     python3 -I -B script/check-features.py
+
+# Bring the old API's videos and links into the server at <url>, with the admin
+# of IMPORT_ADMIN_EMAIL and IMPORT_ADMIN_PASSWORD. Also: --dry-run,
+# --overwrite, --from https://api.romanillos.net
+import-old-data url *args:
+    python3 -I -B script/import_old_data.py --to {{quote(url)}} {{args}}
+
+# Ask the server at <url> for every address the old API answered (GET only).
+# Also: --host api.romanillos.net, --old
+check-old-addresses url *args:
+    python3 -I -B script/check_old_addresses.py --base {{quote(url)}} {{args}}
+
+# offline tests of those two
+old-data-test:
+    python3 -I -B script/test_import_old_data.py
+    python3 -I -B script/test_check_old_addresses.py
 
 # Everything, on memory and every database backend this project keeps:
 # SQLite on temp files, Postgres and libSQL in throwaway containers; file

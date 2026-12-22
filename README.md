@@ -25,6 +25,35 @@ just hooks        # once: every push runs just check
 the app updates in place on every frontend change. Emails land in Mailpit at
 <http://localhost:8025>.
 
+## The old data and its addresses
+
+The videos and links of the old API come in through this server's own API.
+The admin's email and password are read from the environment, never from an
+argument, and are only sent over `https` (or to localhost).
+
+```sh
+read -rp 'Admin email: ' IMPORT_ADMIN_EMAIL
+read -rsp 'Password: ' IMPORT_ADMIN_PASSWORD
+export IMPORT_ADMIN_EMAIL IMPORT_ADMIN_PASSWORD
+just import-old-data https://<server> --dry-run    # says what it would do
+just import-old-data https://<server>
+just check-old-addresses https://<server>
+```
+
+`import-old-data` reads `script/qr-baseline.json`, the old API's answers of
+its last recorded day, or the old API itself with
+`--from https://api.romanillos.net` (only read). It can be run again: what is
+equal is left alone, what differs (an admin may have corrected it) is listed
+and only written over with `--overwrite`, and nothing is deleted. It ends by
+reading everything back, and exits with an error if any field differs.
+
+`check-old-addresses` asks for the 35 recorded addresses, the printed QR
+codes among them, with `GET` only. It compares with the old data, so a title
+corrected afterwards shows as a failure. `--host api.romanillos.net` asks a
+server before the name points at it, and `--old` expects the old API's own
+answers, to confirm a rollback:
+`just check-old-addresses https://api.romanillos.net --old`.
+
 ## Where things are
 
 | Path | What | Conventions |
@@ -43,7 +72,7 @@ the app updates in place on every frontend change. Emails land in Mailpit at
 | `brand/` | copy of the hub brand | hub-brand |
 | `docker/Dockerfile`, `deploy/` | image, `just ship`, targets, `bunny.toml` (desired bunny.net state), backups | hub-devops |
 | `compose.yaml`, `dev/`, `docker/dev_*.Dockerfile`, `compose.prod.yaml` | local environments | hub-starter |
-| `script/` | feature, toolchain and coverage checks, test services, `bunny-apply.py` | hub-devops |
+| `script/` | feature, toolchain and coverage checks, test services, `bunny-apply.py`, the import of the old data and the check of its addresses | hub-devops |
 | `.githooks/`, `deny.toml`, `rustfmt.toml` | pre-push gate, dependency policy, formatting | hub-devops |
 | `docs/badges/` | the README badges (rewritten by `just coverage`) | hub-devops |
 
