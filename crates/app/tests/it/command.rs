@@ -9,5 +9,6 @@ mod remove_blob;
 mod replace_file;
 mod revoke;
 mod revoke_all;
+mod send_comment;
 mod upload_file;
 mod write_note;

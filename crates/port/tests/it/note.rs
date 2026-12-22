@@ -9,11 +9,12 @@ use std::sync::{
 };
 
 use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
-use adapter::{file::FileMemoryRepository, note::NoteMemoryRepository, storage::StorageMemory};
 use adapter::{
-    identity::IdentityMemoryStore, password_hasher_argon2::PasswordHasherArgon2,
-    random_bytes_os::RandomBytesOs, token_signer_ed25519::TokenSignerEd25519,
+    comment::CommentMemoryRepository, identity::IdentityMemoryStore, link::LinkMemoryRepository,
+    password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
+    token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
+use adapter::{file::FileMemoryRepository, note::NoteMemoryRepository, storage::StorageMemory};
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
     command::{CreateUser, PasswordGrant},
@@ -71,6 +72,12 @@ impl World {
         let notes = Arc::new(NoteMemoryRepository::default());
         let clock = Arc::new(TestClock(AtomicI64::new(1_800_000_000)));
         let application = Arc::new(Application::new(Outputs {
+            videos: Arc::<VideoMemoryRepository>::default(),
+            videos_read: Arc::<VideoMemoryRepository>::default(),
+            links: Arc::<LinkMemoryRepository>::default(),
+            links_read: Arc::<LinkMemoryRepository>::default(),
+            comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+            comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
             notes: notes.clone(),
             note_read: notes.clone(),
             files: Arc::new(FileMemoryRepository::default()),

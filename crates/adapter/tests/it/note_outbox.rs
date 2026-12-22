@@ -14,6 +14,9 @@ use std::sync::{
     atomic::{AtomicUsize, Ordering},
 };
 
+use adapter::comment::CommentMemoryRepository;
+use adapter::link::LinkMemoryRepository;
+use adapter::video::VideoMemoryRepository;
 use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{file::FileMemoryRepository, note::NoteMemoryRepository, storage::StorageMemory};
 use app::{
@@ -63,6 +66,12 @@ async fn note_events_reach_the_handler_once(
     outbox: &dyn OutboxStore,
 ) {
     let app = Application::new(Outputs {
+        videos: Arc::<VideoMemoryRepository>::default(),
+        videos_read: Arc::<VideoMemoryRepository>::default(),
+        links: Arc::<LinkMemoryRepository>::default(),
+        links_read: Arc::<LinkMemoryRepository>::default(),
+        comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+        comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
         notes: repo,
         note_read: read,
         files: Arc::new(FileMemoryRepository::default()),

@@ -12,9 +12,12 @@ use std::sync::{
 
 use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
+    comment::CommentMemoryRepository,
     file::FileMemoryRepository,
+    link::LinkMemoryRepository,
     note::NoteMemoryRepository,
     storage::{S3Config, StorageLocal, StorageMemory, StorageS3},
+    video::VideoMemoryRepository,
 };
 use adapter::{
     identity::IdentityMemoryStore, password_hasher_argon2::PasswordHasherArgon2,
@@ -101,6 +104,12 @@ impl World {
         let store = Arc::new(IdentityMemoryStore::default());
         let files = Arc::new(FileMemoryRepository::default());
         let application = Arc::new(Application::new(Outputs {
+            videos: Arc::<VideoMemoryRepository>::default(),
+            videos_read: Arc::<VideoMemoryRepository>::default(),
+            links: Arc::<LinkMemoryRepository>::default(),
+            links_read: Arc::<LinkMemoryRepository>::default(),
+            comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+            comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
             notes: Arc::new(NoteMemoryRepository::default()),
             note_read: Arc::new(NoteMemoryRepository::default()),
             files: files.clone(),

@@ -1,12 +1,15 @@
 //! The adapter crate's one test binary: contract suites every backend
 //! must pass, and the outbox path end to end.
 mod activity;
+mod comment;
 mod file;
 mod file_outbox;
 mod identity;
+mod link;
 mod note;
 mod note_outbox;
 mod organization;
+mod video;
 
 use std::sync::Arc;
 
