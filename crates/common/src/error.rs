@@ -108,7 +108,7 @@ mod http {
             )
         }
 
-        /// Malformed JSON or multipart, a missing member, an unknown
+        /// Malformed JSON, a missing member, an unknown
         /// parameter, an id of another kind. The reason goes to the log; say
         /// where with `at` or `at_parameter`.
         pub fn invalid_request(reason: impl std::fmt::Display) -> Self {

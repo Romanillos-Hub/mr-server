@@ -9,7 +9,6 @@
 //! variable. Every variable is listed in `.env.example`.
 use std::{net::SocketAddr, path::PathBuf};
 
-use adapter::storage::S3Config;
 use common::{config::Env, rate_limit::RateLimit, telemetry::TelemetryConfig};
 
 use crate::db;
@@ -91,10 +90,6 @@ pub struct Config {
     /// Never set it in a deployment.
     pub test_access_token_ttl_secs: Option<i64>,
     pub default_locale: Locale,
-    pub s3: Option<S3Config>,
-    pub default_files_dir: PathBuf,
-    /// `UPLOAD_MAX_BYTES`: the largest file a person may upload.
-    pub upload_max_bytes: usize,
     pub smtp_url: Option<String>,
     pub mail_from: Option<String>,
 }
@@ -132,12 +127,6 @@ impl Config {
             get,
             (3, 180),
             client_ip_header.as_deref(),
-        )?;
-
-        let upload_max_bytes = env.positive(
-            "UPLOAD_MAX_BYTES",
-            common::file::DEFAULT_MAX_UPLOAD_BYTES,
-            "bytes",
         )?;
 
         let test_access_token_ttl_secs =
@@ -202,9 +191,6 @@ impl Config {
             )?,
             test_access_token_ttl_secs,
             default_locale,
-            s3: S3Config::from_lookup(&lookup)?,
-            default_files_dir: PathBuf::from("./data/files"),
-            upload_max_bytes,
             smtp_url: get("SMTP_URL"),
             mail_from: get("MAIL_FROM"),
         })
@@ -292,8 +278,6 @@ mod tests {
         assert!(c.rate_limit.is_enabled() && c.auth_rate_limit.is_enabled());
         assert!(c.public_write_rate_limit.is_enabled());
         assert_eq!(c.default_locale.as_str(), "es");
-        assert!(c.s3.is_none());
-        assert_eq!(c.upload_max_bytes, 10 * 1024 * 1024);
         assert_eq!(c.test_access_token_ttl_secs, None);
     }
 
@@ -327,15 +311,6 @@ mod tests {
                 error(&[("TEST_ACCESS_TOKEN_TTL_SECS", bad)])
                     .contains("TEST_ACCESS_TOKEN_TTL_SECS")
             );
-        }
-    }
-
-    #[test]
-    fn the_upload_limit_is_a_positive_number_of_bytes() {
-        let c = config(&[("UPLOAD_MAX_BYTES", "1048576")]).unwrap();
-        assert_eq!(c.upload_max_bytes, 1_048_576);
-        for bad in ["0", "-1", "10MB"] {
-            assert!(error(&[("UPLOAD_MAX_BYTES", bad)]).contains("UPLOAD_MAX_BYTES"));
         }
     }
 

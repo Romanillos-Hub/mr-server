@@ -6,7 +6,6 @@
 //! errors and the repository trait it is stored through. No I/O.
 mod admins_only;
 pub mod comment;
-pub mod file;
 pub mod identity;
 pub mod link;
 mod old_id;

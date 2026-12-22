@@ -65,9 +65,8 @@ old-data-test:
     python3 -I -B script/test_import_old_data.py
     python3 -I -B script/test_check_old_addresses.py
 
-# Everything, on memory and every database backend this project keeps:
-# SQLite on temp files, Postgres and libSQL in throwaway containers; file
-# storage on memory, a temp folder and an S3-compatible server (versitygw).
+# Everything, on memory and on libSQL (in a throwaway container), then the
+# frontend and the browser tests.
 test: backend-test web-test
 
 # The containers are described in script/with-services.sh.
@@ -88,8 +87,7 @@ _nextest:
 coverage:
     script/coverage.sh {{name}}
 
-# Fast loop: memory and SQLite only (Postgres, libSQL and S3 cases print a
-# skip notice unless TEST_POSTGRES_URL / LIBSQL_TEST_URL / TEST_S3_BUCKET are
-# already set).
+# Fast loop: memory only (the libSQL cases print a skip notice unless
+# LIBSQL_TEST_URL is already set).
 test-quick:
     cargo test --workspace

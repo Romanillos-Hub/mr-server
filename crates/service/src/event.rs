@@ -1,14 +1,15 @@
 //! The `event` unit: the outbox dispatchers, one per handler, delivering
 //! durably from the outbox table. It builds only what its handlers use
-//! (the database and storage), never the `Application` or the token keys.
+//! (the database), never the `Application` or the token keys.
+//!
+//! Nothing reacts to an event yet: videos and comments only record theirs. A
+//! handler goes in `crates/port/src/event/`, one per file.
 use std::{sync::Arc, time::Duration};
 
-use app::{command::RemoveBlobHandler, storage::FileStorage};
 use common::{
     messaging::{EventHandler, RetryPolicy},
     outbox,
 };
-use port::event::RemoveUnusedContent;
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 use crate::service::Service;
@@ -18,19 +19,16 @@ const POLL: Duration = Duration::from_secs(5);
 
 /// Every event handler. Register a new one here, giving it just the ports
 /// it uses.
-fn handlers(storage: &Arc<dyn FileStorage>) -> Vec<Arc<dyn EventHandler>> {
-    vec![Arc::new(RemoveUnusedContent::new(Arc::new(
-        RemoveBlobHandler::new(storage.clone()),
-    )))]
+fn handlers() -> Vec<Arc<dyn EventHandler>> {
+    Vec::new()
 }
 
 /// Start the dispatchers; they stop when `cancel` fires.
 pub async fn spawn(service: &Service, cancel: CancellationToken) -> anyhow::Result<TaskTracker> {
     let adapters = service.adapters().await?;
-    let storage = service.storage().await?;
     Ok(outbox::spawn_dispatchers(
         adapters.outbox.clone(),
-        handlers(storage),
+        handlers(),
         RetryPolicy::default(),
         service.wake(),
         POLL,

@@ -4,7 +4,6 @@
 //! behind the correlation-id middleware, every handler authenticated through
 //! `common::auth::AuthActor` (`AuthViewer` where anyone may read).
 mod comment;
-pub mod file;
 pub mod identity;
 mod link;
 pub mod permanent_address;
@@ -20,7 +19,6 @@ use common::{auth::Authenticator, jsonapi, rate_limit::RateLimit, web::correlati
 pub struct HttpState {
     pub(crate) app: Arc<Application>,
     pub(crate) auth: Arc<dyn Authenticator>,
-    pub(crate) file: file::FileHttpConfig,
 }
 
 impl FromRef<HttpState> for Arc<dyn Authenticator> {
@@ -34,19 +32,17 @@ impl FromRef<HttpState> for Arc<dyn Authenticator> {
 pub fn router(
     app: Arc<Application>,
     auth: Arc<dyn Authenticator>,
-    file: file::FileHttpConfig,
     public_write_limit: &RateLimit,
 ) -> Router {
     let routes = Router::new()
         .merge(public_write_limit.layer(public_writes()))
-        .merge(file::router(&file))
         .merge(identity::router())
         .merge(video::router())
         .merge(link::router())
         .merge(comment::router());
     jsonapi::layer(routes)
         .layer(middleware::from_fn(correlation_id))
-        .with_state(HttpState { app, auth, file })
+        .with_state(HttpState { app, auth })
 }
 
 /// The writes nobody has to sign in for: under a strict limit of their own

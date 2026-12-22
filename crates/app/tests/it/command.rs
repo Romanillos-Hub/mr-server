@@ -1,11 +1,7 @@
 mod bootstrap_admin;
 mod create_user;
-mod delete_file;
 mod password_grant;
 mod refresh_grant;
-mod remove_blob;
-mod replace_file;
 mod revoke;
 mod revoke_all;
 mod send_comment;
-mod upload_file;

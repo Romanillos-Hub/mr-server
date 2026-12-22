@@ -6,9 +6,8 @@
 use std::{any::Any, sync::Arc};
 
 use adapter::{
-    comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
-    link::LinkMemoryRepository, password_hasher_argon2::PasswordHasherArgon2,
-    random_bytes_os::RandomBytesOs, storage::StorageMemory,
+    comment::CommentMemoryRepository, identity::IdentityMemoryStore, link::LinkMemoryRepository,
+    password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
     token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
@@ -242,9 +241,6 @@ fn identity_over(store: &Arc<dyn Store>, dir: &tempfile::TempDir) -> Application
         links_read: Arc::<LinkMemoryRepository>::default(),
         comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
         comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
-        files: Arc::new(FileMemoryRepository::default()),
-        file_read: Arc::new(FileMemoryRepository::default()),
-        storage: Arc::new(StorageMemory::new()),
         clock: Arc::new(SystemClock),
         identity: IdentityOutputs {
             users: store.clone(),

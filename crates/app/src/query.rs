@@ -6,13 +6,10 @@ mod follow_old_link_address;
 mod follow_old_video_address;
 mod follow_video_qr;
 mod get_comment;
-mod get_file;
-mod get_file_content;
 mod get_link;
 mod get_me;
 mod get_video;
 mod list_comments;
-mod list_files;
 mod list_links;
 mod list_videos;
 
@@ -20,43 +17,22 @@ pub use follow_old_link_address::{FollowOldLinkAddress, FollowOldLinkAddressHand
 pub use follow_old_video_address::{FollowOldVideoAddress, FollowOldVideoAddressHandler};
 pub use follow_video_qr::{FollowVideoQr, FollowVideoQrHandler};
 pub use get_comment::{GetComment, GetCommentHandler};
-pub use get_file::{GetFile, GetFileHandler};
-pub use get_file_content::{GetFileContent, GetFileContentHandler};
 pub use get_link::{GetLink, GetLinkHandler};
 pub use get_me::{GetMe, GetMeHandler};
 pub use get_video::{GetVideo, GetVideoHandler};
 pub use list_comments::{CommentList, ListComments, ListCommentsHandler};
-pub use list_files::{ListFiles, ListFilesHandler};
 pub use list_links::{ListLinks, ListLinksHandler};
 pub use list_videos::{ListVideos, ListVideosHandler};
 
-use crate::io::{CommentView, FileView, LinkView, VideoView};
+use crate::io::{CommentView, LinkView, VideoView};
 
-use common::paginate::{Page, PageRequest, SortField, SortedCursor, SortedRequest};
+use common::paginate::{Page, SortField, SortedCursor, SortedRequest};
 use domain::{
-    Actor, Viewer,
+    Viewer,
     comment::{CommentError, CommentId, CommentState},
-    file::{FileError, FileId},
     link::{LinkError, LinkId},
     video::{QrCode, VideoError, VideoId},
 };
-
-#[async_trait::async_trait]
-pub trait FileReadModel: Send + Sync {
-    /// The files `actor` may see, most recently changed first (ties: newest
-    /// id first). Authorization for collections is a filter in the query
-    /// itself: own files, or every file for an admin.
-    /// One page: the ones after `page.after()`.
-    async fn visible_to(
-        &self,
-        actor: &Actor,
-        page: PageRequest,
-    ) -> Result<Page<FileView>, FileError>;
-
-    /// `NotFound` if missing or not visible to `actor` (checked with the
-    /// domain's `may_access` after loading).
-    async fn by_id(&self, id: FileId, actor: &Actor) -> Result<FileView, FileError>;
-}
 
 /// What the lists of videos, links and comments can be ordered by.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

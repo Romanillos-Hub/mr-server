@@ -3,9 +3,8 @@
 # event envelope); each piece of infrastructure
 # is a cargo feature, so the domain and app crates never compile axum or
 # sqlx:
-#   http       ApiError, JSON:API documents, the JWT extractor, correlation id, uploads
-#              and signed links, health and rate-limit routers, the embedded
-#              frontend
+#   http       ApiError, JSON:API documents, the JWT extractor, correlation id,
+#              health and rate-limit routers, the embedded frontend
 #   db         a pool per backend with its migrations applied
 #   outbox     durable event delivery from the outbox table (implies db)
 #   telemetry  logs, traces, metrics, /metrics (implies http)
@@ -19,7 +18,7 @@ build = "libsql_build.rs"
 
 [features]
 default = []
-http = ["dep:axum", "dep:form_urlencoded", "dep:hmac", "dep:jsonwebtoken", "dep:rust-embed", "dep:serde_path_to_error", "dep:sha2", "dep:tower-http"]
+http = ["dep:axum", "dep:form_urlencoded", "dep:jsonwebtoken", "dep:rust-embed", "dep:serde_path_to_error", "dep:sha2", "dep:tower-http"]
 db = [
     "dep:sha2",
     "dep:libsql",
@@ -30,7 +29,6 @@ telemetry = ["http", "dep:opentelemetry", "dep:opentelemetry-otlp", "dep:opentel
 [dependencies]
 async-trait.workspace = true
 base64.workspace = true
-bytes.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
@@ -43,7 +41,6 @@ uuid.workspace = true
 
 axum = { workspace = true, optional = true }
 form_urlencoded = { workspace = true, optional = true }
-hmac = { workspace = true, optional = true }
 jsonwebtoken = { workspace = true, optional = true }
 libsql = { workspace = true, optional = true }
 opentelemetry = { workspace = true, optional = true }

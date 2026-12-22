@@ -85,8 +85,8 @@ impl WebConfig {
         self
     }
 
-    /// Allow one more source in one CSP directive, e.g. the file-storage
-    /// host for downloads: `allow("img-src", "https://files.example.org")`.
+    /// Allow one more source in one CSP directive, e.g. a host for
+    /// images: `allow("img-src", "https://images.example.org")`.
     /// Every addition widens what an injected script could reach, so add
     /// exact origins, never `*` and never `'unsafe-inline'` for scripts.
     #[must_use]

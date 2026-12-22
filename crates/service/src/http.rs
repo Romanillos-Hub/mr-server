@@ -4,18 +4,14 @@ use std::{net::SocketAddr, sync::Arc};
 
 use axum::Router;
 use common::{
-    file::LinkSigner,
     health::{self, Health},
     telemetry,
     web::{self, WebConfig},
 };
-use port::http::{file::FileHttpConfig, permanent_address};
+use port::http::permanent_address;
 use rust_embed::RustEmbed;
 
-use crate::{
-    db::DbHealth,
-    health::{MailerHealth, StorageHealth},
-};
+use crate::{db::DbHealth, health::MailerHealth};
 
 use crate::{config::SERVICE, service::Service};
 
@@ -51,7 +47,6 @@ pub async fn router(service: &Service) -> anyhow::Result<Router> {
         env!("CARGO_PKG_VERSION"),
         vec![
             Arc::new(DbHealth(service.db().await?.clone())), // critical
-            Arc::new(StorageHealth(service.storage().await?.clone())),
             Arc::new(MailerHealth(service.mailer().await?.clone())),
         ],
     ));
@@ -86,10 +81,6 @@ pub(crate) async fn app_router<E: RustEmbed + 'static>(
     let auth = service.auth().await?;
     let app = service.app().await?;
     service.bootstrap_admin().await?;
-    let files = FileHttpConfig::new(
-        LinkSigner::derive(&auth.link_secret, "files"),
-        config.upload_max_bytes,
-    );
     // The JSON API under /api; the OAuth endpoints at /oauth/* under the
     // strict auth limit as well as the general one.
     let api = Router::new()
@@ -98,7 +89,6 @@ pub(crate) async fn app_router<E: RustEmbed + 'static>(
             port::http::router(
                 app.clone(),
                 auth.authenticator.clone(),
-                files,
                 &config.public_write_rate_limit,
             ),
         )

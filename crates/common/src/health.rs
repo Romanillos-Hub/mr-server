@@ -5,7 +5,7 @@
 //!                 service whose liveness probe fails, and restarting does
 //!                 not fix a database that is down.
 //!   GET /health   status of the server and of every connection it depends
-//!                 on (database, file storage, mail server...), as JSON.
+//!                 on (database, mail server...), as JSON.
 //!                 200 when it can serve, 503 when a critical dependency is
 //!                 failing. Use it for readiness probes, uptime monitors and
 //!                 humans.
@@ -24,7 +24,7 @@ pub type BoxError = Box<dyn std::error::Error + Send + Sync>;
 /// One dependency. Implementations must be cheap (a `SELECT 1`, not a scan).
 #[async_trait::async_trait]
 pub trait HealthCheck: Send + Sync {
-    /// Key in the report: `database`, `storage`, `email`...
+    /// Key in the report: `database`, `email`...
     fn name(&self) -> &'static str;
     /// `true`: the service cannot do its job without this (overall status
     /// `down`, HTTP 503). `false`: it keeps working with reduced function

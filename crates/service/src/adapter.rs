@@ -1,26 +1,19 @@
 //! Which adapter implements each port, chosen from the configuration: the
 //! repositories for the backend `DATABASE_URL` chose (one match, one arm
 //! per backend, each between `db:<backend>` markers, `script/prune.sh`)
-//! the file storage for `S3_BUCKET` and the mailer for `SMTP_URL`.
+//! and the mailer for `SMTP_URL`.
 use std::sync::Arc;
 
-use std::path::Path;
-
-use adapter::{
-    mailer::{MailerLog, MailerSmtp},
-    storage::{S3Config, StorageLocal, StorageS3},
-};
+use adapter::mailer::{MailerLog, MailerSmtp};
 use app::{
     mailer::Mailer,
-    query::{CommentReadModel, FileReadModel, LinkReadModel, VideoReadModel},
-    storage::{FileStorage, StorageError},
+    query::{CommentReadModel, LinkReadModel, VideoReadModel},
 };
 use common::outbox::{self, OutboxStore};
 
 use crate::db::Db;
 use domain::{
     comment::CommentRepository,
-    file::FileRepository,
     identity::{RefreshStore, UserStore},
     link::LinkRepository,
     video::VideoRepository,
@@ -32,8 +25,6 @@ use tokio::sync::Notify;
 pub struct Adapters {
     pub users: Arc<dyn UserStore>,
     pub refresh: Arc<dyn RefreshStore>,
-    pub files: Arc<dyn FileRepository>,
-    pub files_read: Arc<dyn FileReadModel>,
     pub videos: Arc<dyn VideoRepository>,
     pub videos_read: Arc<dyn VideoReadModel>,
     pub links: Arc<dyn LinkRepository>,
@@ -48,13 +39,11 @@ impl Adapters {
         match db {
             Db::Libsql(database) => {
                 use adapter::comment::CommentLibsqlRepository;
-                use adapter::file::FileLibsqlRepository;
                 use adapter::identity::IdentityLibsqlStore;
                 use adapter::link::LinkLibsqlRepository;
                 use adapter::video::VideoLibsqlRepository;
                 // One Database (one HTTP client) for the whole app.
                 let identity = Arc::new(IdentityLibsqlStore::new(database.clone()));
-                let files = Arc::new(FileLibsqlRepository::new(database.clone(), wake.clone()));
                 let videos = Arc::new(VideoLibsqlRepository::new(database.clone(), wake.clone()));
                 let links = Arc::new(LinkLibsqlRepository::new(database.clone()));
                 let comments =
@@ -62,8 +51,6 @@ impl Adapters {
                 Self {
                     users: identity.clone(),
                     refresh: identity,
-                    files: files.clone(),
-                    files_read: files,
                     videos: videos.clone(),
                     videos_read: videos,
                     links: links.clone(),
@@ -74,24 +61,6 @@ impl Adapters {
                 }
             }
         }
-    }
-}
-
-/// The hub rule for file storage, mirroring `DATABASE_URL`: S3 when
-/// configured, otherwise a local folder whose path is logged.
-pub fn storage(
-    s3: Option<&S3Config>,
-    default_dir: &Path,
-) -> Result<Arc<dyn FileStorage>, StorageError> {
-    if let Some(config) = s3 {
-        tracing::info!(backend = "s3", endpoint = %config.endpoint, bucket = %config.bucket, "file storage ready");
-        Ok(Arc::new(StorageS3::new(config)?))
-    } else {
-        tracing::warn!(
-            backend = "local", dir = %default_dir.display(),
-            "S3_BUCKET is not set; storing files in a local folder"
-        );
-        Ok(Arc::new(StorageLocal::new(default_dir)?))
     }
 }
 

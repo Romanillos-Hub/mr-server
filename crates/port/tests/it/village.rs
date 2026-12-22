@@ -8,9 +8,8 @@ use std::sync::{
 use std::time::Duration;
 
 use adapter::{
-    comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
-    link::LinkMemoryRepository, password_hasher_argon2::PasswordHasherArgon2,
-    random_bytes_os::RandomBytesOs, storage::StorageMemory,
+    comment::CommentMemoryRepository, identity::IdentityMemoryStore, link::LinkMemoryRepository,
+    password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
     token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
@@ -25,11 +24,7 @@ use axum::{
     response::Response,
 };
 use common::{
-    auth::JwtAuthenticator,
-    file::{DEFAULT_MAX_UPLOAD_BYTES, LinkSigner},
-    jsonapi::MEDIA_TYPE,
-    messaging::Envelope,
-    rate_limit::RateLimit,
+    auth::JwtAuthenticator, jsonapi::MEDIA_TYPE, messaging::Envelope, rate_limit::RateLimit,
 };
 use domain::{
     UserId,
@@ -39,7 +34,7 @@ use domain::{
     video::VideoId,
 };
 use http_body_util::BodyExt;
-use port::http::{file::FileHttpConfig, permanent_address, router};
+use port::http::{permanent_address, router};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use tower::ServiceExt;
@@ -134,9 +129,6 @@ impl Village {
             links_read: links,
             comments: comments.clone(),
             comments_read: comments,
-            files: Arc::<FileMemoryRepository>::default(),
-            file_read: Arc::<FileMemoryRepository>::default(),
-            storage: Arc::new(StorageMemory::new()),
             clock: clock.clone(),
             identity: IdentityOutputs {
                 users: store.clone(),
@@ -147,12 +139,8 @@ impl Village {
                 tokens: TokenConfig::default(),
             },
         }));
-        let files = FileHttpConfig::new(
-            LinkSigner::derive(b"test signing key", "files"),
-            DEFAULT_MAX_UPLOAD_BYTES,
-        );
         let limit = RateLimit::bucket(burst, refill, Some(CLIENT_IP)).unwrap();
-        let api = router(application.clone(), Arc::new(auth), files, &limit);
+        let api = router(application.clone(), Arc::new(auth), &limit);
         let admin = person(&application, "admin").await;
         let member = person(&application, "member").await;
         Self {

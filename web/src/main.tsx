@@ -5,7 +5,6 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { type ComponentType, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { isApiError, session } from "./api";
-import { dropFileNoticeOnReload, type FileNotice } from "./features/files/FileNotice";
 import { dropLinkNoticeOnReload, type LinkNotice } from "./features/links/LinkNotice";
 import { dropVideoNoticeOnReload, type VideoNotice } from "./features/videos/VideoNotice";
 import type es from "./i18n/es.json";
@@ -30,7 +29,6 @@ session.subscribe(() => {
 
 dropLinkNoticeOnReload();
 dropVideoNoticeOnReload();
-dropFileNoticeOnReload();
 
 const router = createRouter({
   routeTree,
@@ -56,8 +54,6 @@ declare module "@tanstack/react-router" {
     crumb?: Leaves<typeof es> | ComponentType<{ params: Record<string, string | undefined> }>;
   }
   interface HistoryState {
-    /** What a command just did, shown once on the page it led to. */
-    fileNotice?: FileNotice;
     linkNotice?: LinkNotice;
     videoNotice?: VideoNotice;
   }

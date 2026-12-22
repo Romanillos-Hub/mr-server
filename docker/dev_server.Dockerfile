@@ -27,5 +27,5 @@ ENV CARGO_HOME=/cargo \
     CARGO_NET_RETRY=10
 USER ${UID}:${GID}
 # The service resolves its defaults (./data/mr-server.db, the generated auth
-# key, ./data/files) against the working directory: a named volume.
+# key) against the working directory: a named volume.
 WORKDIR /state

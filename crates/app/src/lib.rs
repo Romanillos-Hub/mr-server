@@ -5,31 +5,26 @@
 //! `Application` is a plain struct of handlers, no trait: ports are tested
 //! with the real one built over the memory adapters.
 pub mod access_token_signer;
-mod blob;
 pub mod command;
 pub mod io;
 pub mod mailer;
 pub mod password_hasher;
 pub mod query;
 pub mod random_bytes;
-pub mod storage;
 pub mod token_issuer;
 
 use std::sync::Arc;
 
 use access_token_signer::AccessTokenSigner;
-pub use blob::blob_key;
 pub use common::clock::Clock;
 use domain::{
     comment::CommentRepository,
-    file::FileRepository,
     identity::{RefreshStore, UserStore},
     link::LinkRepository,
     video::VideoRepository,
 };
 use password_hasher::PasswordHasher;
 use random_bytes::RandomBytes;
-use storage::FileStorage;
 use token_issuer::{TokenConfig, TokenIssuer};
 
 /// Everything a port (HTTP, CLI, event handler) may call.
@@ -49,10 +44,6 @@ pub struct Commands {
     pub approve_comment: command::ApproveCommentHandler,
     pub unapprove_comment: command::UnapproveCommentHandler,
     pub delete_comment: command::DeleteCommentHandler,
-    pub upload_file: command::UploadFileHandler,
-    pub replace_file: command::ReplaceFileHandler,
-    pub delete_file: command::DeleteFileHandler,
-    pub remove_blob: command::RemoveBlobHandler,
     pub create_user: command::CreateUserHandler,
     pub bootstrap_admin: command::BootstrapAdminHandler,
     pub password_grant: command::PasswordGrantHandler,
@@ -71,9 +62,6 @@ pub struct Queries {
     pub follow_old_link_address: query::FollowOldLinkAddressHandler,
     pub list_comments: query::ListCommentsHandler,
     pub get_comment: query::GetCommentHandler,
-    pub list_files: query::ListFilesHandler,
-    pub get_file: query::GetFileHandler,
-    pub get_file_content: query::GetFileContentHandler,
     pub get_me: query::GetMeHandler,
 }
 
@@ -85,10 +73,6 @@ pub struct Outputs {
     pub links_read: Arc<dyn query::LinkReadModel>,
     pub comments: Arc<dyn CommentRepository>,
     pub comments_read: Arc<dyn query::CommentReadModel>,
-    pub files: Arc<dyn FileRepository>,
-    pub file_read: Arc<dyn query::FileReadModel>,
-    /// Where file bytes live (S3 or a local folder; memory in tests).
-    pub storage: Arc<dyn FileStorage>,
     pub clock: Arc<dyn Clock>,
     pub identity: IdentityOutputs,
 }
@@ -113,9 +97,6 @@ impl Application {
             links_read,
             comments,
             comments_read,
-            files,
-            file_read,
-            storage,
             clock,
             identity,
         } = out;
@@ -153,18 +134,6 @@ impl Application {
                     clock.clone(),
                 ),
                 delete_comment: command::DeleteCommentHandler::new(comments),
-                upload_file: command::UploadFileHandler::new(
-                    files.clone(),
-                    storage.clone(),
-                    clock.clone(),
-                ),
-                replace_file: command::ReplaceFileHandler::new(
-                    files.clone(),
-                    storage.clone(),
-                    clock.clone(),
-                ),
-                delete_file: command::DeleteFileHandler::new(files),
-                remove_blob: command::RemoveBlobHandler::new(storage.clone()),
                 bootstrap_admin: command::BootstrapAdminHandler::new(
                     users.clone(),
                     create_user.clone(),
@@ -196,9 +165,6 @@ impl Application {
                 follow_old_link_address: query::FollowOldLinkAddressHandler::new(links_read),
                 list_comments: query::ListCommentsHandler::new(comments_read.clone(), videos_read),
                 get_comment: query::GetCommentHandler::new(comments_read),
-                list_files: query::ListFilesHandler::new(file_read.clone()),
-                get_file: query::GetFileHandler::new(file_read.clone()),
-                get_file_content: query::GetFileContentHandler::new(file_read, storage),
                 get_me: query::GetMeHandler::new(users),
             },
         }

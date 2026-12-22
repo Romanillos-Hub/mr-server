@@ -23,7 +23,6 @@ use axum::{
     routing::{get, post},
 };
 
-pub(crate) use self::user_resource::USERS;
 use super::HttpState;
 
 pub fn oauth_router(app: Arc<Application>) -> Router {
