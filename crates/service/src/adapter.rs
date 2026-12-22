@@ -12,7 +12,10 @@ use adapter::{
 };
 use app::{
     mailer::Mailer,
-    query::{ActivityReadModel, FileReadModel, NoteReadModel, OrganizationReadModel},
+    query::{
+        ActivityReadModel, CommentReadModel, FileReadModel, LinkReadModel, NoteReadModel,
+        OrganizationReadModel, VideoReadModel,
+    },
     storage::{FileStorage, StorageError},
 };
 use common::outbox::{self, OutboxStore};
@@ -20,10 +23,13 @@ use common::outbox::{self, OutboxStore};
 use crate::db::Db;
 use domain::{
     activity::ActivityRepository,
+    comment::CommentRepository,
     file::FileRepository,
     identity::{RefreshStore, UserStore},
+    link::LinkRepository,
     note::NoteRepository,
     organization::OrganizationRepository,
+    video::VideoRepository,
 };
 use tokio::sync::Notify;
 
@@ -40,6 +46,12 @@ pub struct Adapters {
     pub organizations_read: Arc<dyn OrganizationReadModel>,
     pub activities: Arc<dyn ActivityRepository>,
     pub activities_read: Arc<dyn ActivityReadModel>,
+    pub videos: Arc<dyn VideoRepository>,
+    pub videos_read: Arc<dyn VideoReadModel>,
+    pub links: Arc<dyn LinkRepository>,
+    pub links_read: Arc<dyn LinkReadModel>,
+    pub comments: Arc<dyn CommentRepository>,
+    pub comments_read: Arc<dyn CommentReadModel>,
     pub outbox: Arc<dyn OutboxStore>,
 }
 
@@ -48,10 +60,13 @@ impl Adapters {
         match db {
             Db::Libsql(database) => {
                 use adapter::activity::ActivityLibsqlRepository;
+                use adapter::comment::CommentLibsqlRepository;
                 use adapter::file::FileLibsqlRepository;
                 use adapter::identity::IdentityLibsqlStore;
+                use adapter::link::LinkLibsqlRepository;
                 use adapter::note::NoteLibsqlRepository;
                 use adapter::organization::OrganizationLibsqlRepository;
+                use adapter::video::VideoLibsqlRepository;
                 // One Database (one HTTP client) for the whole app.
                 let identity = Arc::new(IdentityLibsqlStore::new(database.clone()));
                 let notes = Arc::new(NoteLibsqlRepository::new(database.clone(), wake.clone()));
@@ -64,6 +79,10 @@ impl Adapters {
                     database.clone(),
                     wake.clone(),
                 ));
+                let videos = Arc::new(VideoLibsqlRepository::new(database.clone(), wake.clone()));
+                let links = Arc::new(LinkLibsqlRepository::new(database.clone()));
+                let comments =
+                    Arc::new(CommentLibsqlRepository::new(database.clone(), wake.clone()));
                 Self {
                     users: identity.clone(),
                     refresh: identity,
@@ -75,6 +94,12 @@ impl Adapters {
                     organizations_read: organizations,
                     activities: activities.clone(),
                     activities_read: activities,
+                    videos: videos.clone(),
+                    videos_read: videos,
+                    links: links.clone(),
+                    links_read: links,
+                    comments: comments.clone(),
+                    comments_read: comments,
                     outbox: Arc::new(outbox::OutboxLibsqlStore(database.clone())),
                 }
             }

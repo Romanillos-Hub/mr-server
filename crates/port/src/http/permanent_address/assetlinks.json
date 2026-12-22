@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.romanillos.pack",
+      "sha256_cert_fingerprints": [
+        "AD:F4:9F:F3:B4:EB:23:50:24:3E:F0:AA:8A:E3:8F:EE:1A:79:39:33:36:28:16:4B:63:D4:9A:F3:DF:8F:72:5A"
+      ]
+    }
+  }
+]

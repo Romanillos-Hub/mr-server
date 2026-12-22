@@ -1,7 +1,7 @@
 //! What a route open to people without an account is built from: the
 //! `AuthViewer` extractor, `jsonapi::layer`, and a rate limit for its `POST`
-//! alone. The template has no such route, so this one is the test's own, put
-//! together as `port::http::router` does it.
+//! alone. On a route of the test's own, put together as `port::http::router`
+//! does it; what the real one (comments) does with them is in `comment.rs`.
 use std::sync::Arc;
 
 use adapter::token_signer_ed25519::TokenSignerEd25519;

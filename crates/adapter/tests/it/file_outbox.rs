@@ -12,6 +12,9 @@
 //! not keep.
 use std::sync::Arc;
 
+use adapter::comment::CommentMemoryRepository;
+use adapter::link::LinkMemoryRepository;
+use adapter::video::VideoMemoryRepository;
 use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{note::NoteMemoryRepository, storage::StorageMemory};
 use app::{
@@ -68,6 +71,12 @@ async fn unused_content_is_removed_after_delivery(
 ) {
     let storage: Arc<dyn FileStorage> = Arc::new(StorageMemory::new());
     let app = Arc::new(Application::new(Outputs {
+        videos: Arc::<VideoMemoryRepository>::default(),
+        videos_read: Arc::<VideoMemoryRepository>::default(),
+        links: Arc::<LinkMemoryRepository>::default(),
+        links_read: Arc::<LinkMemoryRepository>::default(),
+        comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+        comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
         notes: Arc::new(NoteMemoryRepository::default()),
         note_read: Arc::new(NoteMemoryRepository::default()),
         files: repo,
@@ -142,6 +151,12 @@ async fn memory_unused_content_is_removed_and_redelivery_is_harmless() {
     let files = Arc::new(adapter::file::FileMemoryRepository::default());
     let storage: Arc<dyn FileStorage> = Arc::new(StorageMemory::new());
     let app = Arc::new(Application::new(Outputs {
+        videos: Arc::<VideoMemoryRepository>::default(),
+        videos_read: Arc::<VideoMemoryRepository>::default(),
+        links: Arc::<LinkMemoryRepository>::default(),
+        links_read: Arc::<LinkMemoryRepository>::default(),
+        comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+        comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
         notes: Arc::new(NoteMemoryRepository::default()),
         note_read: Arc::new(NoteMemoryRepository::default()),
         files: files.clone(),

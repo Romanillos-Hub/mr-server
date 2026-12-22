@@ -130,7 +130,7 @@ impl Config {
         let public_write_rate_limit = RateLimit::from_env_value(
             "PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE",
             get("PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE").as_deref(),
-            10,
+            5,
             client_ip_header.as_deref(),
         )?;
 
@@ -295,6 +295,17 @@ mod tests {
         assert!(c.s3.is_none());
         assert_eq!(c.upload_max_bytes, 10 * 1024 * 1024);
         assert_eq!(c.test_access_token_ttl_secs, None);
+    }
+
+    // scenario: frenar-los-comentarios-abusivos / El sexto envío en un minuto se rechaza
+    #[test]
+    fn five_comments_a_minute_unless_told_otherwise() {
+        let limit = config(&[]).unwrap().public_write_rate_limit;
+        let (client, now) = ([203, 0, 113, 1].into(), std::time::Instant::now());
+        for _ in 0..5 {
+            assert!(limit.check(client, now).is_ok());
+        }
+        assert!(limit.check(client, now).is_err());
     }
 
     #[test]

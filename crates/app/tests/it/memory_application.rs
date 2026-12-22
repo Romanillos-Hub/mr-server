@@ -6,25 +6,33 @@ use std::sync::{
 };
 
 use adapter::{
-    activity::ActivityMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
+    activity::ActivityMemoryRepository, comment::CommentMemoryRepository,
+    file::FileMemoryRepository, identity::IdentityMemoryStore, link::LinkMemoryRepository,
     note::NoteMemoryRepository, organization::OrganizationMemoryRepository,
     password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
-    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519,
+    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
-    command::{CreateUser, UploadFile, WriteNote},
+    command::{AddVideo, CreateUser, UploadFile, WriteNote},
     token_issuer::TokenConfig,
 };
 use bytes::Bytes;
 use domain::{
-    Actor, Role, UserId,
+    Actor, Role, UserId, WebAddress,
     file::{FileId, FileName},
     identity::{Email, Locale, PlainPassword, RoleName},
     note::{Body, NoteId, Title},
+    video::{
+        Latitude, Longitude, Position, QrCode, VideoContent, VideoDescription, VideoId, VideoLinks,
+        VideoTitle,
+    },
 };
 use time::OffsetDateTime;
 use uuid::Uuid;
+
+/// The blog post of every video `add_video` adds.
+pub const POST: &str = "https://blog.romanillos.net/lavadero/";
 
 pub const PASSWORD: &str = "correct horse battery staple";
 
@@ -41,6 +49,7 @@ pub struct MemoryApplication {
     pub app: Application,
     pub notes: Arc<NoteMemoryRepository>,
     pub files: Arc<FileMemoryRepository>,
+    pub videos: Arc<VideoMemoryRepository>,
     pub storage: Arc<StorageMemory>,
     pub clock: Arc<TestClock>,
     _dir: tempfile::TempDir,
@@ -59,7 +68,16 @@ impl MemoryApplication {
         let storage = Arc::new(StorageMemory::new());
         let identity = Arc::new(IdentityMemoryStore::default());
         let clock = Arc::new(TestClock(AtomicI64::new(1_700_000_000)));
+        let videos = Arc::new(VideoMemoryRepository::default());
+        let links = Arc::new(LinkMemoryRepository::default());
+        let comments = Arc::new(CommentMemoryRepository::new(videos.clone()));
         let app = Application::new(Outputs {
+            videos: videos.clone(),
+            videos_read: videos.clone(),
+            links: links.clone(),
+            links_read: links,
+            comments: comments.clone(),
+            comments_read: comments,
             notes: notes.clone(),
             note_read: notes.clone(),
             files: files.clone(),
@@ -83,6 +101,7 @@ impl MemoryApplication {
             app,
             notes,
             files,
+            videos,
             storage,
             clock,
             _dir: dir,
@@ -110,6 +129,32 @@ impl MemoryApplication {
             .await
             .unwrap();
         (id, email)
+    }
+
+    pub async fn add_video(&self, code: &str) -> VideoId {
+        let address = || WebAddress::new(POST).unwrap();
+        let video_id = VideoId::generate();
+        let content = VideoContent {
+            title: VideoTitle::new("Lavadero").unwrap(),
+            description: VideoDescription::new("Aquí se lavaba.").unwrap(),
+            image_url: address(),
+            video_url: address(),
+            position: Position {
+                latitude: Latitude::new(41.25).unwrap(),
+                longitude: Longitude::new(-2.59).unwrap(),
+            },
+            download_url: address(),
+            post_url: address(),
+            qr_code: Some(QrCode::new(code).unwrap()),
+            links: VideoLinks::default(),
+        };
+        let cmd = AddVideo {
+            video_id,
+            actor: admin(),
+            content,
+        };
+        self.app.command.add_video.handle(cmd).await.unwrap();
+        video_id
     }
 
     pub async fn write_note(&self, by: &Actor, title: &str) -> NoteId {

@@ -4,12 +4,16 @@
 //! behind the correlation-id middleware, every handler authenticated through
 //! `common::auth::AuthActor` (`AuthViewer` where anyone may read).
 mod activity;
+mod comment;
 pub mod file;
 pub mod identity;
+mod link;
 mod membership;
 pub mod note;
 mod organization;
+pub mod permanent_address;
 mod sign_up;
+mod video;
 
 use std::sync::Arc;
 
@@ -46,17 +50,19 @@ pub fn router(
         .merge(organization::router())
         .merge(membership::router())
         .merge(activity::router())
-        .merge(sign_up::router());
+        .merge(sign_up::router())
+        .merge(video::router())
+        .merge(link::router())
+        .merge(comment::router());
     jsonapi::layer(routes)
         .layer(middleware::from_fn(correlation_id))
         .with_state(HttpState { app, auth, file })
 }
 
-/// The writes nobody has to sign in for (a comment, a sign-up): under a
-/// strict limit of their own as well as the general one. None yet. A
-/// resource that has one gives it in a router of its own, with only the
-/// `POST` (the same path may have its other methods in `router`), and it is
-/// merged here: `.merge(booking::public_writes())`.
+/// The writes nobody has to sign in for: under a strict limit of their own
+/// as well as the general one. A resource that has one gives it in a router
+/// of its own, with only the `POST` (the same path may have its other methods
+/// in `router`), and it is merged here.
 fn public_writes() -> Router<HttpState> {
-    Router::new()
+    comment::public_writes()
 }

@@ -9,7 +9,8 @@ use common::{
     telemetry,
     web::{self, WebConfig},
 };
-use port::http::file::FileHttpConfig;
+use port::http::{file::FileHttpConfig, permanent_address};
+use rust_embed::RustEmbed;
 
 use crate::{
     db::DbHealth,
@@ -55,7 +56,7 @@ pub async fn router(service: &Service) -> anyhow::Result<Router> {
         ],
     ));
     let operations = operations_router(service, health.clone());
-    let router = app_router(service, operations.clone()).await?;
+    let router = app_router::<WebAssets>(service, operations.clone()).await?;
     Ok(telemetry::http_layer(router)) // LAST: wraps everything, 404s included
 }
 
@@ -77,7 +78,10 @@ fn operations_router(service: &Service, health: Arc<Health>) -> Router {
 
 /// The app: the JSON API, OAuth, operations and the embedded frontend as
 /// the fallback.
-async fn app_router(service: &Service, operations: Router) -> anyhow::Result<Router> {
+pub(crate) async fn app_router<E: RustEmbed + 'static>(
+    service: &Service,
+    operations: Router,
+) -> anyhow::Result<Router> {
     let config = service.config();
     let auth = service.auth().await?;
     let app = service.app().await?;
@@ -102,11 +106,17 @@ async fn app_router(service: &Service, operations: Router) -> anyhow::Result<Rou
             config
                 .auth_rate_limit
                 .layer(port::http::identity::oauth_router(app.clone())),
-        );
+        )
+        .merge(permanent_address::router(app.clone()));
     // The general limit covers the API, not health probes, metrics or the
     // frontend's files (one page load is a couple of dozen requests).
     let router = config.rate_limit.layer(api).merge(operations);
-    Ok(web::attach::<WebAssets>(router, WebConfig::default()))
+    let config = permanent_address::PREFIXES
+        .iter()
+        .fold(WebConfig::default(), |config, prefix| {
+            config.reserve(prefix)
+        });
+    Ok(web::attach::<E>(router, config))
 }
 
 #[cfg(test)]

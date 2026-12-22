@@ -7,10 +7,11 @@ use std::sync::{
 };
 
 use adapter::{
-    activity::ActivityMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
+    activity::ActivityMemoryRepository, comment::CommentMemoryRepository,
+    file::FileMemoryRepository, identity::IdentityMemoryStore, link::LinkMemoryRepository,
     note::NoteMemoryRepository, organization::OrganizationMemoryRepository,
     password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
-    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519,
+    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
@@ -109,6 +110,12 @@ impl Club {
         let activities = Arc::new(ActivityMemoryRepository::new(organizations.clone()));
         let clock = Arc::new(TestClock(AtomicI64::new(1_800_000_000)));
         let application = Arc::new(Application::new(Outputs {
+            videos: Arc::<VideoMemoryRepository>::default(),
+            videos_read: Arc::<VideoMemoryRepository>::default(),
+            links: Arc::<LinkMemoryRepository>::default(),
+            links_read: Arc::<LinkMemoryRepository>::default(),
+            comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+            comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
             notes: Arc::new(NoteMemoryRepository::default()),
             note_read: Arc::new(NoteMemoryRepository::default()),
             files: Arc::new(FileMemoryRepository::default()),

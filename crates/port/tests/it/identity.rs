@@ -7,13 +7,16 @@ use std::sync::{
 
 use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
+    comment::CommentMemoryRepository,
     file::FileMemoryRepository,
     identity::IdentityMemoryStore,
+    link::LinkMemoryRepository,
     note::NoteMemoryRepository,
     password_hasher_argon2::PasswordHasherArgon2,
     random_bytes_os::RandomBytesOs,
     storage::StorageMemory,
     token_signer_ed25519::{AccessClaims, TokenSignerEd25519},
+    video::VideoMemoryRepository,
 };
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
@@ -69,6 +72,12 @@ fn world() -> World {
     let store = Arc::new(IdentityMemoryStore::default());
     let clock = Arc::new(TestClock(AtomicI64::new(unix_now())));
     let app = Arc::new(Application::new(Outputs {
+        videos: Arc::<VideoMemoryRepository>::default(),
+        videos_read: Arc::<VideoMemoryRepository>::default(),
+        links: Arc::<LinkMemoryRepository>::default(),
+        links_read: Arc::<LinkMemoryRepository>::default(),
+        comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+        comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
         notes: Arc::new(NoteMemoryRepository::default()),
         note_read: Arc::new(NoteMemoryRepository::default()),
         files: Arc::new(FileMemoryRepository::default()),

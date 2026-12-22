@@ -23,10 +23,13 @@ pub use blob::blob_key;
 pub use common::clock::Clock;
 use domain::{
     activity::ActivityRepository,
+    comment::CommentRepository,
     file::FileRepository,
     identity::{RefreshStore, UserStore},
+    link::LinkRepository,
     note::NoteRepository,
     organization::OrganizationRepository,
+    video::VideoRepository,
 };
 use password_hasher::PasswordHasher;
 use random_bytes::RandomBytes;
@@ -40,6 +43,16 @@ pub struct Application {
 }
 
 pub struct Commands {
+    pub add_video: command::AddVideoHandler,
+    pub edit_video: command::EditVideoHandler,
+    pub delete_video: command::DeleteVideoHandler,
+    pub add_link: command::AddLinkHandler,
+    pub edit_link: command::EditLinkHandler,
+    pub delete_link: command::DeleteLinkHandler,
+    pub send_comment: command::SendCommentHandler,
+    pub approve_comment: command::ApproveCommentHandler,
+    pub unapprove_comment: command::UnapproveCommentHandler,
+    pub delete_comment: command::DeleteCommentHandler,
     pub write_note: command::WriteNoteHandler,
     pub edit_note: command::EditNoteHandler,
     pub delete_note: command::DeleteNoteHandler,
@@ -68,6 +81,15 @@ pub struct Commands {
 }
 
 pub struct Queries {
+    pub list_videos: query::ListVideosHandler,
+    pub get_video: query::GetVideoHandler,
+    pub follow_video_qr: query::FollowVideoQrHandler,
+    pub follow_old_video_address: query::FollowOldVideoAddressHandler,
+    pub list_links: query::ListLinksHandler,
+    pub get_link: query::GetLinkHandler,
+    pub follow_old_link_address: query::FollowOldLinkAddressHandler,
+    pub list_comments: query::ListCommentsHandler,
+    pub get_comment: query::GetCommentHandler,
     pub list_notes: query::ListNotesHandler,
     pub get_note: query::GetNoteHandler,
     pub list_files: query::ListFilesHandler,
@@ -86,6 +108,12 @@ pub struct Queries {
 
 /// What the application is built over: the outputs the adapters provide.
 pub struct Outputs {
+    pub videos: Arc<dyn VideoRepository>,
+    pub videos_read: Arc<dyn query::VideoReadModel>,
+    pub links: Arc<dyn LinkRepository>,
+    pub links_read: Arc<dyn query::LinkReadModel>,
+    pub comments: Arc<dyn CommentRepository>,
+    pub comments_read: Arc<dyn query::CommentReadModel>,
     pub notes: Arc<dyn NoteRepository>,
     pub note_read: Arc<dyn query::NoteReadModel>,
     pub files: Arc<dyn FileRepository>,
@@ -115,6 +143,12 @@ impl Application {
     #[expect(clippy::too_many_lines, reason = "one line per use case, no logic")]
     pub fn new(out: Outputs) -> Self {
         let Outputs {
+            videos,
+            videos_read,
+            links,
+            links_read,
+            comments,
+            comments_read,
             notes,
             note_read,
             files,
@@ -145,6 +179,22 @@ impl Application {
         let create_user = command::CreateUserHandler::new(users.clone(), hasher.clone());
         Self {
             command: Commands {
+                add_video: command::AddVideoHandler::new(videos.clone(), clock.clone()),
+                edit_video: command::EditVideoHandler::new(videos.clone(), clock.clone()),
+                delete_video: command::DeleteVideoHandler::new(videos),
+                add_link: command::AddLinkHandler::new(links.clone(), clock.clone()),
+                edit_link: command::EditLinkHandler::new(links.clone(), clock.clone()),
+                delete_link: command::DeleteLinkHandler::new(links),
+                send_comment: command::SendCommentHandler::new(comments.clone(), clock.clone()),
+                approve_comment: command::ApproveCommentHandler::new(
+                    comments.clone(),
+                    clock.clone(),
+                ),
+                unapprove_comment: command::UnapproveCommentHandler::new(
+                    comments.clone(),
+                    clock.clone(),
+                ),
+                delete_comment: command::DeleteCommentHandler::new(comments),
                 write_note: command::WriteNoteHandler::new(notes.clone(), clock.clone()),
                 edit_note: command::EditNoteHandler::new(notes.clone(), clock.clone()),
                 delete_note: command::DeleteNoteHandler::new(notes),
@@ -233,6 +283,17 @@ impl Application {
                 revoke_all: command::RevokeAllHandler::new(refresh),
             },
             query: Queries {
+                list_videos: query::ListVideosHandler::new(videos_read.clone()),
+                get_video: query::GetVideoHandler::new(videos_read.clone()),
+                follow_video_qr: query::FollowVideoQrHandler::new(videos_read.clone()),
+                follow_old_video_address: query::FollowOldVideoAddressHandler::new(
+                    videos_read.clone(),
+                ),
+                list_links: query::ListLinksHandler::new(links_read.clone()),
+                get_link: query::GetLinkHandler::new(links_read.clone()),
+                follow_old_link_address: query::FollowOldLinkAddressHandler::new(links_read),
+                list_comments: query::ListCommentsHandler::new(comments_read.clone(), videos_read),
+                get_comment: query::GetCommentHandler::new(comments_read),
                 list_notes: query::ListNotesHandler::new(note_read.clone()),
                 get_note: query::GetNoteHandler::new(note_read),
                 list_files: query::ListFilesHandler::new(file_read.clone()),

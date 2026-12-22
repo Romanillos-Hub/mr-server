@@ -19,6 +19,8 @@ mod db;
 mod event;
 mod health;
 mod http;
+#[cfg(test)]
+mod qr_baseline;
 mod service;
 
 use std::time::Duration;

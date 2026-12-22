@@ -7,9 +7,10 @@ use std::{any::Any, sync::Arc};
 
 use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
-    file::FileMemoryRepository, identity::IdentityMemoryStore, note::NoteMemoryRepository,
+    comment::CommentMemoryRepository, file::FileMemoryRepository, identity::IdentityMemoryStore,
+    link::LinkMemoryRepository, note::NoteMemoryRepository,
     password_hasher_argon2::PasswordHasherArgon2, random_bytes_os::RandomBytesOs,
-    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519,
+    storage::StorageMemory, token_signer_ed25519::TokenSignerEd25519, video::VideoMemoryRepository,
 };
 use app::{
     Application, IdentityOutputs, Outputs,
@@ -236,6 +237,12 @@ fn identity_over(store: &Arc<dyn Store>, dir: &tempfile::TempDir) -> Application
     let signer =
         TokenSignerEd25519::load_or_generate(&dir.path().join("auth.key"), "iss", "aud").unwrap();
     Application::new(Outputs {
+        videos: Arc::<VideoMemoryRepository>::default(),
+        videos_read: Arc::<VideoMemoryRepository>::default(),
+        links: Arc::<LinkMemoryRepository>::default(),
+        links_read: Arc::<LinkMemoryRepository>::default(),
+        comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+        comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
         notes: Arc::new(NoteMemoryRepository::default()),
         note_read: Arc::new(NoteMemoryRepository::default()),
         files: Arc::new(FileMemoryRepository::default()),

@@ -31,6 +31,12 @@ pub fn application(
         tokens.access_ttl_secs = secs;
     }
     Application::new(Outputs {
+        videos: adapters.videos.clone(),
+        videos_read: adapters.videos_read.clone(),
+        links: adapters.links.clone(),
+        links_read: adapters.links_read.clone(),
+        comments: adapters.comments.clone(),
+        comments_read: adapters.comments_read.clone(),
         notes: adapters.notes.clone(),
         note_read: adapters.notes_read.clone(),
         files: adapters.files.clone(),
