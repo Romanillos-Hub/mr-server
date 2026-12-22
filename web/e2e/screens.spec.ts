@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { addVideo, sendComment } from "./admin-api";
 import {
   ADMIN,
   expect,
@@ -108,6 +109,72 @@ for (const scheme of ["light", "dark"] as const) {
         await page.goto("/app/no-existe");
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await shot(page, "app-not-found");
+      });
+
+      test("signed in: videos, links and comments", async ({ page }) => {
+        const video = await addVideo(page, "Lavadero", {
+          qrCode: `lavadero-${scheme}-${device}`,
+          videoLinks: [
+            {
+              kind: "document",
+              name: "La loba parda",
+              icon: "https://ejemplo.org/iconos/un-icono-con-una-direccion-muy-larga.png",
+              href: "https://ejemplo.org/romances/la-loba-parda-en-su-version-de-romanillos",
+              description: "El romance, como se cantaba aquí.",
+            },
+          ],
+        });
+        const bare = await addVideo(page, "Palomar");
+        await sendComment(page, video, "Ada", "Mi abuela lavaba aquí.\nQué recuerdos.");
+        await sendComment(page, video, "Nombre-muy-largo-sin-espacios-de-cincuenta-letras", "a".repeat(120));
+        await signIn(page);
+        await expect(page.getByText(/por revisar\./)).toBeVisible();
+        await shot(page, "admin-home");
+        await page.goto("/app/videos");
+        await expect(page.getByRole("listitem").first()).toBeVisible();
+        await shot(page, "videos");
+        await page.goto(`/app/videos/${video}`);
+        await expect(page.getByRole("img", { name: /Código QR/ })).toBeVisible();
+        await shot(page, "video");
+        await page.getByRole("button", { name: "Borrar", exact: true }).click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await shot(page, "video-delete");
+        await page.keyboard.press("Escape");
+        await page.getByRole("button", { name: "Editar «La loba parda»" }).click();
+        await shot(page, "video-link-edit");
+        await page.goto(`/app/videos/${bare}`);
+        await expect(page.getByText(/no tiene código/)).toBeVisible();
+        await shot(page, "video-without-qr");
+        await page.goto("/app/videos/new");
+        await page.getByRole("button", { name: "Guardar el vídeo" }).click();
+        await expect(page.getByText("Escribe la latitud.")).toBeVisible();
+        await shot(page, "video-new-invalid");
+        await page.goto(`/app/videos/${video}/edit`);
+        await page.getByLabel("Código QR").fill("otro-codigo");
+        await page.getByRole("button", { name: "Guardar los cambios" }).click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await shot(page, "video-new-code");
+        await page.goto("/app/links/new");
+        await page.getByLabel("Nombre").fill("Breve historia");
+        await page.getByLabel("Dirección").fill("https://blog.romanillos.net/breve-historia/");
+        await page.getByLabel("Tipo").fill("document");
+        await page.getByLabel("Icono").fill("book");
+        await shot(page, "link-new");
+        await page.getByRole("button", { name: "Guardar el enlace" }).click();
+        await expect(page.getByRole("heading", { level: 1, name: "Breve historia" })).toBeVisible();
+        await shot(page, "link");
+        await page.goto("/app/links");
+        await expect(page.getByRole("listitem").first()).toBeVisible();
+        await shot(page, "links");
+        await page.goto("/app/comments");
+        await expect(page.getByRole("listitem").first()).toBeVisible();
+        await shot(page, "comments");
+        await page
+          .getByRole("button", { name: /Borrar el comentario de Ada/ })
+          .first()
+          .click();
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await shot(page, "comment-delete");
       });
 
       test("signed in: organizations, activities and sign-ups", async ({ page }) => {

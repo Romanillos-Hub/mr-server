@@ -103,17 +103,3 @@ test.describe("on a phone", () => {
     }
   });
 });
-
-test("the home page tours what the template already does", async ({ page }) => {
-  await signIn(page);
-  const tour = page
-    .getByRole("list")
-    .filter({ has: page.getByRole("heading", { name: "Notas, de principio a fin" }) });
-  for (const title of ["Notas, de principio a fin", "Tu cuenta", "Salud y métricas", "Publicar"]) {
-    await expect(tour.getByRole("heading", { level: 2, name: title })).toBeVisible();
-  }
-  await expect(tour).toContainText("Lo explica: hub-backend · hub-frontend");
-  await expect(tour.getByRole("link", { name: "Ver /health" })).toHaveAttribute("href", "/health");
-  await tour.getByRole("link", { name: "Ver las notas" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Notas" })).toBeVisible();
-});
