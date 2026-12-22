@@ -76,7 +76,7 @@ test.describe("a list longer than a page", () => {
     await expect(rows).toHaveCount(61);
     await expect(alert).toHaveCount(0);
     await expect(more).toHaveCount(0);
-    const shown = await rows.locator("span.font-medium").allTextContents();
+    const shown = await rows.locator("span.truncate.font-medium").allTextContents();
     expect(shown).toEqual(["El primero", ...titles]);
 
     const remove = async (title: string) => {
