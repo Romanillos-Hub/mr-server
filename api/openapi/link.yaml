@@ -1,0 +1,204 @@
+# OWNERSHIP: this file belongs to the backend (hub-backend skill). It is
+# edited there, first, together with its handlers and tests. The frontend
+# reads it to generate types and to check translations; it never edits it.
+openapi: 3.1.0
+info:
+  title: Links API
+  version: 0.1.0
+  description: |
+    The general links of the village: the blog, its history. The links of one
+    video are not here but in the video (`video.yaml`, `videoLinks`). Anyone reads
+    them; only an administrator writes.
+
+    What the old API called `type` is `kind`: in JSON:API a resource has no
+    attribute called `type`.
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+tags:
+  - name: Links
+paths:
+  /links:
+    get:
+      operationId: listLinks
+      tags: [Links]
+      summary: Every general link, a page at a time, in the order they were added.
+      security: []
+      parameters:
+        - name: "sort"
+          in: query
+          description: The order; oldest first unless `-` turns it round.
+          schema: { type: string, enum: [createdAt, "-createdAt"], default: createdAt }
+        - $ref: "./component/pagination.yaml#/components/parameters/PageSize"
+        - $ref: "./component/pagination.yaml#/components/parameters/PageAfter"
+      responses:
+        "200":
+          description: One page of links.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/LinkCollectionDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    post:
+      operationId: addLink
+      tags: [Links]
+      summary: Add a link. Only an administrator.
+      x-error-slugs: [admins-only, link-kind-required, link-kind-too-long, link-name-required, link-name-too-long, link-icon-required, link-icon-too-long, link-description-too-long, web-address-required, web-address-invalid, web-address-too-long, link-already-exists, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/AddLinkDocument" }
+      responses:
+        "201":
+          description: Added. `Location` is its path on this origin.
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/LinkDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "413": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "415": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+  /links/{id}:
+    parameters:
+      - $ref: "./component/parameter.yaml#/components/parameters/Id"
+    get:
+      operationId: getLink
+      tags: [Links]
+      summary: One link.
+      security: []
+      x-error-slugs: [link-not-found]
+      responses:
+        "200":
+          description: The link.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/LinkDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    patch:
+      operationId: editLink
+      tags: [Links]
+      summary: Change a link. Only an administrator.
+      description: |
+        What is not sent keeps its value. `description` can be emptied with `null`.
+      x-error-slugs: [admins-only, link-kind-required, link-kind-too-long, link-name-required, link-name-too-long, link-icon-required, link-icon-too-long, link-description-too-long, web-address-required, web-address-invalid, web-address-too-long, link-not-found, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/EditLinkDocument" }
+      responses:
+        "200":
+          description: The link as it is now.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/LinkDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "413": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "415": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    delete:
+      operationId: deleteLink
+      tags: [Links]
+      summary: Delete a link for good. Only an administrator.
+      x-error-slugs: [admins-only, link-not-found]
+      responses:
+        "204": { description: Deleted. }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+# Slugs any operation can answer.
+x-error-slugs: [unauthenticated, internal-error, not-found, rate-limited, invalid-request, method-not-allowed, not-acceptable]
+components:
+  securitySchemes:
+    bearerAuth: { $ref: "./component/security.yaml#/components/securitySchemes/bearerAuth" }
+  schemas:
+    LinkId:
+      type: string
+      pattern: "^link_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: "`link_`, then a UUID (v7 recommended) written as a shortuuid."
+      examples: [link_2HtQUwPKVvfDfZquL3oTVM]
+    LinkResource:
+      type: object
+      required: [type, id, attributes]
+      properties:
+        type: { const: links }
+        id: { $ref: "#/components/schemas/LinkId" }
+        attributes:
+          type: object
+          required: [kind, name, icon, href, description, createdAt, updatedAt]
+          properties:
+            kind: { $ref: "./component/link_content.yaml#/components/schemas/LinkKind" }
+            name: { $ref: "./component/link_content.yaml#/components/schemas/LinkName" }
+            icon: { $ref: "./component/link_content.yaml#/components/schemas/LinkIcon" }
+            href: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+            description: { $ref: "./component/link_content.yaml#/components/schemas/LinkDescription" }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+    LinkDocument:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/LinkResource" }
+    LinkCollectionDocument:
+      type: object
+      required: [data, links]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/LinkResource" } }
+        links: { $ref: "./component/pagination.yaml#/components/schemas/PageLinks" }
+    AddLinkDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id, attributes]
+          additionalProperties: false
+          properties:
+            type: { const: links }
+            id: { $ref: "#/components/schemas/LinkId" }
+            attributes:
+              type: object
+              required: [kind, name, icon, href]
+              additionalProperties: false
+              properties:
+                kind: { $ref: "./component/link_content.yaml#/components/schemas/LinkKind" }
+                name: { $ref: "./component/link_content.yaml#/components/schemas/LinkName" }
+                icon: { $ref: "./component/link_content.yaml#/components/schemas/LinkIcon" }
+                href: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                description: { $ref: "./component/link_content.yaml#/components/schemas/LinkDescription" }
+    EditLinkDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id]
+          additionalProperties: false
+          properties:
+            type: { const: links }
+            id: { $ref: "#/components/schemas/LinkId", description: The same as in the path. }
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                kind: { $ref: "./component/link_content.yaml#/components/schemas/LinkKind" }
+                name: { $ref: "./component/link_content.yaml#/components/schemas/LinkName" }
+                icon: { $ref: "./component/link_content.yaml#/components/schemas/LinkIcon" }
+                href: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                description: { $ref: "./component/link_content.yaml#/components/schemas/LinkDescription" }

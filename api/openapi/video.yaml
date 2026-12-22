@@ -1,0 +1,243 @@
+# OWNERSHIP: this file belongs to the backend (hub-backend skill). It is
+# edited there, first, together with its handlers and tests. The frontend
+# reads it to generate types and to check translations; it never edits it.
+openapi: 3.1.0
+info:
+  title: Videos API
+  version: 0.1.0
+  description: |
+    The videos about the places of the village. Anyone reads them; only an
+    administrator writes.
+
+    Each has a place on the map, a blog post and, sometimes, the code of a
+    printed QR panel and links of its own (`videoLinks`: not `links`, which is a
+    JSON:API word). Their comments are in `comment.yaml`.
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+tags:
+  - name: Videos
+paths:
+  /videos:
+    get:
+      operationId: listVideos
+      tags: [Videos]
+      summary: Every video, a page at a time, in the order they were added.
+      security: []
+      parameters:
+        - name: "sort"
+          in: query
+          description: The order; oldest first unless `-` turns it round.
+          schema: { type: string, enum: [createdAt, "-createdAt"], default: createdAt }
+        - $ref: "./component/pagination.yaml#/components/parameters/PageSize"
+        - $ref: "./component/pagination.yaml#/components/parameters/PageAfter"
+      responses:
+        "200":
+          description: One page of videos.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/VideoCollectionDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    post:
+      operationId: addVideo
+      tags: [Videos]
+      summary: Add a video. Only an administrator.
+      description: |
+        Several attributes can be wrong at once; each error points at its own, down to
+        `/data/attributes/videoLinks/0/href`.
+      x-error-slugs: [admins-only, video-title-required, video-title-too-long, video-description-required, video-description-too-long, video-latitude-invalid, video-longitude-invalid, video-qr-code-invalid, video-qr-code-taken, video-link-repeated, web-address-required, web-address-invalid, web-address-too-long, link-kind-required, link-kind-too-long, link-name-required, link-name-too-long, link-icon-required, link-icon-too-long, link-description-too-long, video-already-exists, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/AddVideoDocument" }
+      responses:
+        "201":
+          description: Added. `Location` is its path on this origin.
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/VideoDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "413": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "415": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+  /videos/{id}:
+    parameters:
+      - $ref: "./component/parameter.yaml#/components/parameters/Id"
+    get:
+      operationId: getVideo
+      tags: [Videos]
+      summary: One video.
+      security: []
+      x-error-slugs: [video-not-found]
+      responses:
+        "200":
+          description: The video.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/VideoDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    patch:
+      operationId: editVideo
+      tags: [Videos]
+      summary: Change a video. Only an administrator.
+      description: |
+        What is not sent keeps its value. `qrCode` can be emptied with `null`. `position`
+        and `videoLinks` are written whole.
+      x-error-slugs: [admins-only, video-title-required, video-title-too-long, video-description-required, video-description-too-long, video-latitude-invalid, video-longitude-invalid, video-qr-code-invalid, video-qr-code-taken, video-link-repeated, web-address-required, web-address-invalid, web-address-too-long, link-kind-required, link-kind-too-long, link-name-required, link-name-too-long, link-icon-required, link-icon-too-long, link-description-too-long, video-not-found, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/EditVideoDocument" }
+      responses:
+        "200":
+          description: The video as it is now.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/VideoDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "413": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "415": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    delete:
+      operationId: deleteVideo
+      tags: [Videos]
+      summary: Delete a video, its links and its comments, for good. Only an administrator.
+      x-error-slugs: [admins-only, video-not-found]
+      responses:
+        "204": { description: Deleted. }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+# Slugs any operation can answer.
+x-error-slugs: [unauthenticated, internal-error, not-found, rate-limited, invalid-request, method-not-allowed, not-acceptable]
+components:
+  securitySchemes:
+    bearerAuth: { $ref: "./component/security.yaml#/components/securitySchemes/bearerAuth" }
+  schemas:
+    VideoTitle: { type: string, minLength: 1, maxLength: 120, description: Trimmed by the server. }
+    VideoDescription: { type: string, minLength: 1, maxLength: 10000, description: Plain text with line breaks. Trimmed by the server. }
+    Position:
+      type: object
+      required: [latitude, longitude]
+      additionalProperties: false
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+    VideoLink:
+      type: object
+      required: [kind, name, icon, href, description]
+      properties:
+        kind: { $ref: "./component/link_content.yaml#/components/schemas/LinkKind" }
+        name: { $ref: "./component/link_content.yaml#/components/schemas/LinkName" }
+        icon: { $ref: "./component/link_content.yaml#/components/schemas/LinkIcon" }
+        href: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+        description: { $ref: "./component/link_content.yaml#/components/schemas/LinkDescription" }
+    VideoLinkSent:
+      type: object
+      required: [kind, name, icon, href]
+      additionalProperties: false
+      properties:
+        kind: { $ref: "./component/link_content.yaml#/components/schemas/LinkKind" }
+        name: { $ref: "./component/link_content.yaml#/components/schemas/LinkName" }
+        icon: { $ref: "./component/link_content.yaml#/components/schemas/LinkIcon" }
+        href: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+        description: { $ref: "./component/link_content.yaml#/components/schemas/LinkDescription" }
+    VideoResource:
+      type: object
+      required: [type, id, attributes]
+      properties:
+        type: { const: videos }
+        id: { $ref: "./component/id.yaml#/components/schemas/VideoId" }
+        attributes:
+          type: object
+          required: [title, description, imageUrl, videoUrl, position, downloadUrl, postUrl, qrCode, videoLinks, createdAt, updatedAt]
+          properties:
+            title: { $ref: "#/components/schemas/VideoTitle" }
+            description: { $ref: "#/components/schemas/VideoDescription" }
+            imageUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+            videoUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+            position: { $ref: "#/components/schemas/Position" }
+            downloadUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+            postUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress", description: The blog post its QR code leads to. }
+            qrCode: { type: [string, "null"], pattern: "^[A-Za-z0-9_-]{1,100}$", description: "The code printed on its panel: `/siempre-abierto/video/qr/<code>`. No other video has it. `null` when there is no panel." }
+            videoLinks: { type: array, items: { $ref: "#/components/schemas/VideoLink" }, description: "The links of this video, in the order they are shown. No two have the same `href`." }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+    VideoDocument:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/VideoResource" }
+    VideoCollectionDocument:
+      type: object
+      required: [data, links]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/VideoResource" } }
+        links: { $ref: "./component/pagination.yaml#/components/schemas/PageLinks" }
+    AddVideoDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id, attributes]
+          additionalProperties: false
+          properties:
+            type: { const: videos }
+            id: { $ref: "./component/id.yaml#/components/schemas/VideoId" }
+            attributes:
+              type: object
+              required: [title, description, imageUrl, videoUrl, position, downloadUrl, postUrl]
+              additionalProperties: false
+              properties:
+                title: { $ref: "#/components/schemas/VideoTitle" }
+                description: { $ref: "#/components/schemas/VideoDescription" }
+                imageUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                videoUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                position: { $ref: "#/components/schemas/Position" }
+                downloadUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                postUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress", description: The blog post its QR code leads to. }
+                qrCode: { type: [string, "null"], pattern: "^[A-Za-z0-9_-]{1,100}$", description: "The code printed on its panel: `/siempre-abierto/video/qr/<code>`. No other video has it. `null`, blank or absent when there is no panel." }
+                videoLinks: { type: array, items: { $ref: "#/components/schemas/VideoLinkSent" }, description: "The links of this video, in the order they are shown. No two have the same `href`. They are written whole: send all of them." }
+    EditVideoDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id]
+          additionalProperties: false
+          properties:
+            type: { const: videos }
+            id: { $ref: "./component/id.yaml#/components/schemas/VideoId", description: The same as in the path. }
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                title: { $ref: "#/components/schemas/VideoTitle" }
+                description: { $ref: "#/components/schemas/VideoDescription" }
+                imageUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                videoUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                position: { $ref: "#/components/schemas/Position" }
+                downloadUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress" }
+                postUrl: { $ref: "./component/web_address.yaml#/components/schemas/WebAddress", description: The blog post its QR code leads to. }
+                qrCode: { type: [string, "null"], pattern: "^[A-Za-z0-9_-]{1,100}$", description: "The code printed on its panel: `/siempre-abierto/video/qr/<code>`. No other video has it. `null` or blank takes it away." }
+                videoLinks: { type: array, items: { $ref: "#/components/schemas/VideoLinkSent" }, description: "The links of this video, in the order they are shown. No two have the same `href`. They are written whole: send all of them." }

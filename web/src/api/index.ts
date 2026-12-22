@@ -5,14 +5,17 @@
 import type { paths as ActivitiesPaths } from "./activity";
 import { session } from "./browser-session";
 import { createApiClient } from "./client";
+import type { paths as CommentsPaths } from "./comment";
 import type { paths as FilesPaths } from "./file";
 import type { paths as IdentityPaths } from "./identity";
+import type { paths as LinksPaths } from "./link";
 import type { paths as MembershipsPaths } from "./membership";
 import type { paths as NotesPaths } from "./note";
 import type { paths as OrganizationsPaths } from "./organization";
 import type { paths as SignUpsPaths } from "./sign_up";
 import type { paths as SitePaths } from "./site";
 import { createUploader } from "./upload";
+import type { paths as VideosPaths } from "./video";
 
 export { session } from "./browser-session";
 export { data } from "./client";
@@ -29,6 +32,9 @@ export const organizationsApi = createApiClient<OrganizationsPaths>(session);
 export const membershipsApi = createApiClient<MembershipsPaths>(session);
 export const activitiesApi = createApiClient<ActivitiesPaths>(session);
 export const signUpsApi = createApiClient<SignUpsPaths>(session);
+export const videosApi = createApiClient<VideosPaths>(session);
+export const linksApi = createApiClient<LinksPaths>(session);
+export const commentsApi = createApiClient<CommentsPaths>(session);
 export const siteApi = createApiClient<SitePaths>(session);
 /** Multipart uploads with progress, under the same token rules as the clients. */
 export const upload = createUploader(session);

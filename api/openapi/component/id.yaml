@@ -96,3 +96,20 @@ components:
           oneOf:
             - $ref: "#/components/schemas/MembershipIdentifier"
             - type: "null"
+    VideoId:
+      type: string
+      pattern: "^vid_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: A video's id.
+      examples: [vid_2HtQUwPKVvfDfZquL3oTVM]
+    ToOneVideo:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data:
+          type: object
+          required: [type, id]
+          additionalProperties: false
+          properties:
+            type: { const: videos }
+            id: { $ref: "#/components/schemas/VideoId" }

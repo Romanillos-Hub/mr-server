@@ -1,0 +1,19 @@
+# OWNERSHIP: this file belongs to the backend (hub-backend skill). It is
+# edited there, first, together with its handlers and tests. The frontend
+# reads it to generate types and to check translations; it never edits it.
+#
+# What a link says, on its own (link.yaml) or inside a video (video.yaml).
+# Not an API itself: it has no paths, and the generators only read the specs
+# in the folder above, which point here with
+#   $ref: "./component/link_content.yaml#/components/schemas/<name>"
+openapi: 3.1.0
+info:
+  title: Link content components
+  version: 0.1.0
+paths: {}
+components:
+  schemas:
+    LinkKind: { type: string, minLength: 1, maxLength: 50, description: "What it leads to, in a word of your own: `video`, `document`, `link`.", examples: [document] }
+    LinkName: { type: string, minLength: 1, maxLength: 120 }
+    LinkIcon: { type: string, minLength: 1, maxLength: 2048, description: "The address of an image, or the name of an icon.", examples: [video] }
+    LinkDescription: { type: [string, "null"], maxLength: 500, description: "`null` when there is none. Blank is the same as `null`." }
