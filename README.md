@@ -23,6 +23,66 @@ just hooks        # once: every push runs just check
 `just dev` needs only Docker. The server restarts on every Rust change, and
 the app updates in place on every frontend change.
 
+## The first deployment
+
+In this order. Nothing here moves the old addresses until the last step.
+
+1. **Merge to `main`**: `just ship` refuses any other branch.
+2. **`just secrets production`**, one line each:
+   - `DEPLOY_BUNNY_API_KEY`: the account's key, from bunny's dashboard.
+   - `DATABASE_URL` and `DATABASE_AUTH_TOKEN`: from the database's Connect
+     tab. It exists after step 4: come back then to fill them in.
+   - `AUTH_SIGNING_KEY_PEM`: one line, made with
+     `openssl genpkey -algorithm ed25519 | awk '{printf "%s\\n", $0}'`.
+   - `METRICS_TOKEN`: the hub's metrics token.
+   - `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD`: the only account
+     there will be. Make the password long and random (`openssl rand -base64 30`)
+     and keep it in a password manager: **it cannot be changed from the app
+     yet**, and changing the variable later does nothing.
+3. **`just infra-plan`** and read it: it changes nothing.
+4. **`just infra-apply`** creates the database. Fill in the two `DATABASE_*`
+   secrets now, and commit `deploy/production.secrets.env`.
+5. **`just ship production`**. It prints the address bunny gave the app: put
+   it in `DEPLOY_URL` (`deploy/production.env`) and commit. Now that the app
+   exists, `just infra-apply production --fix-drift` adds the edge rule and the
+   settings of its pull zone; `just infra-plan` then has nothing pending.
+6. **Import**: `just import-old-data https://<address>` (next section).
+7. **`just check-old-addresses https://<address>`**: 35 of 35.
+8. **Check that each person is counted by their own address**, below. If
+   everybody counted as one, three comments would silence the whole village.
+9. **Move the domains, last**: `DEPLOY_HOSTNAMES=api.romanillos.net,admin.romanillos.net`,
+   commit, `just infra-apply`, the DNS records it names, their certificates in
+   bunny's dashboard, and `just check-old-addresses https://api.romanillos.net`.
+
+For step 8, send 4 comments in a row from one connection and then 1 from
+another (a phone without the wifi):
+
+```sh
+server=https://<address>
+video=$(curl -s "$server/api/videos?page%5Bsize%5D=1" | jq -r '.data[0].id')
+send() { # any curl option may follow
+  id=cmt_2$(LC_ALL=C tr -dc '2-9A-HJ-NP-Za-km-z' </dev/urandom | head -c 21)
+  curl -s -o /dev/null -w '%{http_code}\n' "$server/api/comments" "$@" \
+    -H 'content-type: application/vnd.api+json' -d '{"data":{"type":"comments","id":"'"$id"'",
+      "attributes":{"name":"Prueba","text":"Prueba"},
+      "relationships":{"video":{"data":{"type":"videos","id":"'"$video"'"}}}}}'
+}
+for n in 1 2 3 4; do send; done    # 201 201 201 429
+send                               # from the other connection: 201
+```
+
+Wait ten minutes, so that the first connection may send three again, and
+repeat it with an address made up each time. The answers must be the same
+(201 201 201 429, and 201); a fourth 201 means anyone can dodge the limit:
+
+```sh
+for n in 1 2 3 4; do send -H "X-Forwarded-For: 198.51.100.$n"; done
+```
+
+If a check fails, do not move the domains. The server logs a warning when it
+finds no address in the header. The test comments are pending, so nobody
+sees them; delete them in the admin.
+
 ## The old data and its addresses
 
 The videos and links of the old API come in through this server's own API.
@@ -42,8 +102,11 @@ just check-old-addresses https://<server>
 its last recorded day, or the old API itself with
 `--from https://api.romanillos.net` (only read). It can be run again: what is
 equal is left alone, what differs (an admin may have corrected it) is listed
-and only written over with `--overwrite`, and nothing is deleted. It ends by
-reading everything back, and exits with an error if any field differs.
+and only written over with `--overwrite`, and nothing is deleted. The QR code
+of a video that is there is not written over even then, because a panel with
+it may be on a wall: it stays listed, and `--overwrite --overwrite-qr-codes`
+writes it too. It ends by reading everything back, and exits with an error if
+any field differs.
 
 `check-old-addresses` asks for the 35 recorded addresses, the printed QR
 codes among them, with `GET` only. It compares with the old data, so a title
