@@ -74,7 +74,7 @@ pub struct Config {
     pub metrics_token: Option<String>,
     pub rate_limit: RateLimit,
     pub auth_rate_limit: RateLimit,
-    /// `PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE`: what people may write without
+    /// `PUBLIC_WRITE_RATE_LIMIT_*`: what people may write without
     /// signing in. One budget per address for all of it.
     pub public_write_rate_limit: RateLimit,
     /// `false`: `AUTH_ISSUER` is unset and `auth_issuer` is a localhost
@@ -127,10 +127,10 @@ impl Config {
             10,
             client_ip_header.as_deref(),
         )?;
-        let public_write_rate_limit = RateLimit::from_env_value(
-            "PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE",
-            get("PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE").as_deref(),
-            5,
+        let public_write_rate_limit = RateLimit::bucket_from_env(
+            "PUBLIC_WRITE_RATE_LIMIT",
+            get,
+            (3, 180),
             client_ip_header.as_deref(),
         )?;
 
@@ -297,15 +297,19 @@ mod tests {
         assert_eq!(c.test_access_token_ttl_secs, None);
     }
 
-    // scenario: frenar-los-comentarios-abusivos / El sexto envío en un minuto se rechaza
+    // scenario: frenar-los-comentarios-abusivos / El cuarto envío seguido se rechaza
     #[test]
-    fn five_comments_a_minute_unless_told_otherwise() {
+    fn three_comments_at_once_then_one_every_three_minutes_unless_told_otherwise() {
         let limit = config(&[]).unwrap().public_write_rate_limit;
         let (client, now) = ([203, 0, 113, 1].into(), std::time::Instant::now());
-        for _ in 0..5 {
-            assert!(limit.check(client, now).is_ok());
+        let after = |seconds| limit.check(client, now + std::time::Duration::from_secs(seconds));
+        for _ in 0..3 {
+            assert!(after(0).is_ok());
         }
-        assert!(limit.check(client, now).is_err());
+        assert!(after(0).is_err());
+        assert!(after(179).is_err());
+        assert!(after(181).is_ok());
+        assert!(after(182).is_err());
     }
 
     #[test]
@@ -426,7 +430,8 @@ mod tests {
             ("METRICS_ENABLED", "yes please"),
             ("RATE_LIMIT_PER_MINUTE", "lots"),
             ("AUTH_RATE_LIMIT_PER_MINUTE", "1.5"),
-            ("PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE", "few"),
+            ("PUBLIC_WRITE_RATE_LIMIT_BURST", "few"),
+            ("PUBLIC_WRITE_RATE_LIMIT_REFILL_SECONDS", "0"),
             ("DEFAULT_LOCALE", "spanish"),
             ("DATABASE_URL", "mysql://user:secret@db/x"),
         ] {

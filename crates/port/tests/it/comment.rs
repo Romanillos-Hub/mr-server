@@ -168,14 +168,14 @@ async fn a_name_and_a_text_have_a_longest_length() {
     }
 }
 
-// scenario: frenar-los-comentarios-abusivos / El sexto envío en un minuto se rechaza
+// scenario: frenar-los-comentarios-abusivos / El cuarto envío seguido se rechaza
 // scenario: frenar-los-comentarios-abusivos / Llegar al límite no me impide leer
 #[tokio::test]
-async fn the_sixth_comment_in_a_minute_is_refused() {
-    let v = Village::with_limit(5).await;
+async fn the_fourth_comment_in_a_row_is_refused() {
+    let v = Village::with_limit(3, Duration::from_mins(3)).await;
     let video = v.video("Lavadero", json!({})).await;
     v.approved_comment(&video, "Ada").await;
-    for _ in 0..4 {
+    for _ in 0..2 {
         v.comment(&video, "Noa").await;
     }
     let send = async |from, who| {
@@ -185,13 +185,18 @@ async fn the_sixth_comment_in_a_minute_is_refused() {
     let (here, elsewhere) = ("203.0.113.1", "203.0.113.2");
     // Signing in is no way around it.
     for who in [ANYONE, Some(&v.member), Some(&v.admin)] {
-        let sixth = send(here, who).await;
-        assert_eq!(sixth.refusal().1, "rate-limited");
-        assert_eq!(sixth.status, 429);
-        assert!(sixth.headers.contains_key(RETRY_AFTER));
+        let fourth = send(here, who).await;
+        assert_eq!(fourth.refusal().1, "rate-limited");
+        assert_eq!(fourth.status, 429);
+        let wait: u64 = fourth.headers[RETRY_AFTER]
+            .to_str()
+            .unwrap()
+            .parse()
+            .unwrap();
+        assert!((170..=180).contains(&wait), "{wait}");
     }
     let all = v.each(Some(&v.admin), COMMENTS, "name").await;
-    assert_eq!(all.len(), 5, "the sixth was not kept");
+    assert_eq!(all.len(), 3, "the fourth was not kept");
     for _ in 0..10 {
         assert_eq!(v.each(ANYONE, COMMENTS, "name").await, ["Ada"]);
     }
@@ -202,15 +207,15 @@ async fn the_sixth_comment_in_a_minute_is_refused() {
 // scenario: frenar-los-comentarios-abusivos / Pasado el tiempo puedo volver a enviar
 #[tokio::test]
 async fn after_waiting_a_comment_is_received_again() {
-    let v = Village::with_limit(60).await;
+    let v = Village::with_limit(3, Duration::from_secs(2)).await;
     let video = v.video("Lavadero", json!({})).await;
     let send = async || {
         let sent = comment(&video, "Noa", "Otro");
         v.post(ANYONE, COMMENTS, sent).await
     };
-    // Sixty are allowed at once, and a few more while they are sent.
+    // Three at once, and perhaps one more on a slow machine.
     let mut refused = send().await;
-    for _ in 0..200 {
+    for _ in 0..20 {
         if refused.status != 201 {
             break;
         }

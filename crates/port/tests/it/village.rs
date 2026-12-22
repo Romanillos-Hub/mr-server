@@ -5,6 +5,7 @@ use std::sync::{
     Arc,
     atomic::{AtomicI64, Ordering},
 };
+use std::time::Duration;
 
 use adapter::{
     activity::ActivityMemoryRepository, comment::CommentMemoryRepository,
@@ -106,11 +107,12 @@ pub struct Village {
 
 impl Village {
     pub async fn new() -> Self {
-        Self::with_limit(0).await
+        Self::with_limit(0, Duration::from_secs(1)).await
     }
 
-    /// At most `per_minute` comments from one address; 0 is no limit.
-    pub async fn with_limit(per_minute: i64) -> Self {
+    /// From one address, `burst` comments at once, then one every `refill`;
+    /// a `burst` of 0 is no limit.
+    pub async fn with_limit(burst: i64, refill: Duration) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let signer =
             TokenSignerEd25519::load_or_generate(&dir.path().join("auth.key"), ISSUER, AUDIENCE)
@@ -152,7 +154,7 @@ impl Village {
             LinkSigner::derive(b"test signing key", "files"),
             DEFAULT_MAX_UPLOAD_BYTES,
         );
-        let limit = RateLimit::new(per_minute, Some(CLIENT_IP)).unwrap();
+        let limit = RateLimit::bucket(burst, refill, Some(CLIENT_IP)).unwrap();
         let api = router(application.clone(), Arc::new(auth), files, &limit);
         let admin = person(&application, "admin").await;
         let member = person(&application, "member").await;

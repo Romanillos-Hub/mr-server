@@ -23,7 +23,8 @@ export interface paths {
          * @description It is always `pending`: sending a `state` is a 403 `read-only-member`, for an
          *     administrator too. Its author cannot read it back until it is approved.
          *
-         *     At most 5 a minute from one address, besides the general limit; then 429
+         *     From one address, 3 at once, then one more every 3 minutes, besides the
+         *     general limit; over it, 429
          *     `rate-limited` with `Retry-After`.
          */
         post: operations["sendComment"];

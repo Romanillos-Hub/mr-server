@@ -113,9 +113,8 @@ going to be removed; nothing of the product uses them.
     that moment;
   - approving an approved one, or unapproving a pending one, changes nothing
     and records nothing;
-  - at most 5 sent per minute from one address
-    (`PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE`). It is a bucket that refills one
-    every 12 seconds, so someone who spreads them out can send a few more.
+  - from one address, at most 3 sent at once, then one more every 3 minutes
+    (`PUBLIC_WRITE_RATE_LIMIT_*`).
 - Events: `CommentSent`, `CommentApproved`, `CommentUnapproved`,
   `CommentDeleted` (wire names `comments.*`). They carry ids only: the name
   and the text are personal data, and must go when the comment goes.
