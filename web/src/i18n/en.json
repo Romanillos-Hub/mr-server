@@ -67,47 +67,6 @@
     "title": "Welcome",
     "body": "This is the start of your project. This is what already works: try it, copy it for your own things and delete what you don't need."
   },
-  "tour": {
-    "skills": "Explained in: {skills}",
-    "notes": {
-      "title": "Notes, end to end",
-      "body": "A complete example: list, write, edit and delete, with every state (loading, empty, failed, not found).",
-      "action": "See the notes"
-    },
-    "organizations": {
-      "title": "Organizations and activities",
-      "body": "The big example: members and managers, activities with limited places, sign-ups, sorting, filters and who can do what.",
-      "action": "See the organizations"
-    },
-    "files": {
-      "title": "Files: upload, view and delete",
-      "body": "I take files of up to 10 MB, decide their type from their content, and serve them through signed links that expire in minutes.",
-      "action": "See the files"
-    },
-    "site": {
-      "title": "The public website",
-      "body": "The same server renders it on its own domain, for search engines and AI agents: Markdown pages, a contact form, a sitemap and llms.txt.",
-      "action": "Go to the website"
-    },
-    "account": {
-      "title": "Your account",
-      "body": "At the top right you change the language and the theme, or sign out. The session renews itself, and signing out also ends it on the server."
-    },
-    "health": {
-      "title": "Health and metrics",
-      "body": "/health says whether the database and email answer; /metrics gives the numbers for the monitoring dashboard, with a token.",
-      "action": "See /health"
-    },
-    "mail": {
-      "title": "Email in development",
-      "body": "While you develop, every email the server sends lands in Mailpit instead of going out to the internet.",
-      "action": "Open Mailpit"
-    },
-    "ship": {
-      "title": "Ship it",
-      "body": "One command, just ship, checks, tests, builds and publishes to bunny.net. Secrets travel encrypted in the repository."
-    }
-  },
   "organizations": {
     "title": "Organizations",
     "new": "Register an organization",
@@ -469,5 +428,90 @@
     "comment-already-exists": "I already have a comment with that identifier. Send it again and I'll give it a new one.",
     "comment-not-found": "I can't find that comment.",
     "admins-only": "Only whoever is in charge of this site can do that."
+  },
+  "links": {
+    "title": "Links",
+    "new": "Add a link",
+    "loading": "Loading the links…",
+    "loadError": "I couldn’t load the links.",
+    "moreError": "I couldn’t load more links.",
+    "empty": {
+      "title": "No links yet",
+      "body": "The village’s general links go here: the blog, its history."
+    },
+    "edit": "Edit",
+    "editTitle": "Edit “{name}”",
+    "noDescription": "No description.",
+    "form": {
+      "name": "Name",
+      "href": "Address",
+      "hrefHelp": "It starts with http:// or https://.",
+      "kind": "Kind",
+      "kindHelp": "What it leads to, in one word: video, document, link.",
+      "icon": "Icon",
+      "iconHelp": "An icon’s name or an image’s address.",
+      "description": "Description",
+      "descriptionHelp": "Optional. Up to {max} characters.",
+      "add": "Save the link",
+      "save": "Save changes"
+    },
+    "done": {
+      "added": "I’ve added “{name}”.",
+      "edited": "I’ve saved the changes to “{name}”.",
+      "deleted": "I’ve deleted “{name}”."
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete “{name}”?",
+      "body": "It will no longer be among the links, and you can’t get it back.",
+      "yes": "Delete"
+    },
+    "notFound": {
+      "title": "I can’t find that link",
+      "body": "It may have been deleted, or the address is wrong.",
+      "back": "See the links",
+      "crumb": "Link"
+    }
+  },
+  "tour": {
+    "skills": "Explained in: {skills}",
+    "notes": {
+      "title": "Notes, end to end",
+      "body": "A complete example: list, write, edit and delete, with every state (loading, empty, failed, not found).",
+      "action": "See the notes"
+    },
+    "organizations": {
+      "title": "Organizations and activities",
+      "body": "The big example: members and managers, activities with limited places, sign-ups, sorting, filters and who can do what.",
+      "action": "See the organizations"
+    },
+    "files": {
+      "title": "Files: upload, view and delete",
+      "body": "I take files of up to 10 MB, decide their type from their content, and serve them through signed links that expire in minutes.",
+      "action": "See the files"
+    },
+    "site": {
+      "title": "The public website",
+      "body": "The same server renders it on its own domain, for search engines and AI agents: Markdown pages, a contact form, a sitemap and llms.txt.",
+      "action": "Go to the website"
+    },
+    "account": {
+      "title": "Your account",
+      "body": "At the top right you change the language and the theme, or sign out. The session renews itself, and signing out also ends it on the server."
+    },
+    "health": {
+      "title": "Health and metrics",
+      "body": "/health says whether the database and email answer; /metrics gives the numbers for the monitoring dashboard, with a token.",
+      "action": "See /health"
+    },
+    "mail": {
+      "title": "Email in development",
+      "body": "While you develop, every email the server sends lands in Mailpit instead of going out to the internet.",
+      "action": "Open Mailpit"
+    },
+    "ship": {
+      "title": "Ship it",
+      "body": "One command, just ship, checks, tests, builds and publishes to bunny.net. Secrets travel encrypted in the repository."
+    }
   }
 }

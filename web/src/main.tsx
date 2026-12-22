@@ -7,6 +7,7 @@ import { createRoot } from "react-dom/client";
 import { isApiError, session } from "./api";
 import { type ActivityNotice, dropActivityNoticeOnReload } from "./features/activities/ActivityNotice";
 import { dropFileNoticeOnReload, type FileNotice } from "./features/files/FileNotice";
+import { dropLinkNoticeOnReload, type LinkNotice } from "./features/links/LinkNotice";
 import { dropNoticeOnReload, type NoteNotice } from "./features/notes/NoteNotice";
 import {
   dropOrganizationNoticeOnReload,
@@ -33,6 +34,7 @@ session.subscribe(() => {
 });
 
 dropNoticeOnReload();
+dropLinkNoticeOnReload();
 dropFileNoticeOnReload();
 dropOrganizationNoticeOnReload();
 dropActivityNoticeOnReload();
@@ -67,6 +69,7 @@ declare module "@tanstack/react-router" {
     fileNotice?: FileNotice;
     organizationNotice?: OrganizationNotice;
     activityNotice?: ActivityNotice;
+    linkNotice?: LinkNotice;
   }
 }
 
