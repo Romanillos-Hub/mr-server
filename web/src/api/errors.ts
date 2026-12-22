@@ -5,8 +5,9 @@ export interface Problem {
   /** The values its sentence mentions (the error's `meta`). */
   params: Record<string, unknown>;
   /**
-   * The value it is about, when it is about one: an attribute (`title`), a
-   * relationship (`leader`) or an argument of an action (`reason`).
+   * The value it is about, when it is about one: an attribute (`title`, or
+   * `videoLinks.0.href` inside one), a relationship (`leader`) or an argument
+   * of an action (`reason`).
    */
   attribute?: string;
 }
@@ -76,13 +77,19 @@ export async function errorFromResponse(response: Response): Promise<ApiError> {
   return new ApiError(response.status, response.status === 429 ? "rate-limited" : "unknown", {}, retryAfter);
 }
 
-const ATTRIBUTE = /^\/(?:data\/(?:attributes|relationships)|meta)\/([^/]+)/;
+// An attribute keeps its whole path (`videoLinks/0/href` is `videoLinks.0.href`,
+// as a form names it); a relationship or an argument is its name alone.
+const ATTRIBUTE = /^\/data\/attributes\/(.+)$/;
+const NAMED = /^\/(?:data\/relationships|meta)\/([^/]+)/;
 
 /** An error object as a `Problem`; nothing if it is not one. */
 function problem(error: unknown): Problem[] {
   if (!isRecord(error) || typeof error.code !== "string") return [];
   const pointer = isRecord(error.source) ? error.source.pointer : undefined;
-  const attribute = typeof pointer === "string" ? ATTRIBUTE.exec(pointer)?.[1] : undefined;
+  const attribute =
+    typeof pointer === "string"
+      ? (ATTRIBUTE.exec(pointer)?.[1]?.replaceAll("/", ".") ?? NAMED.exec(pointer)?.[1])
+      : undefined;
   return [
     {
       slug: error.code,
