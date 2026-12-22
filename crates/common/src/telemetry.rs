@@ -522,11 +522,11 @@ mod tests {
 
     #[tokio::test]
     async fn a_router_behind_a_switch_names_its_route() {
-        let api = Router::new().route("/notes/{id}", get(|| async { "note" }));
+        let api = Router::new().route("/videos/{id}", get(|| async { "video" }));
         let inner = route_layer(Router::new().nest("/api", api));
         assert_eq!(
-            route_of(behind_a_switch(inner.clone()), "/api/notes/1").await,
-            Some("/api/notes/{id}".to_owned())
+            route_of(behind_a_switch(inner.clone()), "/api/videos/1").await,
+            Some("/api/videos/{id}".to_owned())
         );
         assert_eq!(route_of(behind_a_switch(inner), "/nothing").await, None);
     }

@@ -221,7 +221,7 @@ mod tests {
             "",
             "thg_",
             "2HtQUwPKVvfDfZquL3oTVM",                   // no prefix
-            "note_2HtQUwPKVvfDfZquL3oTVM",              // another entity's
+            "vid_2HtQUwPKVvfDfZquL3oTVM",               // another entity's
             "THG_2HtQUwPKVvfDfZquL3oTVM",               // prefixes are lowercase
             "thg-2HtQUwPKVvfDfZquL3oTVM",               // wrong separator
             "thg_2HtQUwPKVvfDfZquL3oTV",                // short
@@ -253,10 +253,10 @@ mod tests {
 
     #[test]
     fn prefixes_are_2_to_4_lowercase_letters() {
-        for good in ["cu", "inv", "note"] {
+        for good in ["cu", "inv", "link"] {
             assert!(is_valid_prefix(good), "{good}");
         }
-        for bad in ["", "n", "notes", "Note", "n1", "a_b"] {
+        for bad in ["", "n", "links", "Link", "n1", "a_b"] {
             assert!(!is_valid_prefix(bad), "{bad}");
         }
     }

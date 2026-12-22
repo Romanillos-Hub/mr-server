@@ -107,7 +107,7 @@ test("the shell's parts render to static HTML, closed menus and sheets included"
       <NavList>
         <li>
           <a href="/app/videos" aria-current="page" className={navLinkVariants()}>
-            Notas
+            Vídeos
           </a>
         </li>
       </NavList>
@@ -118,7 +118,7 @@ test("the shell's parts render to static HTML, closed menus and sheets included"
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Notas</BreadcrumbPage>
+            <BreadcrumbPage>Vídeos</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -140,7 +140,7 @@ test("the shell's parts render to static HTML, closed menus and sheets included"
       </Sheet>
       <Separator />
       <Textarea aria-label="Texto" />
-      <PageMessage size="region" title="No encuentro esa nota">
+      <PageMessage size="region" title="No encuentro ese vídeo">
         Puede que se haya borrado.
       </PageMessage>
     </div>,

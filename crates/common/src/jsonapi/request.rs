@@ -237,7 +237,7 @@ impl RequestRelationships {
     }
 }
 
-/// Extractor for the arguments of an action (`POST /activities/{id}/cancel`).
+/// Extractor for the arguments of an action (`POST /bookings/{id}/cancel`).
 /// An action is not a resource, so they are the document's `meta`:
 /// `{"meta": {"reason": "..."}}`. One without arguments takes no body.
 #[derive(Debug)]
@@ -394,7 +394,7 @@ mod tests {
             (remove("id"), 400, "invalid-request", "/data"),
             (remove("attributes"), 400, "invalid-request", "/data"),
             (
-                data(&|d| d["type"] = json!("notes")),
+                data(&|d| d["type"] = json!("links")),
                 409,
                 "resource-mismatch",
                 "/data/type",

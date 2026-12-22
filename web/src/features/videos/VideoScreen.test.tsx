@@ -19,7 +19,7 @@ const romance = {
 const songs = {
   kind: "link",
   name: "Canciones",
-  icon: "https://ejemplo.org/nota.png",
+  icon: "https://ejemplo.org/icono.png",
   href: "https://ejemplo.org/la-loba",
   description: null,
 };
@@ -76,7 +76,7 @@ test("addresses of images are links, never images", async () => {
   await open();
   await screen.findByRole("heading", { level: 1, name: "Lavadero" });
   expect(document.querySelector("img")).toBeNull();
-  expect(screen.getByRole("link", { name: "https://ejemplo.org/nota.png" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "https://ejemplo.org/icono.png" })).toBeInTheDocument();
 });
 
 // The old admin could not edit a link whose address had a dash.

@@ -58,7 +58,7 @@ export function flattenPage<T extends Resource>(document: {
 
 /**
  * What an `include` brought, of one kind, by its id:
- * `included(document, "activities").get(signUp.activityId)`. Something that
+ * `included(document, "videos").get(comment.videoId)`. Something that
  * is not there was deleted, or the person may not see it.
  */
 export function included<T extends Resource, K extends T["type"]>(
