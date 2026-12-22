@@ -86,6 +86,11 @@ async fn a_malformed_request_is_400_and_says_where() {
         (format!("/api/videos/{}", Uuid::now_v7()), ""),
         ("/api/videos?page[after]=nope".to_owned(), "page[after]"),
         ("/api/videos?page[after]=".to_owned(), "page[after]"),
+        // {"Time": "9999-12-31T23:59:59-23:59"}, which has no UTC form.
+        (
+            "/api/videos?page[after]=eyJzb3J0IjoiY3JlYXRlZEF0Iiwia2V5Ijp7IlRpbWUiOiI5OTk5LTEyLTMxVDIzOjU5OjU5LTIzOjU5In0sImlkIjoiMDE5YjAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDAwIn0".to_owned(),
+            "page[after]",
+        ),
         (
             format!("/api/videos?page[after]={}", Uuid::now_v7()),
             "page[after]",
