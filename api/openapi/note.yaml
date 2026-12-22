@@ -1,0 +1,189 @@
+# OWNERSHIP: this file belongs to the backend (hub-backend skill). It is
+# edited there, first, together with its handlers and tests. The frontend
+# reads it to generate types and to check translations; it never edits it.
+#
+# "notes" is the mr-server's stand-in entity: rename or delete it when the
+# project gets its first real bounded context.
+openapi: 3.1.0
+info:
+  title: Notes API
+  version: 0.1.0
+  description: |
+    The mr-server's example context: notes a signed-in person writes, reads,
+    edits and deletes. A note belongs to whoever created it; only its owner
+    and people with the `admin` role can see or change it. To anyone else it
+    does not exist (404, never 403, so ids cannot be probed).
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+tags:
+  - name: Notes
+paths:
+  /notes:
+    get:
+      operationId: listNotes
+      tags: [Notes]
+      summary: The notes the caller may see, most recently updated first. A page at a time.
+      parameters:
+        - $ref: "./component/pagination.yaml#/components/parameters/PageSize"
+        - $ref: "./component/pagination.yaml#/components/parameters/PageAfter"
+      responses:
+        "200":
+          description: One page of notes.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/NoteCollectionDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    post:
+      operationId: writeNote
+      tags: [Notes]
+      summary: Write a new note. The client chooses the id (`note_` and the shortuuid of a UUID v7).
+      x-error-slugs: [note-title-required, note-title-too-long, note-body-too-long, note-already-exists, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/WriteNoteDocument" }
+      responses:
+        "201":
+          description: Written. `Location` is the new note's path on this origin.
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/NoteDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+  /notes/{id}:
+    parameters:
+      - $ref: "./component/parameter.yaml#/components/parameters/Id"
+    get:
+      operationId: getNote
+      tags: [Notes]
+      summary: One note.
+      x-error-slugs: [note-not-found]
+      responses:
+        "200":
+          description: The note.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/NoteDocument" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    patch:
+      operationId: editNote
+      tags: [Notes]
+      summary: Change a note's title, its body or both. What is not sent keeps its value.
+      x-error-slugs: [note-not-found, note-title-required, note-title-too-long, note-body-too-long, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/EditNoteDocument" }
+      responses:
+        "200":
+          description: The note as it is now.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/NoteDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    delete:
+      operationId: deleteNote
+      tags: [Notes]
+      summary: Delete a note for good.
+      x-error-slugs: [note-not-found]
+      responses:
+        "204": { description: Deleted. }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+# Slugs any operation can answer.
+x-error-slugs: [unauthenticated, internal-error, not-found, rate-limited, invalid-request, method-not-allowed, not-acceptable]
+components:
+  securitySchemes:
+    bearerAuth: { $ref: "./component/security.yaml#/components/securitySchemes/bearerAuth" }
+  schemas:
+    NoteId:
+      type: string
+      pattern: "^note_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: "`note_`, then a UUID (v7 recommended) written as a shortuuid."
+      examples: [note_2HtQUwPKVvfDfZquL3oTVM]
+    # Title and body, as a client sends them and as the server answers them.
+    Title: { type: string, minLength: 1, maxLength: 120, description: Trimmed by the server. }
+    Body: { type: string, maxLength: 10000 }
+    NoteResource:
+      type: object
+      required: [type, id, attributes, relationships]
+      properties:
+        type: { const: notes }
+        id: { $ref: "#/components/schemas/NoteId" }
+        attributes:
+          type: object
+          required: [title, body, createdAt, updatedAt]
+          properties:
+            title: { $ref: "#/components/schemas/Title" }
+            body: { $ref: "#/components/schemas/Body" }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+        relationships:
+          type: object
+          required: [owner]
+          properties:
+            owner: { $ref: "./component/id.yaml#/components/schemas/ToOneUser" }
+    NoteDocument:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/NoteResource" }
+    NoteCollectionDocument:
+      type: object
+      required: [data, links]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/NoteResource" } }
+        links: { $ref: "./component/pagination.yaml#/components/schemas/PageLinks" }
+    WriteNoteDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id, attributes]
+          properties:
+            type: { const: notes }
+            id: { $ref: "#/components/schemas/NoteId" }
+            attributes:
+              type: object
+              required: [title, body]
+              additionalProperties: false
+              properties:
+                title: { $ref: "#/components/schemas/Title" }
+                body: { $ref: "#/components/schemas/Body" }
+    EditNoteDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id]
+          properties:
+            type: { const: notes }
+            id: { $ref: "#/components/schemas/NoteId", description: The same as in the path. }
+            attributes:
+              type: object
+              additionalProperties: false
+              properties:
+                title: { $ref: "#/components/schemas/Title" }
+                body: { $ref: "#/components/schemas/Body" }

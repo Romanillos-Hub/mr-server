@@ -1,0 +1,910 @@
+{
+ "recordedAt": "2026-12-22T16:19:01+00:00",
+ "base": "https://api.romanillos.net",
+ "answers": [
+  {
+   "path": "/video",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": [
+    {
+     "id": "69cf954f55998a1d94caca2c",
+     "title": "Museo etnográfico",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/1_Miniatura_Museo_app_qqvhmi.jpg",
+     "description": "- ¿Entonces, abuelo, esto siempre ha sido museo, este edificio?\\n- Pues no, esto siempre fue, hasta que se restauró para instalar aquí el museo, el horno donde se cocía el pan para todo el pueblo. Se calentaba dos días en semana, viernes y sábados.\\n- ¿Todo el pueblo entero comía de aquí?\\n- Sí, sí. Claro. Cada semana lo calentaba un vecino del pueblo que sabía manejarlo. Cuando le tocaba pues lo manejaba él, y si no pues buscaba un hornero. Y eran hogazas que pesaban cuatro kilos o cuatro y pico y cabían sesenta.\\n- ¿Y esto, abuelo, qué es? ¿una silla, o como una cuna, o…?\\n- Bueno, pues esto, como puedes ver, es un dormitorio, la cama… Y esto se usaba precisamente en los inviernos para calentar la cama. \\n- Pero, ¿cómo para calentar la cama?, ¿cómo funcionaba esto?\\n- Bueno, vamos a ver. Esto, se echaba la ropa para atrás, se ponía en el centro de la cama y luego se tapaba con la ropa. Y aquí se ponía un recipiente con ascuas de la lumbre, por eso tiene ahí un ganchito.\\n- Claro, no lo había visto.\\n- Esto se llenaba de agua caliente, se metía en la cama. Luego hay bolsas que son de goma, que se usaban para lo mismo. Y luego, pues tienes los utensilios que había en un dormitorio. Como las camas eran altas, pues las mesillas de noche eran más altas. No había armarios roperos, se usaban arcas como esa que ves ahí. \\n- Hombre, esto es fácil. Esto era para hacer embutido o algo así. Para hacer chorizos…\\n- Pues no. Esto se usaba para hacer fideos. Se hacía la pasta. Esto, como puedes ver, en principio funcionaba manual. \\n- Sí, dándole aquí a la manivela.\\n- Luego se acopló el motorcillo este. Como puedes ver esto es una cocina. En las cocinas antiguas, mira, un boto para guardar vino, una fresquera cuando no había frigoríficos para conservar carne, lo que se usaba para la matanza, cuando se mataban los cerdos. Y luego pues como no había agua corriente en las casas, pues se tenían unas tinajas de esas, se llenaban con agua de la fuente, y a sacar con la jarra hasta que se acababa. \\n- ¿Cuál es el objeto más peculiar, más singular, que tenemos en el museo?\\n- Bueno, mira, el objeto más curioso que hay es esto. Esto le llamamos un mirahuevos.\\n- ¡Mirahuevos!\\n- Sí, porque el objeto era mirar uno por uno los huevos de la incubadora. Y a los ocho días, que era cuando se miraban, ya se sabía el que estaba germinado y el que no estaba.\\n- ¿Y cómo dabas luz ahí?\\n- Pues con una bombilla dentro.\\n- Y ¿para incubar los huevos?, ¿dónde se incubaban?\\n-  Bueno, los huevos se metían en una incubadora, todos los días había que moverlos, y a los ocho días era cuando, con este aparato, se miraban para saber el que estaba germinado. Y el que no, pues ya se retiraba. \\n- Bueno, pues ¿qué te han parecido todas las explicaciones de todo lo que hemos estado viendo?\\n- Pues interesante, pero se me ha quedado corto, porque aquí veo que hay un montón de cosas. \\n- Pues sí, aquí están todos los aperos de labranza que usaban hace años, los de la trilla, los que usaban las mujeres para hacer el pan. Está todo colocado por secciones. Aquí tenemos lo de carpintería, lo de albañilería, lo de caza… ",
+     "url": "https://www.youtube.com/watch?v=Amj6yoldVGg",
+     "latlng": [
+      41.2590721,
+      -2.5967786
+     ],
+     "downloadLink": "https://descarga-fake.romanillos.net",
+     "meta": {
+      "geo": {
+       "lat": 41.2590721,
+       "lng": -2.5967786
+      },
+      "geoSnapshot": ""
+     },
+     "link": null,
+     "qr": "af93c5c0-9ced-44fc-a0dc-db2bb70598a2",
+     "postURL": "https://blog.romanillos.net/museo/",
+     "comment": null
+    },
+    {
+     "id": "69cf95a655998a1d94caca2d",
+     "title": "Iglesia de San Miguel",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/2_Miniatura_Iglesia_app_xgosjb.jpg",
+     "description": "- Abuela, qué iglesia tan bonita.\\n- Pues sí que es bonita, sí.\\n- ¿Tú venías aquí de pequeña?\\n- Hombre, claro. Veníamos todos los días, a misa y al rosario. A misa no, pero al rosario veníamos todos los días. \\n- ¿Y venía mucha gente?\\n- Sí que venía mucha gente. La iglesia se llenaba. Entonces había mucha gente en el pueblo, hija. \\n- ¿Y teníais que llevar alguna ropa en especial o no?\\n- No. Para venir al rosario no. Los domingos, sí. Nos cambiábamos, nos poníamos de fiesta y veníamos a misa todos los domingos. Veníamos con velo, teníamos que llevar velo. Y no veníamos nunca de manga corta, había que ir siempre de manga larga. \\n- ¿Y no podíais ir enseñando nada del cuerpo?\\n- Uy, no, no. Entonces no se enseñaba nada, ni en la iglesia ni en ningún sitio. Nosotras no llevábamos pantalón corto, no, no…\\n- Y ¿cantabais también canciones como ahora?, ¿había coro?\\n- Sí. Nosotras cantábamos mucho. Mira, en aquel órgano de ahí cantábamos en gregoriano y todo. \\n- ¿Te sabes alguna canción, te acuerdas?\\n- Sí. Del gregoriano no me acuerdo, pero de canciones que cantábamos en la iglesia sí, porque mira, en el mes de mayo le hacíamos un altar a la Virgen, lo poníamos ahí, y se le cantaba una canción. Y para empezar había una canción que decía: Venid y vamos todos, con flores a porfía, con flores a María, que madre nuestra es. Y luego, las niñas –los niños entonces no venían- le decíamos una poesía a la Virgen, y luego cuando nos íbamos a casa pues nuestra abuela, por haber explicado en la iglesia pues nos daba un huevo para cenar.\\n- Un huevo.\\n- Un huevo, sí. Y tan contentas que estábamos.\\n- ¿Y el cura vivía aquí en el pueblo?\\n- Sí, aquí en el pueblo, donde está la casa rural ahí vivía. Esa era la casa del cura, del sacerdote, sí.\\n- Antes has dicho que no veníais con los chicos. ¿Os colocabais en distinto sitio’\\n- Sí, los chicos se colocaban ahí en ese lado. Había unos bancos y ahí se ponían. Y las chicas ahí. Y las mujeres y los hombres tampoco se juntaban. Unos a cada lado. \\n- ¡Qué bonito es el altar!\\n- Sí, ¿verdad? ¿Te gusta? Mira, ese es San Miguel, el titular de la parroquia. La parroquia es San Miguel Arcángel, y él también es el patrón del pueblo. Y ves, el altar es de estilo barroco. Ven que te lo enseño, mira. ",
+     "url": "https://www.youtube.com/watch?v=u7sEL8x7hlk",
+     "latlng": [
+      41.2590721,
+      -2.5967786
+     ],
+     "downloadLink": "https://youtu.be/u7sEL8x7hlk",
+     "meta": {
+      "geo": {
+       "lat": 41.2590721,
+       "lng": -2.5967786
+      },
+      "geoSnapshot": ""
+     },
+     "link": null,
+     "qr": "7c45521f-c1da-4e9c-99e3-810eef87cad5",
+     "postURL": "https://blog.romanillos.net/iglesia/",
+     "comment": null
+    },
+    {
+     "id": "69cf95f555998a1d94caca2e",
+     "title": "Tumba del gigante",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/3_Miniatura_tumba_app_tn51kk.jpg",
+     "description": "- Abuelo, ¿qué es eso que vemos ahí?\\n- Pues ya ves. Una tumba. Antiguamente parece que la gente hacía sus tumbas en vida, en la roca, picando. Y entre varias que hay alrededor del pueblo pues la más grande es esta. \\n- ¿Y tú aquí, de pequeño, jugabas?\\n- Cuando era pequeño, joven, desde la escuela veníamos muchas veces a la tumba.  Y nos subíamos arriba, y estábamos jugando y nos hacíamos los muertos. Cabíamos lo menos tres. Y estaba llana. Pero ahora, parece que el terreno cede y está girando. Con el tiempo se caerá porque esto se irá.\\n- Pero, ¿aquí vivía alguien? \\n- Pues el hacer una tumba aquí, tan afuera, pues aquí atrás hay un aljibe, ahí parece que habría una familia o un señor viviendo en solitario. No se sabe si tiene relación la tumba que el hiciera o son dos épocas distintas. Pero como no hay nada escrito, por lo que vemos lo suponemos. \\n- Y ¿cómo se llama?\\n- Bueno, hoy día, le decimos la tumba del gigante porque un año, estábamos en la plaza, y se presentó una señora y venía con unos planos, unos mapas, y en ese mapa, nos enseñó, dice ‘es que voy buscando la tumba del gigante, dónde está la tumba del gigante’. Y nos quedamos así, como… porque muchas tumbas hay, pero ninguna tiene nombre. Nos enseñó el plano; yo, cuando vi el plano, digo: pero anda si esto va a ser la tumba de Carra-Los-Olmillos. A partir de entonces pues ya es la tumba del gigante. Pero antes, no tenía nombre, teníamos nombre del paraje, que es Carra-Los-Olmillos.",
+     "url": "https://www.youtube.com/watch?v=0_LD8zXuMGQ",
+     "latlng": [
+      41.2656336,
+      -2.5910166
+     ],
+     "downloadLink": "https://www.youtube.com/watch?v=0_LD8zXuMGQ",
+     "meta": {
+      "geo": {
+       "lat": 41.2656336,
+       "lng": -2.5910166
+      },
+      "geoSnapshot": ""
+     },
+     "link": null,
+     "qr": "b7fceab8-9636-4667-aa6b-39cbc74bf878",
+     "postURL": "https://blog.romanillos.net/tumba/",
+     "comment": null
+    },
+    {
+     "id": "69cf964a55998a1d94caca2f",
+     "title": "Fuente vieja",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/4_Miniatura_fuente_app_d6mndn.jpg",
+     "description": "- Abuelo, ¿para qué servía esta fuente?\\n- Esta fuente servía antes, porque a los que estábamos aquí cerca nos venía muy bien y veníamos a por agua.\\n- Y ¿de dónde venía esta agua?\\n- Esta agua viene de ahí, atraviesa la carretera y llega aquí. Y ahí se juntan pues muchos litros de agua. Mira, hasta que sobra. Sobra en este tiempo, en el verano no. De pequeño, claro, mi madre me mandaba por el verano, porque esta agua está muy fresca por el verano, y por el invierno está más caliente. \\n- ¿Y por qué veníais a por agua aquí?\\n- Porque entonces en casa no había agua, el agua se puso mucho más tarde, muy tarde.\\n- ¿Cuántos años tenías cuando llegó el agua?\\n- Pues tendría cuarenta, cuarenta y seis años. \\n- ¿Y veníais a por agua para ducharos?\\n- ¿Para ducharnos?, claro, cogíamos agua de aquí y de la fuente también. Teníamos que venir aquí, llenábamos unas tinajas que teníamos en casa de agua, y luego nos servía para luego ducharnos. Las madres calentaban agua en la cocina y echaban el agua caliente para que no tuviéramos frío cuando nos duchaban. \\n- Pero, ¿no había duchas en casa ni nada de eso?\\n- Nada, nada, uy, no había nada. Entonces teníamos eso para ducharnos, para lavarnos, pero agua corriente no había, nada.   \\n- Pero, vamos a ver, abuelo ¿cómo te bañabas aquí dentro?\\n- Pues lo primero porque era más pequeño que ahora. Pues era más pequeño. Cuando era pequeñito me metían aquí y aquí me duchaban. ¡Échame agua si quieres! Pues así, no teníamos otro remedio. Nos daban jabón… y cuando éramos ya casi como tú. Luego, ya más mayor, por ahí en las balsas.",
+     "url": "https://www.youtube.com/watch?v=dF042fZokuI",
+     "latlng": [
+      41.2571875,
+      -2.5961875
+     ],
+     "downloadLink": "https://www.youtube.com/watch?v=dF042fZokuI",
+     "meta": {
+      "geo": {
+       "lat": 41.2571875,
+       "lng": -2.5961875
+      },
+      "geoSnapshot": ""
+     },
+     "link": null,
+     "qr": "1248f4bd-c326-4e08-a990-4478a80f4f77",
+     "postURL": "https://blog.romanillos.net/fuente/",
+     "comment": null
+    },
+    {
+     "id": "69cf969f55998a1d94caca30",
+     "title": "Monumento al pastor",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/5_Miniatura_pastor_app_jslihp.jpg",
+     "description": "- Angelines, ¿qué es esta estatua?\\n- Pues esta estatua representa la figura de un pastor. \\n- ¿Y había muchos pastores?\\n- Sí, había pastores y pastoras. Íbamos también las mujeres a guardar las ovejas. Había en cada casa un rebaño, y éramos muchos en el pueblo. Llegamos a ser treinta pastoras.\\n- ¿Cuántos años tenías tú cuando te tocaba con las ovejas?\\n- Pues unos diecisiete o así. Entonces antes habían ido otras hermanas y yo también pues tenía que ayudar en casa. En invierno se iba por el día. Estaba la taina, que es como una choza, pero grande, hecha de piedra y el techo de paja. Entonces, allí se cerraban por la noche para que estuvieran resguardadas. Por el día las soltábamos hasta por la tarde, al ponerse el sol las volvíamos a cerrar. Entonces en verano por aquí era costumbre de tenerlas un par de meses o dos meses y medio, por el campo por la noche y por el día cerradas. Cada rebaño llevaba cencerros diferentes. Entonces, cada uno conocíamos los cencerros de nuestro rebaño y ya cuando despertabas o te habías despistado conocías por dónde iban.\\n- Y las ovejas ¿para qué las teníais?\\n- Pues las teníamos para lana. Daban lana. Se las esquilaba en el mes de junio. La mayoría se vendía y la otra con ella hacíamos jerséis, calcetines, escarpines, que decían las abuelas, para abrigarnos. Y luego también pues tenían corderos que se criaban y se vendían. Alguno se mataba, también alguna oveja. Era carne también para comer. Valían para todo.\\n- ¿Ahora hay ovejas?\\n- Sí, creo que queda un rebaño, bastante grande. Es que antes los rebaños que teníamos eran más pequeños. Por la noche veíamos el cielo y además pues conocíamos los signos que salían. Salían las tres Marías, que eran tres estrellas una debajo de otra. Luego salía la cruz de la Caravaca, que tiene dos travesaños. Luego salían los Astillejos y entonces ya es que iba a amanecer. ",
+     "url": "https://www.youtube.com/watch?v=a460fih8V64",
+     "latlng": [
+      41.2582189,
+      -2.5956696
+     ],
+     "downloadLink": "https://www.youtube.com/watch?v=a460fih8V64",
+     "meta": {
+      "geo": {
+       "lat": 41.2582189,
+       "lng": -2.5956696
+      },
+      "geoSnapshot": ""
+     },
+     "link": [
+      {
+       "type": "video",
+       "name": "Romance de la loba parda",
+       "icon": "video",
+       "href": "https://www.youtube.com/watch?v=s9T_OHb68ds&feature=emb_logo",
+       "description": ""
+      }
+     ],
+     "qr": "1aedc712-268a-45a7-a3cc-f3c58c182e57",
+     "postURL": "https://blog.romanillos.net/pastor/",
+     "comment": null
+    },
+    {
+     "id": "69cf96e455998a1d94caca31",
+     "title": "Lavadero",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/6_Miniatura_lavadero_app_fcczys.jpg",
+     "description": "- Abuela ¿qué es esto?\\n- Es el lavadero, que veníamos a lavar todo el pueblo cuando no había lavadora. \\n- ¿Cómo lo hacíais?\\n- Pues nos poníamos ahí, de rodillas, enfrente de esa piedra, que es una losa y metíamos la ropa bien empapada con agua y la poníamos bien de jabón, con un jabón que se hacía en casa, que le llamábamos ‘de tajo’. \\n- ¿Cómo hacíais el jabón?\\n- Pues el jabón con la grasa que era mala, que sobraba, con una lata se calentaba y venga dar vueltas, vueltas, vueltas, vueltas, hasta que cuajaba. Y cuando ya cuajaba había unos cajones preparados se echaba en el cajón hasta que enfriaba. Y cuando ya estaba frío se cortaba, lo grande que tú quisieras, y así era. \\n- ¿Y cómo lo aclarabais?\\n- Pues es que esa otra parte era donde lo aclarábamos, que estaba limpia, y estaba, eso, para aclararlo ahí. \\n- ¿Y cómo lo tendíais?\\n- Pues yo recuerdo que mi abuela lo tendían aquí en las paredes y en la hierba, para que se secara. Pero ya mi madre y yo pues en cuerdas como ahora.\\n- ¿Y venía todo el mundo a lavar?\\n- Pues venía bastante gente, pero es que hay dos lavaderos más. O sea, con este tres. Y entonces compartíamos. \\n- ¿Y si el agua estaba sucia?, ¿qué hacíais?\\n- Pues cogíamos, destapábamos eso, nos poníamos unas botas de goma y con una escoba de estas de palo y a barrerlo hasta que estaba completamente limpio. Y cuando estaba limpio volvíamos a taponar allí, hasta que luego otra vez se llenaba. \\n- ¿Y si alguna vez el lavadero se quedaba sin agua?\\n- Es que entonces llovía más, yo creo. Como llovía más pues yo creo que no faltaba el agua, a no que hubiera alguna sequía, supongo. \\n- ¿Y cantabais?\\n- Pues yo supongo que sí cantarían, el que estuviera alegre cantaría. Yo no me recuerdo yo haber cantado, pero supongo que sí. ",
+     "url": "https://www.youtube.com/watch?v=NMXlsMM4lxk",
+     "latlng": [
+      41.25838,
+      -2.59736
+     ],
+     "downloadLink": "https://www.youtube.com/watch?v=NMXlsMM4lxk",
+     "meta": {
+      "geo": {
+       "lat": 41.25838,
+       "lng": -2.59736
+      },
+      "geoSnapshot": ""
+     },
+     "link": null,
+     "qr": "2b82cbab-976c-43f1-a09e-6ddc5a8de486",
+     "postURL": "https://blog.romanillos.net/lavadero/",
+     "comment": null
+    },
+    {
+     "id": "69cf972655998a1d94caca32",
+     "title": "Viacrucis pétreo",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/7_Miniatura_viacrucis_app_hwdkvv.jpg",
+     "description": "- Tío, ¿y qué hacíais en estas cruces?\\n- Veníamos de procesión desde la iglesia. Porque ahí dentro, en esa ermita, hay unos santos. Y veníamos en procesión el día de Jueves Santo para llevarlos a la iglesia. Entonces rezábamos las cruces. Empezaba la primera que está ahí, daba la vuelta a eso. La última está otra vez por allá. Y luego entrábamos a la ermita a por los santos, para llevarlos al pueblo. Y el Viernes Santo por la noche se hacía el Entierro. Veníamos desde la iglesia rezando las cruces y veníamos a traerlo a la ermita que aquí es donde está siempre. \\n- ¿Y ahora ya no se hace nada aquí?\\n- Pues hace unos años que ya se hace menos, pero siempre ha habido la tradición esa. \\n- ¿Y cuántas cruces hay?\\n- Trece.\\n- Tío, ¿y jugabais aquí en las cruces?\\n- Sí, desde la escuela veníamos aquí cuando nevaba. Veníamos con un saco, te tumbabas, y aquí patinabas.\\n- ¿Y tú también jugabas?\\n- Hombre, yo también, cuando éramos pequeños llegaban fechas así como Navidad que nos juntábamos muchos, caían nevadas muy grandes en el pueblo, cogíamos sacos de plástico y nos tirábamos por aquí, por la cuesta. Y luego yo también recuerdo venir aquí, porque los abuelos eran ganaderos, las ovejas que estaban paridas veníamos aquí a sacarlas a que pastasen aquí en las Hiruelas y todos estos prados de por aquí alrededor. Ahora en verano también lo que venimos es a ver las estrellas. En verano hay un cielo espectacular y nos tumbamos aquí en la hierba y observamos el cielo que da gusto verlo ¿verdad?, en verano.",
+     "url": "https://www.youtube.com/watch?v=8sueRna4KUg",
+     "latlng": [
+      41.2585625,
+      -2.5954375
+     ],
+     "downloadLink": "https://www.youtube.com/watch?v=8sueRna4KUg",
+     "meta": {
+      "geo": {
+       "lat": 41.2585625,
+       "lng": -2.5954375
+      },
+      "geoSnapshot": ""
+     },
+     "link": [
+      {
+       "type": "video",
+       "name": "Canciones de antaño",
+       "icon": "video",
+       "href": "https://www.youtube.com/watch?v=S3dg_dvL7wA",
+       "description": ""
+      }
+     ],
+     "qr": "a33a6ade-c6f0-4097-80ee-3625cab1dfa6",
+     "postURL": "https://blog.romanillos.net/viacrucis/",
+     "comment": null
+    },
+    {
+     "id": "69cf977255998a1d94caca33",
+     "title": "Ermita de la Virgen de la Soledad",
+     "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/8_Miniatura_ermita_app_beikta.jpg",
+     "description": " Josefita, ¿y en esta ermita qué se hace?\\n- Pues mira, en Semana Santa se traen los santos, luego se llevan y como tenemos mucha devoción a esta Virgen la gente viene, abre, pone velas, y bueno si tú quieres venir vienes, rezas a la Virgen, echas una limosna, lo que quieras. \\n- ¿Y aquí que se hacía cuando eras pequeña?\\n- Pues mira, cuando yo era pequeña me acuerdo que aquí se celebraba misa, se encargaba. Eso solamente era por encargo, no era todos los días, todos los días había en la iglesia. Y lo de las procesiones también. Lo de las procesiones se ha hecho toda la vida. Venían primero los hombres con los estandartes. Y después venían las mujeres. Y venían cantando y rezando. Entonces eran unos cánticos muy bonitos referentes a la Semana Santa. Voy a contaros una cosa muy curiosa. Vosotros ahí veis un sepulcro y ahí veis un Cristo crucificado. Pues entonces en Semana Santa se lleva a la Virgen, al Nazareno, y de repente tú ves aquel Cristo y luego le ves en la procesión que está ahí. Y es que es un Cristo articulado. Es el segundo, hay solo dos en Soria.\\n- ¿Y quién mantenía esto?\\n- Pues esto normalmente tiene una santera, esto es de la iglesia y del pueblo. Entonces hay una santera que lo viene a limpiar, a cuidar…\\n- Y cuando lo sacáis en procesión ¿dónde vais?\\n- Pues de aquí a la iglesia. Pero el Viernes Santo por la mañana, sobre las doce o una cosa así se hacía el Viacrucis. El Viacrucis empezaba donde están todas las cruces, se rezaba cada estación en una de las cruces y luego se viene cantando. La siguiente cruz igual. Y hay trece cruces. Se ven todas las cruces y las tres cruces que hay aquí es el Calvario. Es Cristo con los dos ladrones. Y ya desde allí bajábamos a la iglesia que era la última estación. A que eso no lo sabíais. \\n- No.",
+     "url": "https://www.youtube.com/watch?v=S49krRE7m3o",
+     "latlng": [
+      41.2568125,
+      -2.5961875
+     ],
+     "downloadLink": "https://www.youtube.com/watch?v=S49krRE7m3o",
+     "meta": {
+      "geo": {
+       "lat": 41.2568125,
+       "lng": -2.5961875
+      },
+      "geoSnapshot": ""
+     },
+     "link": null,
+     "qr": "f37b0c73-4a2b-44d6-be32-f8ddef888ab5",
+     "postURL": "https://blog.romanillos.net/ermita/",
+     "comment": null
+    }
+   ]
+  },
+  {
+   "path": "/link",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": [
+    {
+     "id": "69cf9a4312ea38748486dc2a",
+     "type": "link",
+     "name": "Políticas de uso y privacidad",
+     "icon": "https://res.cloudinary.com/romanillos/image/upload/v1658531015/SiempreAbierto/privacyPolicy_drdwl8.webp",
+     "href": "https://blog.romanillos.net/privacy",
+     "description": ""
+    },
+    {
+     "id": "69cf9a6312ea38748486dc2b",
+     "type": "document",
+     "name": "Breve Historia",
+     "icon": "https://res.cloudinary.com/romanillos/image/upload/v1658531212/SiempreAbierto/SanMichel_yb5gqe.jpg",
+     "href": "https://www.romanicodigital.com/sites/default/files/pdfs/files/soria_ROMANILLOS_DE_MEDINACELI.pdf",
+     "description": ""
+    },
+    {
+     "id": "69cf9a8512ea38748486dc2c",
+     "type": "link",
+     "name": "Blog Mi Romanillos",
+     "icon": "https://pbs.twimg.com/profile_images/1540464060017295360/cvQUV4hQ_400x400.jpg",
+     "href": "https://blog.romanillos.net/",
+     "description": ""
+    },
+    {
+     "id": "69cf9a9c12ea38748486dc2d",
+     "type": "link",
+     "name": "Twitter",
+     "icon": "https://about.twitter.com/content/dam/about-twitter/en/brand-toolkit/brand-download-img-1.jpg.twimg.1920.jpg",
+     "href": "https://twitter.com/MiRomanillos",
+     "description": ""
+    }
+   ]
+  },
+  {
+   "path": "/videos",
+   "status": 404,
+   "location": null,
+   "contentType": "text/plain",
+   "json": null
+  },
+  {
+   "path": "/links",
+   "status": 404,
+   "location": null,
+   "contentType": "text/plain",
+   "json": null
+  },
+  {
+   "path": "/.well-known/assetlinks.json",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": [
+    {
+     "relation": [
+      "delegate_permission/common.handle_all_urls"
+     ],
+     "target": {
+      "namespace": "android_app",
+      "package_name": "com.romanillos.pack",
+      "sha256_cert_fingerprints": [
+       "AD:F4:9F:F3:B4:EB:23:50:24:3E:F0:AA:8A:E3:8F:EE:1A:79:39:33:36:28:16:4B:63:D4:9A:F3:DF:8F:72:5A"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "path": "/siempre-abierto/app/qr/47244846-5012-4e30-9fd7-e700b5c20df5",
+   "status": 307,
+   "location": "https://play.google.com/store/apps/details?id=com.romanillos.pack&gl=ES",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/siempre-abierto/video/qr/unknown-code",
+   "status": 307,
+   "location": "https://blog.romanillos.net",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/siempre-abierto/video/qr/af93c5c0-9ced-44fc-a0dc-db2bb70598a2",
+   "status": 307,
+   "location": "https://blog.romanillos.net/museo/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf954f55998a1d94caca2c",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf954f55998a1d94caca2c",
+    "title": "Museo etnográfico",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/1_Miniatura_Museo_app_qqvhmi.jpg",
+    "description": "- ¿Entonces, abuelo, esto siempre ha sido museo, este edificio?\\n- Pues no, esto siempre fue, hasta que se restauró para instalar aquí el museo, el horno donde se cocía el pan para todo el pueblo. Se calentaba dos días en semana, viernes y sábados.\\n- ¿Todo el pueblo entero comía de aquí?\\n- Sí, sí. Claro. Cada semana lo calentaba un vecino del pueblo que sabía manejarlo. Cuando le tocaba pues lo manejaba él, y si no pues buscaba un hornero. Y eran hogazas que pesaban cuatro kilos o cuatro y pico y cabían sesenta.\\n- ¿Y esto, abuelo, qué es? ¿una silla, o como una cuna, o…?\\n- Bueno, pues esto, como puedes ver, es un dormitorio, la cama… Y esto se usaba precisamente en los inviernos para calentar la cama. \\n- Pero, ¿cómo para calentar la cama?, ¿cómo funcionaba esto?\\n- Bueno, vamos a ver. Esto, se echaba la ropa para atrás, se ponía en el centro de la cama y luego se tapaba con la ropa. Y aquí se ponía un recipiente con ascuas de la lumbre, por eso tiene ahí un ganchito.\\n- Claro, no lo había visto.\\n- Esto se llenaba de agua caliente, se metía en la cama. Luego hay bolsas que son de goma, que se usaban para lo mismo. Y luego, pues tienes los utensilios que había en un dormitorio. Como las camas eran altas, pues las mesillas de noche eran más altas. No había armarios roperos, se usaban arcas como esa que ves ahí. \\n- Hombre, esto es fácil. Esto era para hacer embutido o algo así. Para hacer chorizos…\\n- Pues no. Esto se usaba para hacer fideos. Se hacía la pasta. Esto, como puedes ver, en principio funcionaba manual. \\n- Sí, dándole aquí a la manivela.\\n- Luego se acopló el motorcillo este. Como puedes ver esto es una cocina. En las cocinas antiguas, mira, un boto para guardar vino, una fresquera cuando no había frigoríficos para conservar carne, lo que se usaba para la matanza, cuando se mataban los cerdos. Y luego pues como no había agua corriente en las casas, pues se tenían unas tinajas de esas, se llenaban con agua de la fuente, y a sacar con la jarra hasta que se acababa. \\n- ¿Cuál es el objeto más peculiar, más singular, que tenemos en el museo?\\n- Bueno, mira, el objeto más curioso que hay es esto. Esto le llamamos un mirahuevos.\\n- ¡Mirahuevos!\\n- Sí, porque el objeto era mirar uno por uno los huevos de la incubadora. Y a los ocho días, que era cuando se miraban, ya se sabía el que estaba germinado y el que no estaba.\\n- ¿Y cómo dabas luz ahí?\\n- Pues con una bombilla dentro.\\n- Y ¿para incubar los huevos?, ¿dónde se incubaban?\\n-  Bueno, los huevos se metían en una incubadora, todos los días había que moverlos, y a los ocho días era cuando, con este aparato, se miraban para saber el que estaba germinado. Y el que no, pues ya se retiraba. \\n- Bueno, pues ¿qué te han parecido todas las explicaciones de todo lo que hemos estado viendo?\\n- Pues interesante, pero se me ha quedado corto, porque aquí veo que hay un montón de cosas. \\n- Pues sí, aquí están todos los aperos de labranza que usaban hace años, los de la trilla, los que usaban las mujeres para hacer el pan. Está todo colocado por secciones. Aquí tenemos lo de carpintería, lo de albañilería, lo de caza… ",
+    "url": "https://www.youtube.com/watch?v=Amj6yoldVGg",
+    "latlng": [
+     41.2590721,
+     -2.5967786
+    ],
+    "downloadLink": "https://descarga-fake.romanillos.net",
+    "meta": {
+     "geo": {
+      "lat": 41.2590721,
+      "lng": -2.5967786
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "af93c5c0-9ced-44fc-a0dc-db2bb70598a2",
+    "postURL": "https://blog.romanillos.net/museo/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/af93c5c0-9ced-44fc-a0dc-db2bb70598a2",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf954f55998a1d94caca2c",
+    "title": "Museo etnográfico",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/1_Miniatura_Museo_app_qqvhmi.jpg",
+    "description": "- ¿Entonces, abuelo, esto siempre ha sido museo, este edificio?\\n- Pues no, esto siempre fue, hasta que se restauró para instalar aquí el museo, el horno donde se cocía el pan para todo el pueblo. Se calentaba dos días en semana, viernes y sábados.\\n- ¿Todo el pueblo entero comía de aquí?\\n- Sí, sí. Claro. Cada semana lo calentaba un vecino del pueblo que sabía manejarlo. Cuando le tocaba pues lo manejaba él, y si no pues buscaba un hornero. Y eran hogazas que pesaban cuatro kilos o cuatro y pico y cabían sesenta.\\n- ¿Y esto, abuelo, qué es? ¿una silla, o como una cuna, o…?\\n- Bueno, pues esto, como puedes ver, es un dormitorio, la cama… Y esto se usaba precisamente en los inviernos para calentar la cama. \\n- Pero, ¿cómo para calentar la cama?, ¿cómo funcionaba esto?\\n- Bueno, vamos a ver. Esto, se echaba la ropa para atrás, se ponía en el centro de la cama y luego se tapaba con la ropa. Y aquí se ponía un recipiente con ascuas de la lumbre, por eso tiene ahí un ganchito.\\n- Claro, no lo había visto.\\n- Esto se llenaba de agua caliente, se metía en la cama. Luego hay bolsas que son de goma, que se usaban para lo mismo. Y luego, pues tienes los utensilios que había en un dormitorio. Como las camas eran altas, pues las mesillas de noche eran más altas. No había armarios roperos, se usaban arcas como esa que ves ahí. \\n- Hombre, esto es fácil. Esto era para hacer embutido o algo así. Para hacer chorizos…\\n- Pues no. Esto se usaba para hacer fideos. Se hacía la pasta. Esto, como puedes ver, en principio funcionaba manual. \\n- Sí, dándole aquí a la manivela.\\n- Luego se acopló el motorcillo este. Como puedes ver esto es una cocina. En las cocinas antiguas, mira, un boto para guardar vino, una fresquera cuando no había frigoríficos para conservar carne, lo que se usaba para la matanza, cuando se mataban los cerdos. Y luego pues como no había agua corriente en las casas, pues se tenían unas tinajas de esas, se llenaban con agua de la fuente, y a sacar con la jarra hasta que se acababa. \\n- ¿Cuál es el objeto más peculiar, más singular, que tenemos en el museo?\\n- Bueno, mira, el objeto más curioso que hay es esto. Esto le llamamos un mirahuevos.\\n- ¡Mirahuevos!\\n- Sí, porque el objeto era mirar uno por uno los huevos de la incubadora. Y a los ocho días, que era cuando se miraban, ya se sabía el que estaba germinado y el que no estaba.\\n- ¿Y cómo dabas luz ahí?\\n- Pues con una bombilla dentro.\\n- Y ¿para incubar los huevos?, ¿dónde se incubaban?\\n-  Bueno, los huevos se metían en una incubadora, todos los días había que moverlos, y a los ocho días era cuando, con este aparato, se miraban para saber el que estaba germinado. Y el que no, pues ya se retiraba. \\n- Bueno, pues ¿qué te han parecido todas las explicaciones de todo lo que hemos estado viendo?\\n- Pues interesante, pero se me ha quedado corto, porque aquí veo que hay un montón de cosas. \\n- Pues sí, aquí están todos los aperos de labranza que usaban hace años, los de la trilla, los que usaban las mujeres para hacer el pan. Está todo colocado por secciones. Aquí tenemos lo de carpintería, lo de albañilería, lo de caza… ",
+    "url": "https://www.youtube.com/watch?v=Amj6yoldVGg",
+    "latlng": [
+     41.2590721,
+     -2.5967786
+    ],
+    "downloadLink": "https://descarga-fake.romanillos.net",
+    "meta": {
+     "geo": {
+      "lat": 41.2590721,
+      "lng": -2.5967786
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "af93c5c0-9ced-44fc-a0dc-db2bb70598a2",
+    "postURL": "https://blog.romanillos.net/museo/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/7c45521f-c1da-4e9c-99e3-810eef87cad5",
+   "status": 307,
+   "location": "https://blog.romanillos.net/iglesia/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf95a655998a1d94caca2d",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf95a655998a1d94caca2d",
+    "title": "Iglesia de San Miguel",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/2_Miniatura_Iglesia_app_xgosjb.jpg",
+    "description": "- Abuela, qué iglesia tan bonita.\\n- Pues sí que es bonita, sí.\\n- ¿Tú venías aquí de pequeña?\\n- Hombre, claro. Veníamos todos los días, a misa y al rosario. A misa no, pero al rosario veníamos todos los días. \\n- ¿Y venía mucha gente?\\n- Sí que venía mucha gente. La iglesia se llenaba. Entonces había mucha gente en el pueblo, hija. \\n- ¿Y teníais que llevar alguna ropa en especial o no?\\n- No. Para venir al rosario no. Los domingos, sí. Nos cambiábamos, nos poníamos de fiesta y veníamos a misa todos los domingos. Veníamos con velo, teníamos que llevar velo. Y no veníamos nunca de manga corta, había que ir siempre de manga larga. \\n- ¿Y no podíais ir enseñando nada del cuerpo?\\n- Uy, no, no. Entonces no se enseñaba nada, ni en la iglesia ni en ningún sitio. Nosotras no llevábamos pantalón corto, no, no…\\n- Y ¿cantabais también canciones como ahora?, ¿había coro?\\n- Sí. Nosotras cantábamos mucho. Mira, en aquel órgano de ahí cantábamos en gregoriano y todo. \\n- ¿Te sabes alguna canción, te acuerdas?\\n- Sí. Del gregoriano no me acuerdo, pero de canciones que cantábamos en la iglesia sí, porque mira, en el mes de mayo le hacíamos un altar a la Virgen, lo poníamos ahí, y se le cantaba una canción. Y para empezar había una canción que decía: Venid y vamos todos, con flores a porfía, con flores a María, que madre nuestra es. Y luego, las niñas –los niños entonces no venían- le decíamos una poesía a la Virgen, y luego cuando nos íbamos a casa pues nuestra abuela, por haber explicado en la iglesia pues nos daba un huevo para cenar.\\n- Un huevo.\\n- Un huevo, sí. Y tan contentas que estábamos.\\n- ¿Y el cura vivía aquí en el pueblo?\\n- Sí, aquí en el pueblo, donde está la casa rural ahí vivía. Esa era la casa del cura, del sacerdote, sí.\\n- Antes has dicho que no veníais con los chicos. ¿Os colocabais en distinto sitio’\\n- Sí, los chicos se colocaban ahí en ese lado. Había unos bancos y ahí se ponían. Y las chicas ahí. Y las mujeres y los hombres tampoco se juntaban. Unos a cada lado. \\n- ¡Qué bonito es el altar!\\n- Sí, ¿verdad? ¿Te gusta? Mira, ese es San Miguel, el titular de la parroquia. La parroquia es San Miguel Arcángel, y él también es el patrón del pueblo. Y ves, el altar es de estilo barroco. Ven que te lo enseño, mira. ",
+    "url": "https://www.youtube.com/watch?v=u7sEL8x7hlk",
+    "latlng": [
+     41.2590721,
+     -2.5967786
+    ],
+    "downloadLink": "https://youtu.be/u7sEL8x7hlk",
+    "meta": {
+     "geo": {
+      "lat": 41.2590721,
+      "lng": -2.5967786
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "7c45521f-c1da-4e9c-99e3-810eef87cad5",
+    "postURL": "https://blog.romanillos.net/iglesia/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/7c45521f-c1da-4e9c-99e3-810eef87cad5",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf95a655998a1d94caca2d",
+    "title": "Iglesia de San Miguel",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/2_Miniatura_Iglesia_app_xgosjb.jpg",
+    "description": "- Abuela, qué iglesia tan bonita.\\n- Pues sí que es bonita, sí.\\n- ¿Tú venías aquí de pequeña?\\n- Hombre, claro. Veníamos todos los días, a misa y al rosario. A misa no, pero al rosario veníamos todos los días. \\n- ¿Y venía mucha gente?\\n- Sí que venía mucha gente. La iglesia se llenaba. Entonces había mucha gente en el pueblo, hija. \\n- ¿Y teníais que llevar alguna ropa en especial o no?\\n- No. Para venir al rosario no. Los domingos, sí. Nos cambiábamos, nos poníamos de fiesta y veníamos a misa todos los domingos. Veníamos con velo, teníamos que llevar velo. Y no veníamos nunca de manga corta, había que ir siempre de manga larga. \\n- ¿Y no podíais ir enseñando nada del cuerpo?\\n- Uy, no, no. Entonces no se enseñaba nada, ni en la iglesia ni en ningún sitio. Nosotras no llevábamos pantalón corto, no, no…\\n- Y ¿cantabais también canciones como ahora?, ¿había coro?\\n- Sí. Nosotras cantábamos mucho. Mira, en aquel órgano de ahí cantábamos en gregoriano y todo. \\n- ¿Te sabes alguna canción, te acuerdas?\\n- Sí. Del gregoriano no me acuerdo, pero de canciones que cantábamos en la iglesia sí, porque mira, en el mes de mayo le hacíamos un altar a la Virgen, lo poníamos ahí, y se le cantaba una canción. Y para empezar había una canción que decía: Venid y vamos todos, con flores a porfía, con flores a María, que madre nuestra es. Y luego, las niñas –los niños entonces no venían- le decíamos una poesía a la Virgen, y luego cuando nos íbamos a casa pues nuestra abuela, por haber explicado en la iglesia pues nos daba un huevo para cenar.\\n- Un huevo.\\n- Un huevo, sí. Y tan contentas que estábamos.\\n- ¿Y el cura vivía aquí en el pueblo?\\n- Sí, aquí en el pueblo, donde está la casa rural ahí vivía. Esa era la casa del cura, del sacerdote, sí.\\n- Antes has dicho que no veníais con los chicos. ¿Os colocabais en distinto sitio’\\n- Sí, los chicos se colocaban ahí en ese lado. Había unos bancos y ahí se ponían. Y las chicas ahí. Y las mujeres y los hombres tampoco se juntaban. Unos a cada lado. \\n- ¡Qué bonito es el altar!\\n- Sí, ¿verdad? ¿Te gusta? Mira, ese es San Miguel, el titular de la parroquia. La parroquia es San Miguel Arcángel, y él también es el patrón del pueblo. Y ves, el altar es de estilo barroco. Ven que te lo enseño, mira. ",
+    "url": "https://www.youtube.com/watch?v=u7sEL8x7hlk",
+    "latlng": [
+     41.2590721,
+     -2.5967786
+    ],
+    "downloadLink": "https://youtu.be/u7sEL8x7hlk",
+    "meta": {
+     "geo": {
+      "lat": 41.2590721,
+      "lng": -2.5967786
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "7c45521f-c1da-4e9c-99e3-810eef87cad5",
+    "postURL": "https://blog.romanillos.net/iglesia/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/b7fceab8-9636-4667-aa6b-39cbc74bf878",
+   "status": 307,
+   "location": "https://blog.romanillos.net/tumba/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf95f555998a1d94caca2e",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf95f555998a1d94caca2e",
+    "title": "Tumba del gigante",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/3_Miniatura_tumba_app_tn51kk.jpg",
+    "description": "- Abuelo, ¿qué es eso que vemos ahí?\\n- Pues ya ves. Una tumba. Antiguamente parece que la gente hacía sus tumbas en vida, en la roca, picando. Y entre varias que hay alrededor del pueblo pues la más grande es esta. \\n- ¿Y tú aquí, de pequeño, jugabas?\\n- Cuando era pequeño, joven, desde la escuela veníamos muchas veces a la tumba.  Y nos subíamos arriba, y estábamos jugando y nos hacíamos los muertos. Cabíamos lo menos tres. Y estaba llana. Pero ahora, parece que el terreno cede y está girando. Con el tiempo se caerá porque esto se irá.\\n- Pero, ¿aquí vivía alguien? \\n- Pues el hacer una tumba aquí, tan afuera, pues aquí atrás hay un aljibe, ahí parece que habría una familia o un señor viviendo en solitario. No se sabe si tiene relación la tumba que el hiciera o son dos épocas distintas. Pero como no hay nada escrito, por lo que vemos lo suponemos. \\n- Y ¿cómo se llama?\\n- Bueno, hoy día, le decimos la tumba del gigante porque un año, estábamos en la plaza, y se presentó una señora y venía con unos planos, unos mapas, y en ese mapa, nos enseñó, dice ‘es que voy buscando la tumba del gigante, dónde está la tumba del gigante’. Y nos quedamos así, como… porque muchas tumbas hay, pero ninguna tiene nombre. Nos enseñó el plano; yo, cuando vi el plano, digo: pero anda si esto va a ser la tumba de Carra-Los-Olmillos. A partir de entonces pues ya es la tumba del gigante. Pero antes, no tenía nombre, teníamos nombre del paraje, que es Carra-Los-Olmillos.",
+    "url": "https://www.youtube.com/watch?v=0_LD8zXuMGQ",
+    "latlng": [
+     41.2656336,
+     -2.5910166
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=0_LD8zXuMGQ",
+    "meta": {
+     "geo": {
+      "lat": 41.2656336,
+      "lng": -2.5910166
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "b7fceab8-9636-4667-aa6b-39cbc74bf878",
+    "postURL": "https://blog.romanillos.net/tumba/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/b7fceab8-9636-4667-aa6b-39cbc74bf878",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf95f555998a1d94caca2e",
+    "title": "Tumba del gigante",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/3_Miniatura_tumba_app_tn51kk.jpg",
+    "description": "- Abuelo, ¿qué es eso que vemos ahí?\\n- Pues ya ves. Una tumba. Antiguamente parece que la gente hacía sus tumbas en vida, en la roca, picando. Y entre varias que hay alrededor del pueblo pues la más grande es esta. \\n- ¿Y tú aquí, de pequeño, jugabas?\\n- Cuando era pequeño, joven, desde la escuela veníamos muchas veces a la tumba.  Y nos subíamos arriba, y estábamos jugando y nos hacíamos los muertos. Cabíamos lo menos tres. Y estaba llana. Pero ahora, parece que el terreno cede y está girando. Con el tiempo se caerá porque esto se irá.\\n- Pero, ¿aquí vivía alguien? \\n- Pues el hacer una tumba aquí, tan afuera, pues aquí atrás hay un aljibe, ahí parece que habría una familia o un señor viviendo en solitario. No se sabe si tiene relación la tumba que el hiciera o son dos épocas distintas. Pero como no hay nada escrito, por lo que vemos lo suponemos. \\n- Y ¿cómo se llama?\\n- Bueno, hoy día, le decimos la tumba del gigante porque un año, estábamos en la plaza, y se presentó una señora y venía con unos planos, unos mapas, y en ese mapa, nos enseñó, dice ‘es que voy buscando la tumba del gigante, dónde está la tumba del gigante’. Y nos quedamos así, como… porque muchas tumbas hay, pero ninguna tiene nombre. Nos enseñó el plano; yo, cuando vi el plano, digo: pero anda si esto va a ser la tumba de Carra-Los-Olmillos. A partir de entonces pues ya es la tumba del gigante. Pero antes, no tenía nombre, teníamos nombre del paraje, que es Carra-Los-Olmillos.",
+    "url": "https://www.youtube.com/watch?v=0_LD8zXuMGQ",
+    "latlng": [
+     41.2656336,
+     -2.5910166
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=0_LD8zXuMGQ",
+    "meta": {
+     "geo": {
+      "lat": 41.2656336,
+      "lng": -2.5910166
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "b7fceab8-9636-4667-aa6b-39cbc74bf878",
+    "postURL": "https://blog.romanillos.net/tumba/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/1248f4bd-c326-4e08-a990-4478a80f4f77",
+   "status": 307,
+   "location": "https://blog.romanillos.net/fuente/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf964a55998a1d94caca2f",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf964a55998a1d94caca2f",
+    "title": "Fuente vieja",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/4_Miniatura_fuente_app_d6mndn.jpg",
+    "description": "- Abuelo, ¿para qué servía esta fuente?\\n- Esta fuente servía antes, porque a los que estábamos aquí cerca nos venía muy bien y veníamos a por agua.\\n- Y ¿de dónde venía esta agua?\\n- Esta agua viene de ahí, atraviesa la carretera y llega aquí. Y ahí se juntan pues muchos litros de agua. Mira, hasta que sobra. Sobra en este tiempo, en el verano no. De pequeño, claro, mi madre me mandaba por el verano, porque esta agua está muy fresca por el verano, y por el invierno está más caliente. \\n- ¿Y por qué veníais a por agua aquí?\\n- Porque entonces en casa no había agua, el agua se puso mucho más tarde, muy tarde.\\n- ¿Cuántos años tenías cuando llegó el agua?\\n- Pues tendría cuarenta, cuarenta y seis años. \\n- ¿Y veníais a por agua para ducharos?\\n- ¿Para ducharnos?, claro, cogíamos agua de aquí y de la fuente también. Teníamos que venir aquí, llenábamos unas tinajas que teníamos en casa de agua, y luego nos servía para luego ducharnos. Las madres calentaban agua en la cocina y echaban el agua caliente para que no tuviéramos frío cuando nos duchaban. \\n- Pero, ¿no había duchas en casa ni nada de eso?\\n- Nada, nada, uy, no había nada. Entonces teníamos eso para ducharnos, para lavarnos, pero agua corriente no había, nada.   \\n- Pero, vamos a ver, abuelo ¿cómo te bañabas aquí dentro?\\n- Pues lo primero porque era más pequeño que ahora. Pues era más pequeño. Cuando era pequeñito me metían aquí y aquí me duchaban. ¡Échame agua si quieres! Pues así, no teníamos otro remedio. Nos daban jabón… y cuando éramos ya casi como tú. Luego, ya más mayor, por ahí en las balsas.",
+    "url": "https://www.youtube.com/watch?v=dF042fZokuI",
+    "latlng": [
+     41.2571875,
+     -2.5961875
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=dF042fZokuI",
+    "meta": {
+     "geo": {
+      "lat": 41.2571875,
+      "lng": -2.5961875
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "1248f4bd-c326-4e08-a990-4478a80f4f77",
+    "postURL": "https://blog.romanillos.net/fuente/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/1248f4bd-c326-4e08-a990-4478a80f4f77",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf964a55998a1d94caca2f",
+    "title": "Fuente vieja",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/4_Miniatura_fuente_app_d6mndn.jpg",
+    "description": "- Abuelo, ¿para qué servía esta fuente?\\n- Esta fuente servía antes, porque a los que estábamos aquí cerca nos venía muy bien y veníamos a por agua.\\n- Y ¿de dónde venía esta agua?\\n- Esta agua viene de ahí, atraviesa la carretera y llega aquí. Y ahí se juntan pues muchos litros de agua. Mira, hasta que sobra. Sobra en este tiempo, en el verano no. De pequeño, claro, mi madre me mandaba por el verano, porque esta agua está muy fresca por el verano, y por el invierno está más caliente. \\n- ¿Y por qué veníais a por agua aquí?\\n- Porque entonces en casa no había agua, el agua se puso mucho más tarde, muy tarde.\\n- ¿Cuántos años tenías cuando llegó el agua?\\n- Pues tendría cuarenta, cuarenta y seis años. \\n- ¿Y veníais a por agua para ducharos?\\n- ¿Para ducharnos?, claro, cogíamos agua de aquí y de la fuente también. Teníamos que venir aquí, llenábamos unas tinajas que teníamos en casa de agua, y luego nos servía para luego ducharnos. Las madres calentaban agua en la cocina y echaban el agua caliente para que no tuviéramos frío cuando nos duchaban. \\n- Pero, ¿no había duchas en casa ni nada de eso?\\n- Nada, nada, uy, no había nada. Entonces teníamos eso para ducharnos, para lavarnos, pero agua corriente no había, nada.   \\n- Pero, vamos a ver, abuelo ¿cómo te bañabas aquí dentro?\\n- Pues lo primero porque era más pequeño que ahora. Pues era más pequeño. Cuando era pequeñito me metían aquí y aquí me duchaban. ¡Échame agua si quieres! Pues así, no teníamos otro remedio. Nos daban jabón… y cuando éramos ya casi como tú. Luego, ya más mayor, por ahí en las balsas.",
+    "url": "https://www.youtube.com/watch?v=dF042fZokuI",
+    "latlng": [
+     41.2571875,
+     -2.5961875
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=dF042fZokuI",
+    "meta": {
+     "geo": {
+      "lat": 41.2571875,
+      "lng": -2.5961875
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "1248f4bd-c326-4e08-a990-4478a80f4f77",
+    "postURL": "https://blog.romanillos.net/fuente/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/1aedc712-268a-45a7-a3cc-f3c58c182e57",
+   "status": 307,
+   "location": "https://blog.romanillos.net/pastor/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf969f55998a1d94caca30",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf969f55998a1d94caca30",
+    "title": "Monumento al pastor",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/5_Miniatura_pastor_app_jslihp.jpg",
+    "description": "- Angelines, ¿qué es esta estatua?\\n- Pues esta estatua representa la figura de un pastor. \\n- ¿Y había muchos pastores?\\n- Sí, había pastores y pastoras. Íbamos también las mujeres a guardar las ovejas. Había en cada casa un rebaño, y éramos muchos en el pueblo. Llegamos a ser treinta pastoras.\\n- ¿Cuántos años tenías tú cuando te tocaba con las ovejas?\\n- Pues unos diecisiete o así. Entonces antes habían ido otras hermanas y yo también pues tenía que ayudar en casa. En invierno se iba por el día. Estaba la taina, que es como una choza, pero grande, hecha de piedra y el techo de paja. Entonces, allí se cerraban por la noche para que estuvieran resguardadas. Por el día las soltábamos hasta por la tarde, al ponerse el sol las volvíamos a cerrar. Entonces en verano por aquí era costumbre de tenerlas un par de meses o dos meses y medio, por el campo por la noche y por el día cerradas. Cada rebaño llevaba cencerros diferentes. Entonces, cada uno conocíamos los cencerros de nuestro rebaño y ya cuando despertabas o te habías despistado conocías por dónde iban.\\n- Y las ovejas ¿para qué las teníais?\\n- Pues las teníamos para lana. Daban lana. Se las esquilaba en el mes de junio. La mayoría se vendía y la otra con ella hacíamos jerséis, calcetines, escarpines, que decían las abuelas, para abrigarnos. Y luego también pues tenían corderos que se criaban y se vendían. Alguno se mataba, también alguna oveja. Era carne también para comer. Valían para todo.\\n- ¿Ahora hay ovejas?\\n- Sí, creo que queda un rebaño, bastante grande. Es que antes los rebaños que teníamos eran más pequeños. Por la noche veíamos el cielo y además pues conocíamos los signos que salían. Salían las tres Marías, que eran tres estrellas una debajo de otra. Luego salía la cruz de la Caravaca, que tiene dos travesaños. Luego salían los Astillejos y entonces ya es que iba a amanecer. ",
+    "url": "https://www.youtube.com/watch?v=a460fih8V64",
+    "latlng": [
+     41.2582189,
+     -2.5956696
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=a460fih8V64",
+    "meta": {
+     "geo": {
+      "lat": 41.2582189,
+      "lng": -2.5956696
+     },
+     "geoSnapshot": ""
+    },
+    "link": [
+     {
+      "type": "video",
+      "name": "Romance de la loba parda",
+      "icon": "video",
+      "href": "https://www.youtube.com/watch?v=s9T_OHb68ds&feature=emb_logo",
+      "description": ""
+     }
+    ],
+    "qr": "1aedc712-268a-45a7-a3cc-f3c58c182e57",
+    "postURL": "https://blog.romanillos.net/pastor/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/1aedc712-268a-45a7-a3cc-f3c58c182e57",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf969f55998a1d94caca30",
+    "title": "Monumento al pastor",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/5_Miniatura_pastor_app_jslihp.jpg",
+    "description": "- Angelines, ¿qué es esta estatua?\\n- Pues esta estatua representa la figura de un pastor. \\n- ¿Y había muchos pastores?\\n- Sí, había pastores y pastoras. Íbamos también las mujeres a guardar las ovejas. Había en cada casa un rebaño, y éramos muchos en el pueblo. Llegamos a ser treinta pastoras.\\n- ¿Cuántos años tenías tú cuando te tocaba con las ovejas?\\n- Pues unos diecisiete o así. Entonces antes habían ido otras hermanas y yo también pues tenía que ayudar en casa. En invierno se iba por el día. Estaba la taina, que es como una choza, pero grande, hecha de piedra y el techo de paja. Entonces, allí se cerraban por la noche para que estuvieran resguardadas. Por el día las soltábamos hasta por la tarde, al ponerse el sol las volvíamos a cerrar. Entonces en verano por aquí era costumbre de tenerlas un par de meses o dos meses y medio, por el campo por la noche y por el día cerradas. Cada rebaño llevaba cencerros diferentes. Entonces, cada uno conocíamos los cencerros de nuestro rebaño y ya cuando despertabas o te habías despistado conocías por dónde iban.\\n- Y las ovejas ¿para qué las teníais?\\n- Pues las teníamos para lana. Daban lana. Se las esquilaba en el mes de junio. La mayoría se vendía y la otra con ella hacíamos jerséis, calcetines, escarpines, que decían las abuelas, para abrigarnos. Y luego también pues tenían corderos que se criaban y se vendían. Alguno se mataba, también alguna oveja. Era carne también para comer. Valían para todo.\\n- ¿Ahora hay ovejas?\\n- Sí, creo que queda un rebaño, bastante grande. Es que antes los rebaños que teníamos eran más pequeños. Por la noche veíamos el cielo y además pues conocíamos los signos que salían. Salían las tres Marías, que eran tres estrellas una debajo de otra. Luego salía la cruz de la Caravaca, que tiene dos travesaños. Luego salían los Astillejos y entonces ya es que iba a amanecer. ",
+    "url": "https://www.youtube.com/watch?v=a460fih8V64",
+    "latlng": [
+     41.2582189,
+     -2.5956696
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=a460fih8V64",
+    "meta": {
+     "geo": {
+      "lat": 41.2582189,
+      "lng": -2.5956696
+     },
+     "geoSnapshot": ""
+    },
+    "link": [
+     {
+      "type": "video",
+      "name": "Romance de la loba parda",
+      "icon": "video",
+      "href": "https://www.youtube.com/watch?v=s9T_OHb68ds&feature=emb_logo",
+      "description": ""
+     }
+    ],
+    "qr": "1aedc712-268a-45a7-a3cc-f3c58c182e57",
+    "postURL": "https://blog.romanillos.net/pastor/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/2b82cbab-976c-43f1-a09e-6ddc5a8de486",
+   "status": 307,
+   "location": "https://blog.romanillos.net/lavadero/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf96e455998a1d94caca31",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf96e455998a1d94caca31",
+    "title": "Lavadero",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/6_Miniatura_lavadero_app_fcczys.jpg",
+    "description": "- Abuela ¿qué es esto?\\n- Es el lavadero, que veníamos a lavar todo el pueblo cuando no había lavadora. \\n- ¿Cómo lo hacíais?\\n- Pues nos poníamos ahí, de rodillas, enfrente de esa piedra, que es una losa y metíamos la ropa bien empapada con agua y la poníamos bien de jabón, con un jabón que se hacía en casa, que le llamábamos ‘de tajo’. \\n- ¿Cómo hacíais el jabón?\\n- Pues el jabón con la grasa que era mala, que sobraba, con una lata se calentaba y venga dar vueltas, vueltas, vueltas, vueltas, hasta que cuajaba. Y cuando ya cuajaba había unos cajones preparados se echaba en el cajón hasta que enfriaba. Y cuando ya estaba frío se cortaba, lo grande que tú quisieras, y así era. \\n- ¿Y cómo lo aclarabais?\\n- Pues es que esa otra parte era donde lo aclarábamos, que estaba limpia, y estaba, eso, para aclararlo ahí. \\n- ¿Y cómo lo tendíais?\\n- Pues yo recuerdo que mi abuela lo tendían aquí en las paredes y en la hierba, para que se secara. Pero ya mi madre y yo pues en cuerdas como ahora.\\n- ¿Y venía todo el mundo a lavar?\\n- Pues venía bastante gente, pero es que hay dos lavaderos más. O sea, con este tres. Y entonces compartíamos. \\n- ¿Y si el agua estaba sucia?, ¿qué hacíais?\\n- Pues cogíamos, destapábamos eso, nos poníamos unas botas de goma y con una escoba de estas de palo y a barrerlo hasta que estaba completamente limpio. Y cuando estaba limpio volvíamos a taponar allí, hasta que luego otra vez se llenaba. \\n- ¿Y si alguna vez el lavadero se quedaba sin agua?\\n- Es que entonces llovía más, yo creo. Como llovía más pues yo creo que no faltaba el agua, a no que hubiera alguna sequía, supongo. \\n- ¿Y cantabais?\\n- Pues yo supongo que sí cantarían, el que estuviera alegre cantaría. Yo no me recuerdo yo haber cantado, pero supongo que sí. ",
+    "url": "https://www.youtube.com/watch?v=NMXlsMM4lxk",
+    "latlng": [
+     41.25838,
+     -2.59736
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=NMXlsMM4lxk",
+    "meta": {
+     "geo": {
+      "lat": 41.25838,
+      "lng": -2.59736
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "2b82cbab-976c-43f1-a09e-6ddc5a8de486",
+    "postURL": "https://blog.romanillos.net/lavadero/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/2b82cbab-976c-43f1-a09e-6ddc5a8de486",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf96e455998a1d94caca31",
+    "title": "Lavadero",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/6_Miniatura_lavadero_app_fcczys.jpg",
+    "description": "- Abuela ¿qué es esto?\\n- Es el lavadero, que veníamos a lavar todo el pueblo cuando no había lavadora. \\n- ¿Cómo lo hacíais?\\n- Pues nos poníamos ahí, de rodillas, enfrente de esa piedra, que es una losa y metíamos la ropa bien empapada con agua y la poníamos bien de jabón, con un jabón que se hacía en casa, que le llamábamos ‘de tajo’. \\n- ¿Cómo hacíais el jabón?\\n- Pues el jabón con la grasa que era mala, que sobraba, con una lata se calentaba y venga dar vueltas, vueltas, vueltas, vueltas, hasta que cuajaba. Y cuando ya cuajaba había unos cajones preparados se echaba en el cajón hasta que enfriaba. Y cuando ya estaba frío se cortaba, lo grande que tú quisieras, y así era. \\n- ¿Y cómo lo aclarabais?\\n- Pues es que esa otra parte era donde lo aclarábamos, que estaba limpia, y estaba, eso, para aclararlo ahí. \\n- ¿Y cómo lo tendíais?\\n- Pues yo recuerdo que mi abuela lo tendían aquí en las paredes y en la hierba, para que se secara. Pero ya mi madre y yo pues en cuerdas como ahora.\\n- ¿Y venía todo el mundo a lavar?\\n- Pues venía bastante gente, pero es que hay dos lavaderos más. O sea, con este tres. Y entonces compartíamos. \\n- ¿Y si el agua estaba sucia?, ¿qué hacíais?\\n- Pues cogíamos, destapábamos eso, nos poníamos unas botas de goma y con una escoba de estas de palo y a barrerlo hasta que estaba completamente limpio. Y cuando estaba limpio volvíamos a taponar allí, hasta que luego otra vez se llenaba. \\n- ¿Y si alguna vez el lavadero se quedaba sin agua?\\n- Es que entonces llovía más, yo creo. Como llovía más pues yo creo que no faltaba el agua, a no que hubiera alguna sequía, supongo. \\n- ¿Y cantabais?\\n- Pues yo supongo que sí cantarían, el que estuviera alegre cantaría. Yo no me recuerdo yo haber cantado, pero supongo que sí. ",
+    "url": "https://www.youtube.com/watch?v=NMXlsMM4lxk",
+    "latlng": [
+     41.25838,
+     -2.59736
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=NMXlsMM4lxk",
+    "meta": {
+     "geo": {
+      "lat": 41.25838,
+      "lng": -2.59736
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "2b82cbab-976c-43f1-a09e-6ddc5a8de486",
+    "postURL": "https://blog.romanillos.net/lavadero/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/a33a6ade-c6f0-4097-80ee-3625cab1dfa6",
+   "status": 307,
+   "location": "https://blog.romanillos.net/viacrucis/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf972655998a1d94caca32",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf972655998a1d94caca32",
+    "title": "Viacrucis pétreo",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/7_Miniatura_viacrucis_app_hwdkvv.jpg",
+    "description": "- Tío, ¿y qué hacíais en estas cruces?\\n- Veníamos de procesión desde la iglesia. Porque ahí dentro, en esa ermita, hay unos santos. Y veníamos en procesión el día de Jueves Santo para llevarlos a la iglesia. Entonces rezábamos las cruces. Empezaba la primera que está ahí, daba la vuelta a eso. La última está otra vez por allá. Y luego entrábamos a la ermita a por los santos, para llevarlos al pueblo. Y el Viernes Santo por la noche se hacía el Entierro. Veníamos desde la iglesia rezando las cruces y veníamos a traerlo a la ermita que aquí es donde está siempre. \\n- ¿Y ahora ya no se hace nada aquí?\\n- Pues hace unos años que ya se hace menos, pero siempre ha habido la tradición esa. \\n- ¿Y cuántas cruces hay?\\n- Trece.\\n- Tío, ¿y jugabais aquí en las cruces?\\n- Sí, desde la escuela veníamos aquí cuando nevaba. Veníamos con un saco, te tumbabas, y aquí patinabas.\\n- ¿Y tú también jugabas?\\n- Hombre, yo también, cuando éramos pequeños llegaban fechas así como Navidad que nos juntábamos muchos, caían nevadas muy grandes en el pueblo, cogíamos sacos de plástico y nos tirábamos por aquí, por la cuesta. Y luego yo también recuerdo venir aquí, porque los abuelos eran ganaderos, las ovejas que estaban paridas veníamos aquí a sacarlas a que pastasen aquí en las Hiruelas y todos estos prados de por aquí alrededor. Ahora en verano también lo que venimos es a ver las estrellas. En verano hay un cielo espectacular y nos tumbamos aquí en la hierba y observamos el cielo que da gusto verlo ¿verdad?, en verano.",
+    "url": "https://www.youtube.com/watch?v=8sueRna4KUg",
+    "latlng": [
+     41.2585625,
+     -2.5954375
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=8sueRna4KUg",
+    "meta": {
+     "geo": {
+      "lat": 41.2585625,
+      "lng": -2.5954375
+     },
+     "geoSnapshot": ""
+    },
+    "link": [
+     {
+      "type": "video",
+      "name": "Canciones de antaño",
+      "icon": "video",
+      "href": "https://www.youtube.com/watch?v=S3dg_dvL7wA",
+      "description": ""
+     }
+    ],
+    "qr": "a33a6ade-c6f0-4097-80ee-3625cab1dfa6",
+    "postURL": "https://blog.romanillos.net/viacrucis/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/a33a6ade-c6f0-4097-80ee-3625cab1dfa6",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf972655998a1d94caca32",
+    "title": "Viacrucis pétreo",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454988/SiempreAbierto/7_Miniatura_viacrucis_app_hwdkvv.jpg",
+    "description": "- Tío, ¿y qué hacíais en estas cruces?\\n- Veníamos de procesión desde la iglesia. Porque ahí dentro, en esa ermita, hay unos santos. Y veníamos en procesión el día de Jueves Santo para llevarlos a la iglesia. Entonces rezábamos las cruces. Empezaba la primera que está ahí, daba la vuelta a eso. La última está otra vez por allá. Y luego entrábamos a la ermita a por los santos, para llevarlos al pueblo. Y el Viernes Santo por la noche se hacía el Entierro. Veníamos desde la iglesia rezando las cruces y veníamos a traerlo a la ermita que aquí es donde está siempre. \\n- ¿Y ahora ya no se hace nada aquí?\\n- Pues hace unos años que ya se hace menos, pero siempre ha habido la tradición esa. \\n- ¿Y cuántas cruces hay?\\n- Trece.\\n- Tío, ¿y jugabais aquí en las cruces?\\n- Sí, desde la escuela veníamos aquí cuando nevaba. Veníamos con un saco, te tumbabas, y aquí patinabas.\\n- ¿Y tú también jugabas?\\n- Hombre, yo también, cuando éramos pequeños llegaban fechas así como Navidad que nos juntábamos muchos, caían nevadas muy grandes en el pueblo, cogíamos sacos de plástico y nos tirábamos por aquí, por la cuesta. Y luego yo también recuerdo venir aquí, porque los abuelos eran ganaderos, las ovejas que estaban paridas veníamos aquí a sacarlas a que pastasen aquí en las Hiruelas y todos estos prados de por aquí alrededor. Ahora en verano también lo que venimos es a ver las estrellas. En verano hay un cielo espectacular y nos tumbamos aquí en la hierba y observamos el cielo que da gusto verlo ¿verdad?, en verano.",
+    "url": "https://www.youtube.com/watch?v=8sueRna4KUg",
+    "latlng": [
+     41.2585625,
+     -2.5954375
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=8sueRna4KUg",
+    "meta": {
+     "geo": {
+      "lat": 41.2585625,
+      "lng": -2.5954375
+     },
+     "geoSnapshot": ""
+    },
+    "link": [
+     {
+      "type": "video",
+      "name": "Canciones de antaño",
+      "icon": "video",
+      "href": "https://www.youtube.com/watch?v=S3dg_dvL7wA",
+      "description": ""
+     }
+    ],
+    "qr": "a33a6ade-c6f0-4097-80ee-3625cab1dfa6",
+    "postURL": "https://blog.romanillos.net/viacrucis/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/siempre-abierto/video/qr/f37b0c73-4a2b-44d6-be32-f8ddef888ab5",
+   "status": 307,
+   "location": "https://blog.romanillos.net/ermita/",
+   "contentType": "text/html; charset=utf-8",
+   "json": null
+  },
+  {
+   "path": "/video/69cf977255998a1d94caca33",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf977255998a1d94caca33",
+    "title": "Ermita de la Virgen de la Soledad",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/8_Miniatura_ermita_app_beikta.jpg",
+    "description": " Josefita, ¿y en esta ermita qué se hace?\\n- Pues mira, en Semana Santa se traen los santos, luego se llevan y como tenemos mucha devoción a esta Virgen la gente viene, abre, pone velas, y bueno si tú quieres venir vienes, rezas a la Virgen, echas una limosna, lo que quieras. \\n- ¿Y aquí que se hacía cuando eras pequeña?\\n- Pues mira, cuando yo era pequeña me acuerdo que aquí se celebraba misa, se encargaba. Eso solamente era por encargo, no era todos los días, todos los días había en la iglesia. Y lo de las procesiones también. Lo de las procesiones se ha hecho toda la vida. Venían primero los hombres con los estandartes. Y después venían las mujeres. Y venían cantando y rezando. Entonces eran unos cánticos muy bonitos referentes a la Semana Santa. Voy a contaros una cosa muy curiosa. Vosotros ahí veis un sepulcro y ahí veis un Cristo crucificado. Pues entonces en Semana Santa se lleva a la Virgen, al Nazareno, y de repente tú ves aquel Cristo y luego le ves en la procesión que está ahí. Y es que es un Cristo articulado. Es el segundo, hay solo dos en Soria.\\n- ¿Y quién mantenía esto?\\n- Pues esto normalmente tiene una santera, esto es de la iglesia y del pueblo. Entonces hay una santera que lo viene a limpiar, a cuidar…\\n- Y cuando lo sacáis en procesión ¿dónde vais?\\n- Pues de aquí a la iglesia. Pero el Viernes Santo por la mañana, sobre las doce o una cosa así se hacía el Viacrucis. El Viacrucis empezaba donde están todas las cruces, se rezaba cada estación en una de las cruces y luego se viene cantando. La siguiente cruz igual. Y hay trece cruces. Se ven todas las cruces y las tres cruces que hay aquí es el Calvario. Es Cristo con los dos ladrones. Y ya desde allí bajábamos a la iglesia que era la última estación. A que eso no lo sabíais. \\n- No.",
+    "url": "https://www.youtube.com/watch?v=S49krRE7m3o",
+    "latlng": [
+     41.2568125,
+     -2.5961875
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=S49krRE7m3o",
+    "meta": {
+     "geo": {
+      "lat": 41.2568125,
+      "lng": -2.5961875
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "f37b0c73-4a2b-44d6-be32-f8ddef888ab5",
+    "postURL": "https://blog.romanillos.net/ermita/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/video/f37b0c73-4a2b-44d6-be32-f8ddef888ab5",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf977255998a1d94caca33",
+    "title": "Ermita de la Virgen de la Soledad",
+    "image": "https://res.cloudinary.com/romanillos/image/upload/v1655454989/SiempreAbierto/8_Miniatura_ermita_app_beikta.jpg",
+    "description": " Josefita, ¿y en esta ermita qué se hace?\\n- Pues mira, en Semana Santa se traen los santos, luego se llevan y como tenemos mucha devoción a esta Virgen la gente viene, abre, pone velas, y bueno si tú quieres venir vienes, rezas a la Virgen, echas una limosna, lo que quieras. \\n- ¿Y aquí que se hacía cuando eras pequeña?\\n- Pues mira, cuando yo era pequeña me acuerdo que aquí se celebraba misa, se encargaba. Eso solamente era por encargo, no era todos los días, todos los días había en la iglesia. Y lo de las procesiones también. Lo de las procesiones se ha hecho toda la vida. Venían primero los hombres con los estandartes. Y después venían las mujeres. Y venían cantando y rezando. Entonces eran unos cánticos muy bonitos referentes a la Semana Santa. Voy a contaros una cosa muy curiosa. Vosotros ahí veis un sepulcro y ahí veis un Cristo crucificado. Pues entonces en Semana Santa se lleva a la Virgen, al Nazareno, y de repente tú ves aquel Cristo y luego le ves en la procesión que está ahí. Y es que es un Cristo articulado. Es el segundo, hay solo dos en Soria.\\n- ¿Y quién mantenía esto?\\n- Pues esto normalmente tiene una santera, esto es de la iglesia y del pueblo. Entonces hay una santera que lo viene a limpiar, a cuidar…\\n- Y cuando lo sacáis en procesión ¿dónde vais?\\n- Pues de aquí a la iglesia. Pero el Viernes Santo por la mañana, sobre las doce o una cosa así se hacía el Viacrucis. El Viacrucis empezaba donde están todas las cruces, se rezaba cada estación en una de las cruces y luego se viene cantando. La siguiente cruz igual. Y hay trece cruces. Se ven todas las cruces y las tres cruces que hay aquí es el Calvario. Es Cristo con los dos ladrones. Y ya desde allí bajábamos a la iglesia que era la última estación. A que eso no lo sabíais. \\n- No.",
+    "url": "https://www.youtube.com/watch?v=S49krRE7m3o",
+    "latlng": [
+     41.2568125,
+     -2.5961875
+    ],
+    "downloadLink": "https://www.youtube.com/watch?v=S49krRE7m3o",
+    "meta": {
+     "geo": {
+      "lat": 41.2568125,
+      "lng": -2.5961875
+     },
+     "geoSnapshot": ""
+    },
+    "link": null,
+    "qr": "f37b0c73-4a2b-44d6-be32-f8ddef888ab5",
+    "postURL": "https://blog.romanillos.net/ermita/",
+    "comment": []
+   }
+  },
+  {
+   "path": "/link/69cf9a4312ea38748486dc2a",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf9a4312ea38748486dc2a",
+    "type": "link",
+    "name": "Políticas de uso y privacidad",
+    "icon": "https://res.cloudinary.com/romanillos/image/upload/v1658531015/SiempreAbierto/privacyPolicy_drdwl8.webp",
+    "href": "https://blog.romanillos.net/privacy",
+    "description": ""
+   }
+  },
+  {
+   "path": "/link/69cf9a6312ea38748486dc2b",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf9a6312ea38748486dc2b",
+    "type": "document",
+    "name": "Breve Historia",
+    "icon": "https://res.cloudinary.com/romanillos/image/upload/v1658531212/SiempreAbierto/SanMichel_yb5gqe.jpg",
+    "href": "https://www.romanicodigital.com/sites/default/files/pdfs/files/soria_ROMANILLOS_DE_MEDINACELI.pdf",
+    "description": ""
+   }
+  },
+  {
+   "path": "/link/69cf9a8512ea38748486dc2c",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf9a8512ea38748486dc2c",
+    "type": "link",
+    "name": "Blog Mi Romanillos",
+    "icon": "https://pbs.twimg.com/profile_images/1540464060017295360/cvQUV4hQ_400x400.jpg",
+    "href": "https://blog.romanillos.net/",
+    "description": ""
+   }
+  },
+  {
+   "path": "/link/69cf9a9c12ea38748486dc2d",
+   "status": 200,
+   "location": null,
+   "contentType": "application/json; charset=utf-8",
+   "json": {
+    "id": "69cf9a9c12ea38748486dc2d",
+    "type": "link",
+    "name": "Twitter",
+    "icon": "https://about.twitter.com/content/dam/about-twitter/en/brand-toolkit/brand-download-img-1.jpg.twimg.1920.jpg",
+    "href": "https://twitter.com/MiRomanillos",
+    "description": ""
+   }
+  }
+ ]
+}

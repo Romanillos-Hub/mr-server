@@ -1,0 +1,98 @@
+# OWNERSHIP: this file belongs to the backend (hub-backend skill). It is
+# edited there, first, together with its handlers and tests. The frontend
+# reads it to generate types and to check translations; it never edits it.
+#
+# Ids that more than one spec uses (hub-backend, references/openapi.md,
+# "Ids"). Every id is `<prefix>_<shortuuid>`: a prefix of 2 to 4 letters that
+# says what it names, then a UUID in the 22 characters of the Python
+# `shortuuid` package. An id only one spec uses is defined in that spec.
+# Not an API itself: it has no paths, and the generators only read the specs
+# in the folder above, which point here with
+#   $ref: "./component/id.yaml#/components/schemas/<name>"
+openapi: 3.1.0
+info:
+  title: Id components
+  version: 0.1.0
+paths: {}
+components:
+  schemas:
+    UserId:
+      type: string
+      pattern: "^user_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: A person's id.
+      examples: [user_2HtQUwPKVvfDfZquL3oTVM]
+    ToOneUser:
+      type: object
+      required: [data]
+      description: A relationship to one person. It names them; it does not bring their data.
+      properties:
+        data:
+          type: object
+          required: [type, id]
+          properties:
+            type: { const: users }
+            id: { $ref: "#/components/schemas/UserId" }
+    OrganizationId:
+      type: string
+      pattern: "^org_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: An organization's id.
+      examples: [org_2HtQUwPKVvfDfZquL3oTVM]
+    ToOneOrganization:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data: { $ref: "#/components/schemas/OrganizationIdentifier" }
+    OrganizationIdentifier:
+      type: object
+      required: [type, id]
+      additionalProperties: false
+      properties:
+        type: { const: organizations }
+        id: { $ref: "#/components/schemas/OrganizationId" }
+    MembershipId:
+      type: string
+      pattern: "^mbr_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: The id of someone's membership of an organization.
+      examples: [mbr_2HtQUwPKVvfDfZquL3oTVM]
+    ToOneMembership:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data: { $ref: "#/components/schemas/MembershipIdentifier" }
+    MembershipIdentifier:
+      type: object
+      required: [type, id]
+      additionalProperties: false
+      properties:
+        type: { const: memberships }
+        id: { $ref: "#/components/schemas/MembershipId" }
+    ActivityId:
+      type: string
+      pattern: "^act_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: An activity's id.
+      examples: [act_2HtQUwPKVvfDfZquL3oTVM]
+    ToOneActivity:
+      type: object
+      required: [data]
+      additionalProperties: false
+      properties:
+        data: { $ref: "#/components/schemas/ActivityIdentifier" }
+    ActivityIdentifier:
+      type: object
+      required: [type, id]
+      additionalProperties: false
+      properties:
+        type: { const: activities }
+        id: { $ref: "#/components/schemas/ActivityId" }
+    ToOneOrNoMembership:
+      type: object
+      required: [data]
+      additionalProperties: false
+      description: "`null` is nobody: what a client sends to empty it."
+      properties:
+        data:
+          oneOf:
+            - $ref: "#/components/schemas/MembershipIdentifier"
+            - type: "null"

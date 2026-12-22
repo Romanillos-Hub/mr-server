@@ -1,0 +1,104 @@
+# Development environment with hot reload:  docker compose up   (or: just dev)
+#
+#   http://localhost:5173   the app (Vite, hot module reload; forwards /api,
+#                           /oauth and /health to the server, same origin as
+#                           in production)
+#   http://localhost:8080   the Rust server directly (restarts on every change
+#                           to crates/, db/, site/ or Cargo.*)
+#   http://localhost:8025   Mailpit: every email the server sends lands here
+#
+# Sign in as admin@mr-server.local / mr-server-dev-password (created at start by
+# BOOTSTRAP_ADMIN_*; dev only). `docker compose down -v` starts from zero.
+#
+# The database is the one the project chose (hub-starter, new-project.sh):
+# a SQLite file in the `state` volume, a libsql-server container standing in
+# for Bunny Database, or a Postgres container. The template itself runs
+# libSQL; the `db:` markers are removed when a project is created.
+#
+# Production does NOT use this file: see docker/Dockerfile, deploy/ and compose.prod.yaml.
+name: mr-server-dev
+
+x-user: &user
+  UID: ${DEV_UID:-1000}
+  GID: ${DEV_GID:-1000}
+
+services:
+  server:
+    build:
+      context: docker
+      dockerfile: dev_server.Dockerfile
+      args: *user
+    command:
+      [
+        watchexec, --restart, --stop-signal, SIGTERM, --stop-timeout, 10s,
+        --watch, /src/crates, --watch, /src/db,
+        --watch, /src/Cargo.toml, --watch, /src/Cargo.lock,
+        --exts, "rs,toml,sql,lock,html,md",
+        --, cargo, run, --manifest-path, /src/Cargo.toml, -p, service,
+      ]
+    environment:
+      LOG_LEVEL: info,server=debug
+      LOG_FORMAT: pretty
+      HTTP_ADDR: 0.0.0.0:8080
+      BOOTSTRAP_ADMIN_EMAIL: admin@mr-server.local
+      BOOTSTRAP_ADMIN_PASSWORD: mr-server-dev-password
+      AUTH_ISSUER: http://localhost:5173
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: MiRomanillos <no-reply@mr-server.local>
+      # Generous in dev: hot reload and tests log in often.
+      AUTH_RATE_LIMIT_PER_MINUTE: "0"
+      PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE: "0"
+      DATABASE_URL: http://libsql:8080
+    volumes:
+      - .:/src
+      - cargo-registry:/cargo/registry
+      - cargo-git:/cargo/git
+      - target:/target
+      - state:/state/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - mailpit
+      - libsql
+    stop_grace_period: 20s
+
+  web:
+    build:
+      context: docker
+      dockerfile: dev_web.Dockerfile
+      args: *user
+    # pnpm install is a no-op once node_modules (a volume) is up to date.
+    command: sh -c "pnpm install --frozen-lockfile && pnpm dev --host 0.0.0.0 --port 5173"
+    environment:
+      BACKEND_URL: http://server:8080
+    volumes:
+      - .:/src
+      - node-modules:/src/web/node_modules
+      - pnpm-store:/pnpm-store
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on: [server]
+
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  # The libSQL server Bunny Database is built on, over HTTP like in production.
+  libsql:
+    image: ghcr.io/tursodatabase/libsql-server:v0.24.33
+    environment:
+      SQLD_NODE: primary
+    volumes:
+      - libsql-data:/var/lib/sqld
+
+
+volumes:
+  cargo-registry:
+  cargo-git:
+  target:
+  state:
+  node-modules:
+  pnpm-store:
+  libsql-data:

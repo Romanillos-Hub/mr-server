@@ -1,0 +1,6 @@
+# Who can decrypt this project's secrets: one age public key per person or
+# machine. After changing the list:  sops updatekeys deploy/<env>.secrets.env
+creation_rules:
+  - path_regex: deploy/.*\.secrets\.env$
+    age: >-
+      age1ghquak8t7p3u0epnlamgs6ypyu9ymgad7z7ym8qr5mesuz3854tqhea8vr

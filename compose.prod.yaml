@@ -1,0 +1,66 @@
+# The production image, run locally before shipping:
+#   docker compose -f compose.prod.yaml up --build     (or: just prod-local)
+#
+# Same image `just ship` builds (docker/Dockerfile: distroless, non-root, frontend
+# embedded), with the same database setup as production, local stand-ins for
+# the managed services. No hot reload, no Vite: what you see is what ships.
+#
+#   http://localhost:8081   the app
+#   /metrics needs:  curl -H 'Authorization: Bearer local-metrics-token' localhost:8081/metrics
+#   sign in as:      admin@mr-server.local / mr-server-local-password
+#
+# The database is the one the project chose (hub-starter, new-project.sh):
+#   libSQL   a libsql-server container stands in for Bunny Database; the app
+#            container keeps nothing (stateless, as on bunny).
+#   SQLite   the entrypoint is `litestream replicate`, so the file on the
+#            `data` volume is continuously backed up to a local S3 server
+#            standing in for Bunny Storage. Restore drill:
+#            docker compose -f compose.prod.yaml rm -sf app && docker volume rm mr-server-prod-local_data
+#            then `up` again: Litestream restores the database from the bucket.
+#   Postgres a Postgres container stands in for the managed one.
+# The template itself runs libSQL; the `db:` markers are removed when a
+# project is created.
+name: mr-server-prod-local
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: mr-server
+    image: mr-server:local
+    environment:
+      LOG_LEVEL: info
+      AUTH_ISSUER: http://localhost:8081
+      METRICS_TOKEN: local-metrics-token
+      BOOTSTRAP_ADMIN_EMAIL: admin@mr-server.local
+      BOOTSTRAP_ADMIN_PASSWORD: mr-server-local-password
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: MiRomanillos <no-reply@mr-server.local>
+      DATABASE_URL: http://libsql:8080
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      - mailpit
+      - libsql
+    stop_grace_period: 45s
+
+  # The libSQL server Bunny Database is built on.
+  libsql:
+    image: ghcr.io/tursodatabase/libsql-server:v0.24.33
+    environment:
+      SQLD_NODE: primary
+    volumes:
+      - libsql-data:/var/lib/sqld
+
+
+
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8026:8025"
+
+volumes:
+  libsql-data:
