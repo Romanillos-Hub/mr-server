@@ -34,7 +34,7 @@ In this order. Nothing here moves the old addresses until the last step.
      tab. It exists after step 4: come back then to fill them in.
    - `AUTH_SIGNING_KEY_PEM`: one line, made with
      `openssl genpkey -algorithm ed25519 | awk '{printf "%s\\n", $0}'`.
-   - `METRICS_TOKEN`: the hub's metrics token.
+   - `METRICS_TOKEN`: this project's own (`openssl rand -hex 32`).
    - `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD`: the only account
      there will be. Make the password long and random (`openssl rand -base64 30`)
      and keep it in a password manager: **it cannot be changed from the app
