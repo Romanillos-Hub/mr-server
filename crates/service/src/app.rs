@@ -7,7 +7,7 @@ use adapter::{
 };
 use app::{
     Application, IdentityOutputs, Outputs, access_token_signer::AccessTokenSigner,
-    command::BootstrapAdmin, storage::FileStorage, token_issuer::TokenConfig,
+    command::BootstrapAdmin, token_issuer::TokenConfig,
 };
 use common::{
     auth::{Authenticator, JwtAuthenticator},
@@ -19,27 +19,19 @@ use crate::{
     config::{BootstrapAdminConfig, Config},
 };
 
-pub fn application(
-    config: &Config,
-    adapters: &Adapters,
-    storage: Arc<dyn FileStorage>,
-    auth: &Auth,
-) -> Application {
+pub fn application(config: &Config, adapters: &Adapters, auth: &Auth) -> Application {
     let mut tokens = TokenConfig::default();
     if let Some(secs) = config.test_access_token_ttl_secs {
         tracing::warn!(secs, "TEST_ACCESS_TOKEN_TTL_SECS is set: for tests only");
         tokens.access_ttl_secs = secs;
     }
     Application::new(Outputs {
-        notes: adapters.notes.clone(),
-        note_read: adapters.notes_read.clone(),
-        files: adapters.files.clone(),
-        file_read: adapters.files_read.clone(),
-        organizations: adapters.organizations.clone(),
-        organizations_read: adapters.organizations_read.clone(),
-        activities: adapters.activities.clone(),
-        activities_read: adapters.activities_read.clone(),
-        storage,
+        videos: adapters.videos.clone(),
+        videos_read: adapters.videos_read.clone(),
+        links: adapters.links.clone(),
+        links_read: adapters.links_read.clone(),
+        comments: adapters.comments.clone(),
+        comments_read: adapters.comments_read.clone(),
         clock: Arc::new(SystemClock),
         identity: IdentityOutputs {
             users: adapters.users.clone(),
@@ -58,9 +50,6 @@ pub struct Auth {
     pub signer: Arc<dyn AccessTokenSigner>,
     /// For the HTTP port: one verifier of the public key, shared.
     pub authenticator: Arc<dyn Authenticator>,
-    /// The token-signing key's bytes, from which other signing keys are
-    /// derived (signed file links), so they need no secret of their own.
-    pub link_secret: Vec<u8>,
 }
 
 /// The signing key from `AUTH_SIGNING_KEY_PEM` or the key file.
@@ -81,10 +70,6 @@ pub fn auth(config: &Config) -> anyhow::Result<Auth> {
         ),
     }
     .map_err(|e| anyhow::anyhow!("AUTH_SIGNING_KEY_PEM or the key file is not usable: {e}"))?;
-    let link_secret = match &config.auth_signing_key_pem {
-        Some(pem) => pem.as_bytes().to_vec(),
-        None => std::fs::read(&config.default_key_file)?,
-    };
     // APIs get the PUBLIC key only: they verify tokens, never mint them.
     let authenticator: Arc<dyn Authenticator> = Arc::new(JwtAuthenticator::new(
         signer.public_key_pem().as_bytes(),
@@ -94,7 +79,6 @@ pub fn auth(config: &Config) -> anyhow::Result<Auth> {
     Ok(Auth {
         signer: Arc::new(signer),
         authenticator,
-        link_secret,
     })
 }
 

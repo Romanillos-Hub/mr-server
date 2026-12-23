@@ -1,18 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import {
-  expect,
-  login,
-  openUserMenu,
-  planActivity,
-  registerOrganization,
-  SIGNED_OUT,
-  shortFirstPage,
-  signIn,
-  test,
-  unique,
-  writeNote,
-} from "./fixtures";
+import { addVideo, sendComment } from "./admin-api";
+import { expect, login, openUserMenu, SIGNED_OUT, shortFirstPage, signIn, test, unique } from "./fixtures";
 
 async function expectNoA11yViolations(page: Page, where: string) {
   // Something still fading in is measured half transparent, and its text
@@ -69,76 +58,78 @@ for (const scheme of ["light", "dark"] as const) {
       await expectNoA11yViolations(page, "user menu");
       await page.keyboard.press("Escape");
 
-      const title = unique("Accesible");
-      const id = await writeNote(page, title, "Una nota para mirar.");
-      await expectNoA11yViolations(page, "note, just written");
-
-      await page.getByRole("button", { name: "Borrar" }).click();
-      await opened(page);
-      await expectNoA11yViolations(page, "delete dialog");
-      await page.keyboard.press("Escape");
-
-      await page.goto(`/app/notes/${id}/edit`);
-      await page.getByLabel("Título").fill("");
-      await page.getByRole("button", { name: "Guardar los cambios" }).click();
-      await expect(page.getByText("Escribe un título.")).toBeVisible();
-      await expectNoA11yViolations(page, "edit, refused");
-
-      await page.goto("/app/notes");
-      await expect(page.getByRole("link", { name: new RegExp(title) })).toBeVisible();
-      await expectNoA11yViolations(page, "list");
-
-      await writeNote(page, unique("Otra"));
-      await shortFirstPage(page, 1);
-      await page.goto("/app/notes");
-      await expect(page.getByRole("button", { name: "Cargar más" })).toBeVisible();
-      await expectNoA11yViolations(page, "list with more to load");
-
-      await page.goto("/app/notes/note_2HtQUwPKVvfDfZquL3oTVM");
-      await expect(page.getByRole("heading", { level: 1, name: "No encuentro esa nota" })).toBeVisible();
-      await expectNoA11yViolations(page, "note not found");
-
-      await page.goto("/app/organizations/new");
-      await page.getByRole("button", { name: "Registrar la organización" }).click();
-      await expect(page.getByText("Escribe un nombre.")).toBeVisible();
-      await expectNoA11yViolations(page, "register an organization, refused");
-      const organization = await registerOrganization(page, unique("Accesible"));
-      await expect(page.getByText("No hay actividades")).toBeVisible();
-      await expectNoA11yViolations(page, "organization, empty");
-      await page.getByRole("link", { name: "Preparar una actividad" }).click();
-      await page.getByRole("button", { name: "Guardar el borrador" }).click();
-      await expect(page.getByText("Elige una fecha y una hora.")).toBeVisible();
-      await expectNoA11yViolations(page, "plan an activity, refused");
-      await page.goto(`/app/organizations/${organization}`);
-      await planActivity(page, unique("Taller"));
-      await expectNoA11yViolations(page, "activity, draft");
-      await page.getByRole("button", { name: "Publicar" }).click();
-      await page.getByRole("button", { name: "Apuntarme" }).click();
-      await expect(page.getByText("Tienes plaza.")).toBeVisible();
-      await expectNoA11yViolations(page, "activity, signed up");
-      await page.getByRole("button", { name: "Cancelar la actividad" }).click();
-      await page.getByRole("dialog").getByRole("button", { name: "Cancelar la actividad" }).click();
-      await expect(page.getByText("Escribe el motivo.")).toBeVisible();
-      await expectNoA11yViolations(page, "cancel an activity, refused");
-      await page.goto(`/app/organizations/${organization}`);
-      await expect(page.getByRole("region", { name: "Actividades" }).getByRole("listitem")).toHaveCount(1);
-      await expectNoA11yViolations(page, "organization with activities");
-      await page.goto(`/app/organizations/${organization}/members`);
-      await expect(page.getByRole("region", { name: "Miembros" }).getByRole("listitem")).toHaveCount(1);
-      await expectNoA11yViolations(page, "members");
-      for (const [path, list] of [
-        ["organizations", "Organizaciones"],
-        ["sign-ups", "Mis inscripciones"],
-      ] as const) {
-        await page.goto(`/app/${path}`);
-        await expect(page.getByRole("region", { name: list }).getByRole("listitem").first()).toBeVisible();
-        await expectNoA11yViolations(page, path);
-      }
-
       await page.setViewportSize({ width: 390, height: 844 });
       await page.getByRole("button", { name: "Abrir el menú" }).click();
       await opened(page);
       await expectNoA11yViolations(page, "navigation sheet");
+    });
+
+    test("every screen and state of the administration passes it too", async ({ page }) => {
+      const video = await addVideo(page, unique("Accesible"), {
+        qrCode: unique("a11y").replace(" ", "-"),
+        videoLinks: [{ kind: "link", name: "Romance", icon: "book", href: "https://ejemplo.org/romance" }],
+      });
+      await sendComment(page, video, unique("Ada"));
+      const check = (where: string) => expectNoA11yViolations(page, where);
+      await signIn(page);
+      await expect(page.getByText(/por revisar\./)).toBeVisible();
+      await check("home");
+
+      await page.goto("/app/videos");
+      await expect(page.getByRole("listitem").filter({ hasText: "Accesible" }).first()).toBeVisible();
+      await check("videos");
+      await addVideo(page, unique("Otro"));
+      await shortFirstPage(page, 1);
+      await page.goto("/app/videos");
+      await expect(page.getByRole("button", { name: "Cargar más" })).toBeVisible();
+      await check("videos, with more to load");
+      await page.unroute("**/api/videos");
+      await page.goto("/app/videos/vid_2HtQUwPKVvfDfZquL3oTVM");
+      await expect(page.getByRole("heading", { level: 1, name: "No encuentro ese vídeo" })).toBeVisible();
+      await check("video not found");
+      await page.goto("/app/videos/new");
+      await page.getByRole("button", { name: "Guardar el vídeo" }).click();
+      await expect(page.getByText("Escribe la latitud.")).toBeVisible();
+      await check("add a video, refused");
+      await page.goto(`/app/videos/${video}`);
+      await expect(page.getByRole("img", { name: /Código QR/ })).toBeVisible();
+      await check("video");
+      await page.getByRole("button", { name: "Borrar", exact: true }).click();
+      await opened(page);
+      await check("delete a video");
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "Editar «Romance»" }).click();
+      await check("a video's link, editing");
+      await page.goto(`/app/videos/${video}/edit`);
+      await page.getByLabel("Código QR").fill("otro");
+      await check("edit a video, new code");
+      await page.getByRole("button", { name: "Guardar los cambios" }).click();
+      await opened(page);
+      await check("change the code");
+
+      await page.goto("/app/links/new");
+      await page.getByRole("button", { name: "Guardar el enlace" }).click();
+      await expect(page.getByText("Escribe un nombre.")).toBeVisible();
+      await check("add a link, refused");
+
+      await page.goto("/app/comments?state=pending");
+      await expect(page.getByRole("listitem").first()).toBeVisible();
+      await check("comments");
+      await page
+        .getByRole("button", { name: /Borrar el comentario/ })
+        .first()
+        .click();
+      await opened(page);
+      await check("delete a comment");
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      for (const path of ["/app", `/app/videos/${video}`, `/app/videos/${video}/edit`, "/app/comments"]) {
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        await expect(page.getByRole("main").locator("[aria-busy=true]")).toHaveCount(0);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        expect(overflow, `sideways scroll on ${path}`).toBeLessThanOrEqual(0);
+      }
     });
 
     test("the page really is in this scheme, from brand tokens", async ({ page }) => {

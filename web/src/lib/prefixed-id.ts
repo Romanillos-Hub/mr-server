@@ -1,5 +1,5 @@
 /**
- * Ids as the API writes them: `note_2HtQUwPKVvfDfZquL3oTVM`. The prefix says
+ * Ids as the API writes them: `vid_2HtQUwPKVvfDfZquL3oTVM`. The prefix says
  * what the id names; the rest is a UUID in the 22 characters of the Python
  * `shortuuid` package. The server's side is `crates/common/src/prefixed_id.rs`.
  */
@@ -9,7 +9,7 @@ const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 const LENGTH = 22;
 
 /** The prefix of each entity this app makes or reads ids of. */
-export type IdPrefix = "note" | "file" | "org" | "mbr" | "act" | "sgn";
+export type IdPrefix = "vid" | "link" | "cmt";
 
 /**
  * A new id. In hub APIs the client chooses the id of what it creates, so a

@@ -12,8 +12,8 @@ just check && just test
 
 `just check && just test` is the definition of done. There is no hosted CI:
 `just` is the CI, and `just ship` runs both before anything goes out.
-`just test` needs Docker (Postgres, libSQL and an S3 server run in throwaway
-containers). `just test-quick` runs only memory and SQLite.
+`just test` needs Docker (a libSQL server runs in a throwaway container).
+`just test-quick` runs only memory.
 
 ## Start from a story
 
@@ -33,8 +33,8 @@ domain  <-  app  <-  adapter, port  <-  service
 ```
 
 `common` holds what several layers share. `domain` has no I/O; `app` has the
-commands and queries; `adapter` talks to databases and storage; `port` is the
-HTTP surface and event handlers; `service` wires it all and is the only binary.
+commands and queries; `adapter` talks to the database; `port` is the
+HTTP surface (and event handlers, when there are any); `service` wires it all and is the only binary.
 The HTTP contract lives in `api/openapi/` and comes first: change the spec,
 then the code. Migrations are in `db/migration/`.
 

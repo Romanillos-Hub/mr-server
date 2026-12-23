@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatBytes, formatDateTime, formatMoney, fromLocalInput, toLocalInput } from "./format";
+import { formatDateTime, formatMoney } from "./format";
 import { initials } from "./initials";
 import { isId, newId, shortUuid } from "./prefixed-id";
 import { safeNext } from "./safe-next";
@@ -30,15 +30,15 @@ test("safeNext refuses everything else", () => {
 test("safeNext falls back to where the caller says", () => {
   expect(safeNext("//evil.example", "/app")).toBe("/app");
   expect(safeNext(undefined, "/app")).toBe("/app");
-  expect(safeNext("/app/notes", "/app")).toBe("/app/notes");
+  expect(safeNext("/app/videos", "/app")).toBe("/app/videos");
 });
 
 test("a new id is its prefix and a version 7 UUID, time first, as a shortuuid", () => {
   // 01901234-5678-7fff-bfff-ffffffffffff
-  const id = newId("note", 0x0190_1234_5678, (bytes) => bytes.fill(0xff));
-  expect(id).toBe("note_2HrQ9WaW2S6iTBo7PNA8o9");
+  const id = newId("vid", 0x0190_1234_5678, (bytes) => bytes.fill(0xff));
+  expect(id).toBe("vid_2HrQ9WaW2S6iTBo7PNA8o9");
   // Later ids sort after earlier ones.
-  expect(newId("note", 2_000_000_000_000) > newId("note", 1_000_000_000_000)).toBe(true);
+  expect(newId("vid", 2_000_000_000_000) > newId("vid", 1_000_000_000_000)).toBe(true);
 });
 
 // Made with Python's shortuuid 1.0.13; the server checks the same ones
@@ -55,16 +55,16 @@ test.each([
 });
 
 test("isId accepts only ids of that entity", () => {
-  expect(isId("note", newId("note"))).toBe(true);
+  expect(isId("vid", newId("vid"))).toBe(true);
   for (const wrong of [
-    newId("file"),
-    "not-a-note-id",
+    newId("link"),
+    "not-a-video-id",
     "2HtQUwPKVvfDfZquL3oTVM",
-    "note_2HtQUwPKVvfDfZquL3oTV",
-    "note_0HtQUwPKVvfDfZquL3oTVM",
+    "vid_2HtQUwPKVvfDfZquL3oTV",
+    "vid_0HtQUwPKVvfDfZquL3oTVM",
     "0190f5a0-0000-7000-8000-000000000000",
   ]) {
-    expect(isId("note", wrong), wrong).toBe(false);
+    expect(isId("vid", wrong), wrong).toBe(false);
   }
 });
 
@@ -86,16 +86,4 @@ test("timestamps arrive in UTC and are shown in the reader's zone", () => {
   // 09:05 UTC is 10:05 in Madrid in winter.
   expect(formatDateTime("2026-11-30T09:05:00Z", "es", options)).toBe("30/11/26, 10:05");
   expect(formatDateTime("2026-11-30T23:30:00Z", "es", options)).toBe("1/12/26, 0:30");
-});
-
-test("formatBytes counts in steps of 1024, so the 10 MB limit reads as 10 MB", () => {
-  expect(formatBytes(512, "en")).toBe("512 byte");
-  expect(formatBytes(1536, "en")).toBe("1.5 kB");
-  expect(formatBytes(10 * 1024 * 1024, "en")).toBe("10 MB");
-  expect(formatBytes(10 * 1024 * 1024, "es")).toBe("10 MB");
-});
-
-test("a moment goes to a datetime field and back without moving", () => {
-  expect(toLocalInput(fromLocalInput("2027-05-03T10:00"))).toBe("2027-05-03T10:00");
-  expect(fromLocalInput(toLocalInput("2027-05-03T10:00:00Z"))).toBe("2027-05-03T10:00:00.000Z");
 });

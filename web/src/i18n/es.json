@@ -65,319 +65,7 @@
   },
   "home": {
     "title": "Te doy la bienvenida",
-    "body": "Este es el principio de tu proyecto. Esto es lo que ya funciona: pruébalo, cópialo para lo tuyo y borra lo que sobre."
-  },
-  "tour": {
-    "skills": "Lo explica: {skills}",
-    "notes": {
-      "title": "Notas, de principio a fin",
-      "body": "Un ejemplo completo: lista, escribir, editar y borrar, con cada estado (cargando, vacía, error, no encontrada).",
-      "action": "Ver las notas"
-    },
-    "organizations": {
-      "title": "Organizaciones y actividades",
-      "body": "El ejemplo grande: miembros y gestoras, actividades con plazas limitadas, inscripciones, orden, filtros y quién puede hacer qué.",
-      "action": "Ver las organizaciones"
-    },
-    "files": {
-      "title": "Archivos: subir, ver y borrar",
-      "body": "Subo archivos de hasta 10 MB, decido su tipo por el contenido y los sirvo con enlaces firmados que caducan en minutos.",
-      "action": "Ver los archivos"
-    },
-    "site": {
-      "title": "La web pública",
-      "body": "La sirve el mismo servidor en su propio dominio, para buscadores y agentes de IA: páginas en Markdown, formulario de contacto, sitemap y llms.txt.",
-      "action": "Ir a la web"
-    },
-    "account": {
-      "title": "Tu cuenta",
-      "body": "Arriba a la derecha cambias el idioma y el tema, o sales. La sesión se renueva sola, y al salir la cierro también en el servidor."
-    },
-    "health": {
-      "title": "Salud y métricas",
-      "body": "/health dice si la base de datos y el correo responden; /metrics da los números para el panel de monitorización, con token.",
-      "action": "Ver /health"
-    },
-    "mail": {
-      "title": "Correo en desarrollo",
-      "body": "Mientras desarrollas, cada correo que envía el servidor llega a Mailpit en vez de salir a internet.",
-      "action": "Abrir Mailpit"
-    },
-    "ship": {
-      "title": "Publicar",
-      "body": "Una sola orden, just ship, comprueba, prueba, construye y publica en bunny.net. Los secretos viajan cifrados en el repositorio."
-    }
-  },
-  "organizations": {
-    "title": "Organizaciones",
-    "new": "Registrar una organización",
-    "rename": "Cambiar el nombre",
-    "loading": "Cargo las organizaciones…",
-    "loadError": "No he podido cargar las organizaciones.",
-    "moreError": "No he podido cargar más organizaciones.",
-    "empty": {
-      "title": "Aún no estás en ninguna organización",
-      "body": "Registra la tuya, o pide a quien gestiona la suya que te añada."
-    },
-    "form": {
-      "name": "Nombre",
-      "nameHelp": "Hasta {max} caracteres.",
-      "register": "Registrar la organización",
-      "save": "Guardar el nombre"
-    },
-    "done": {
-      "registered": "He registrado «{name}».",
-      "renamed": "Ahora se llama «{name}».",
-      "left": "Ya no estás en «{name}»."
-    },
-    "notFound": {
-      "title": "No encuentro esa organización",
-      "body": "Puede que el enlace esté mal o que no formes parte de ella.",
-      "back": "Ver las organizaciones",
-      "crumb": "Organización"
-    }
-  },
-  "members": {
-    "title": "Miembros",
-    "titleOf": "Miembros de «{name}»",
-    "loading": "Cargo los miembros…",
-    "loadError": "No he podido cargar los miembros.",
-    "moreError": "No he podido cargar más miembros.",
-    "empty": "No hay nadie.",
-    "you": "Tú",
-    "roles": {
-      "member": "Miembro",
-      "manager": "Gestora"
-    },
-    "make": {
-      "manager": "Hacer gestora",
-      "member": "Quitar de gestora"
-    },
-    "add": {
-      "title": "Añadir a alguien",
-      "emailHelp": "El de su cuenta. Si aún no tiene cuenta, no puedo añadirla.",
-      "role": "Entra como",
-      "action": "Añadir",
-      "done": "He añadido a {email}."
-    },
-    "remove": {
-      "action": "Quitar",
-      "title": "¿Quitar a {email}?",
-      "body": "Dejará de ver la organización, y libero sus plazas en lo que esté por venir.",
-      "yes": "Quitar"
-    },
-    "leave": {
-      "action": "Irme",
-      "title": "¿Irte de la organización?",
-      "body": "Dejarás de verla, y libero tus plazas en lo que esté por venir. Para volver, alguien tendrá que añadirte.",
-      "yes": "Irme"
-    }
-  },
-  "activities": {
-    "title": "Actividades",
-    "new": "Preparar una actividad",
-    "edit": "Editar",
-    "editTitle": "Editar «{title}»",
-    "publish": "Publicar",
-    "loading": "Cargo las actividades…",
-    "loadError": "No he podido cargar las actividades.",
-    "moreError": "No he podido cargar más actividades.",
-    "empty": {
-      "title": "No hay actividades",
-      "manager": "Prepara la primera: será un borrador hasta que la publiques.",
-      "member": "Cuando se publique alguna, aparecerá aquí.",
-      "filtered": "Ninguna está en ese estado."
-    },
-    "sort": {
-      "label": "Orden",
-      "soonest": "La más próxima primero",
-      "latest": "La más lejana primero",
-      "az": "Título, de la A a la Z",
-      "za": "Título, de la Z a la A"
-    },
-    "filter": {
-      "label": "Mostrar",
-      "all": "Todas"
-    },
-    "states": {
-      "draft": "Borrador",
-      "published": "Publicada",
-      "cancelled": "Cancelada"
-    },
-    "fromTo": "Del {from} al {to}",
-    "placesTaken": "{taken} de {places} {places, plural, one {plaza ocupada} other {plazas ocupadas}}",
-    "nobody": "Nadie",
-    "draftHelp": "Solo la ven las gestoras. Publícala para que se apunte la gente.",
-    "cancelledTitle": "Esta actividad se ha cancelado",
-    "details": {
-      "organization": "Organización",
-      "when": "Cuándo",
-      "leader": "Responsable"
-    },
-    "form": {
-      "title": "Título",
-      "titleHelp": "Hasta {max} caracteres.",
-      "startsAt": "Empieza",
-      "endsAt": "Acaba",
-      "endsAtHelp": "Opcional.",
-      "places": "Plazas",
-      "leader": "Responsable",
-      "leaderHelp": "A quién preguntar. Alguien de la organización.",
-      "plan": "Guardar el borrador",
-      "save": "Guardar los cambios"
-    },
-    "done": {
-      "planned": "He guardado el borrador de «{title}».",
-      "edited": "He guardado los cambios en «{title}»."
-    },
-    "cancel": {
-      "action": "Cancelar la actividad",
-      "title": "¿Cancelar «{title}»?",
-      "body": "No podrás volver a publicarla. Quien la vea leerá el motivo.",
-      "reason": "Motivo",
-      "yes": "Cancelar la actividad",
-      "no": "No, la dejo"
-    },
-    "notFound": {
-      "title": "No encuentro esa actividad",
-      "body": "Puede que el enlace esté mal, que aún sea un borrador o que no formes parte de su organización.",
-      "crumb": "Actividad"
-    }
-  },
-  "signUps": {
-    "title": "Mis inscripciones",
-    "panel": "Plazas",
-    "people": "Quién se ha apuntado",
-    "loading": "Cargo las inscripciones…",
-    "loadError": "No he podido cargar las inscripciones.",
-    "moreError": "No he podido cargar más inscripciones.",
-    "empty": {
-      "title": "Aún no te has apuntado a nada",
-      "body": "Busca una actividad en tus organizaciones."
-    },
-    "in": "Tienes plaza.",
-    "out": "Quedan plazas.",
-    "full": "No quedan plazas.",
-    "closed": "Ya no admite inscripciones.",
-    "action": "Apuntarme",
-    "cancel": "Borrarme",
-    "nobody": "Aún no se ha apuntado nadie.",
-    "gone": "Ya no está en la organización",
-    "states": {
-      "confirmed": "Tienes plaza",
-      "cancelled": "Te borraste"
-    }
-  },
-  "notes": {
-    "title": "Notas",
-    "new": "Escribir una nota",
-    "loading": "Cargo las notas…",
-    "loadError": "No he podido cargar las notas.",
-    "moreError": "No he podido cargar más notas.",
-    "empty": {
-      "title": "Aún no hay notas",
-      "body": "Escribe la primera y aparecerá aquí."
-    },
-    "updated": "Editada el {date}",
-    "created": "Escrita el {date}",
-    "noBody": "Esta nota no tiene texto.",
-    "edit": "Editar",
-    "editTitle": "Editar «{title}»",
-    "form": {
-      "title": "Título",
-      "titleHelp": "Hasta {max} caracteres.",
-      "body": "Texto",
-      "bodyHelp": "Opcional. Hasta {max} caracteres.",
-      "write": "Guardar la nota",
-      "save": "Guardar los cambios"
-    },
-    "done": {
-      "written": "He guardado «{title}».",
-      "edited": "He guardado los cambios en «{title}».",
-      "deleted": "He borrado «{title}»."
-    },
-    "delete": {
-      "action": "Borrar",
-      "title": "¿Borrar «{title}»?",
-      "body": "No podrás recuperarla.",
-      "yes": "Borrar"
-    },
-    "notFound": {
-      "title": "No encuentro esa nota",
-      "body": "Puede que se haya borrado, que el enlace esté mal o que no sea tuya.",
-      "back": "Ver las notas",
-      "crumb": "Nota"
-    }
-  },
-  "files": {
-    "title": "Archivos",
-    "new": "Subir un archivo",
-    "loading": "Cargo los archivos…",
-    "loadError": "No he podido cargar los archivos.",
-    "moreError": "No he podido cargar más archivos.",
-    "empty": {
-      "title": "Aún no hay archivos",
-      "body": "Sube el primero y aparecerá aquí."
-    },
-    "updated": "Cambiado el {date}",
-    "summary": "{kind} · {size}",
-    "kinds": {
-      "image": "Imagen",
-      "pdf": "PDF",
-      "text": "Texto",
-      "other": "Archivo"
-    },
-    "details": {
-      "label": "Detalles",
-      "kind": "Tipo",
-      "size": "Tamaño",
-      "uploaded": "Subido",
-      "updated": "Cambiado"
-    },
-    "download": "Descargar",
-    "view": "Ver en el navegador",
-    "replace": "Sustituir",
-    "preview": {
-      "label": "Vista previa",
-      "image": "Vista previa de «{name}»",
-      "text": "Contenido de «{name}»",
-      "pdf": "Los PDF se abren en otra pestaña: usa «Ver en el navegador».",
-      "none": "No puedo mostrar este tipo de archivo en el navegador. Descárgalo para abrirlo.",
-      "linksError": "No he podido preparar los enlaces para ver y descargar el archivo.",
-      "cut": "Solo muestro el principio. Descárgalo para verlo entero."
-    },
-    "form": {
-      "drop": "Arrastra un archivo aquí",
-      "choose": "Elegir un archivo",
-      "hint": "Hasta {maxMb} MB. Las imágenes, los PDF y los textos se pueden ver sin descargarlos.",
-      "chosen": "Archivo elegido",
-      "upload": "Subir el archivo",
-      "replace": "Sustituir el archivo",
-      "uploading": "Subiendo «{name}»",
-      "progress": "{percent} % de {size}",
-      "required": "Elige un archivo.",
-      "tooLarge": "Este archivo ocupa {size}; el máximo son {maxMb} MB.",
-      "empty": "Este archivo está vacío."
-    },
-    "replaceTitle": "Sustituir «{name}»",
-    "replaceHelp": "El archivo nuevo ocupa su lugar, con su nombre. El anterior lo borro.",
-    "done": {
-      "uploaded": "He subido «{name}».",
-      "replaced": "He sustituido el archivo por «{name}».",
-      "deleted": "He borrado «{name}»."
-    },
-    "delete": {
-      "action": "Borrar",
-      "title": "¿Borrar «{name}»?",
-      "body": "Lo borro del servidor y no podrás recuperarlo.",
-      "yes": "Borrar"
-    },
-    "notFound": {
-      "title": "No encuentro ese archivo",
-      "body": "Puede que se haya borrado, que el enlace esté mal o que no sea tuyo.",
-      "back": "Ver los archivos",
-      "crumb": "Archivo"
-    }
+    "body": "Desde aquí cuidas los vídeos, los enlaces y los comentarios de Romanillos siempre abierto."
   },
   "errors": {
     "network": "No he podido conectar. Comprueba tu conexión y prueba de nuevo.",
@@ -394,49 +82,218 @@
     "request-too-large": "Es demasiado grande para enviármelo. Acórtalo y prueba de nuevo.",
     "resource-mismatch": "Lo que me llega no corresponde a esta página. Recárgala y prueba de nuevo.",
     "read-only-member": "Ese dato no se puede cambiar.",
-    "note-title-required": "Escribe un título.",
-    "note-title-too-long": "El título puede tener hasta {max} caracteres.",
-    "note-body-too-long": "El texto puede tener hasta {max} caracteres.",
-    "note-already-exists": "Ya hay una nota con ese identificador. Guárdala otra vez y le doy uno nuevo.",
-    "note-not-found": "No encuentro esa nota.",
-    "file-name-required": "El archivo necesita un nombre.",
-    "file-name-too-long": "El nombre del archivo puede tener hasta {max} caracteres.",
-    "file-empty": "El archivo está vacío.",
-    "file-too-large": "Un archivo puede ocupar como mucho {maxMb} MB.",
-    "file-already-exists": "Ya hay un archivo con ese identificador. Súbelo otra vez y le doy uno nuevo.",
-    "file-missing": "No me ha llegado ningún archivo. Elige uno y prueba otra vez.",
-    "file-not-found": "No encuentro ese archivo.",
-    "file-link-expired": "El enlace ha caducado. Abre el archivo otra vez y te doy uno nuevo.",
-    "organization-name-required": "Escribe un nombre.",
-    "organization-name-too-long": "El nombre puede tener hasta {max} caracteres.",
-    "organization-already-exists": "Ya hay una organización con ese identificador. Guárdala otra vez y le doy uno nuevo.",
-    "organization-not-found": "No encuentro esa organización.",
-    "managers-only": "Eso solo pueden hacerlo las gestoras de la organización.",
-    "membership-already-exists": "Ya hay un miembro con ese identificador. Prueba otra vez y le doy uno nuevo.",
-    "already-a-member": "Ya está en la organización.",
-    "membership-not-found": "No encuentro a ese miembro.",
-    "person-unknown": "No hay nadie con ese correo. Pídele que se haga una cuenta y prueba de nuevo.",
-    "last-manager": "La organización necesita una gestora. Haz gestora a otra persona antes.",
-    "activity-title-required": "Escribe un título.",
-    "activity-title-too-long": "El título puede tener hasta {max} caracteres.",
-    "activity-date-invalid": "Elige una fecha y una hora.",
-    "activity-ends-before-start": "Tiene que acabar después de empezar.",
-    "activity-places-invalid": "Elige entre {min} y {max} plazas.",
-    "activity-places-taken": "Ya hay {taken, plural, one {# plaza ocupada} other {# plazas ocupadas}}: no puedes dejar menos.",
-    "activity-reason-required": "Escribe el motivo.",
-    "activity-reason-too-long": "El motivo puede tener hasta {max} caracteres.",
-    "activity-leader-unknown": "Esa persona no está en la organización. Elige a otra.",
-    "activity-already-exists": "Ya hay una actividad con ese identificador. Guárdala otra vez y le doy uno nuevo.",
-    "activity-not-found": "No encuentro esa actividad.",
-    "members-only": "Solo pueden apuntarse los miembros de la organización.",
-    "activity-not-draft": "Esta actividad ya no es un borrador.",
-    "activity-started": "Ya ha empezado. Cambia la fecha antes de publicarla.",
-    "activity-cancelled": "Esta actividad está cancelada.",
-    "activity-closed": "Esta actividad no admite inscripciones.",
-    "activity-full": "No quedan plazas.",
-    "sign-up-already-exists": "Ya hay una inscripción con ese identificador. Prueba otra vez y le doy uno nuevo.",
-    "already-signed-up": "Ya tienes plaza en esta actividad.",
-    "sign-up-not-found": "No encuentro esa inscripción.",
-    "sign-up-cancelled": "Esa inscripción ya estaba cancelada."
+    "link-kind-required": "Escribe el tipo.",
+    "link-kind-too-long": "El tipo puede tener hasta {max} caracteres.",
+    "link-name-required": "Escribe un nombre.",
+    "link-name-too-long": "El nombre puede tener hasta {max} caracteres.",
+    "link-icon-required": "Escribe un icono.",
+    "link-icon-too-long": "El icono puede tener hasta {max} caracteres.",
+    "link-description-too-long": "La descripción puede tener hasta {max} caracteres.",
+    "link-already-exists": "Ya hay un enlace con ese identificador. Guárdalo otra vez y le doy uno nuevo.",
+    "link-not-found": "No encuentro ese enlace.",
+    "web-address-required": "Escribe la dirección.",
+    "web-address-invalid": "Esa dirección no vale: tiene que empezar por http:// o https://.",
+    "web-address-too-long": "La dirección puede tener hasta {max} caracteres.",
+    "video-title-required": "Escribe un título.",
+    "video-title-too-long": "El título puede tener hasta {max} caracteres.",
+    "video-description-required": "Escribe una descripción.",
+    "video-description-too-long": "La descripción puede tener hasta {max} caracteres.",
+    "video-latitude-invalid": "La latitud va de {min} a {max}.",
+    "video-longitude-invalid": "La longitud va de {min} a {max}.",
+    "video-qr-code-invalid": "El código puede tener hasta {max} letras sin tilde, números, guiones y guiones bajos.",
+    "video-qr-code-taken": "Ese código ya lo usa otro vídeo.",
+    "video-link-repeated": "Ese enlace ya está en el vídeo.",
+    "video-already-exists": "Ya hay un vídeo con ese identificador. Guárdalo otra vez y le doy uno nuevo.",
+    "video-not-found": "No encuentro ese vídeo.",
+    "comment-name-required": "Escribe tu nombre.",
+    "comment-name-too-long": "El nombre puede tener hasta {max} caracteres.",
+    "comment-text-required": "Escribe tu comentario.",
+    "comment-text-too-long": "El comentario puede tener hasta {max} caracteres.",
+    "comment-video-unknown": "Ese vídeo ya no existe, así que no puedo guardar el comentario.",
+    "comment-already-exists": "Ya tengo un comentario con ese identificador. Envíalo otra vez y le doy uno nuevo.",
+    "comment-not-found": "No encuentro ese comentario.",
+    "admins-only": "Eso solo puede hacerlo quien administra."
+  },
+  "links": {
+    "title": "Enlaces",
+    "new": "Añadir un enlace",
+    "loading": "Cargo los enlaces…",
+    "loadError": "No he podido cargar los enlaces.",
+    "moreError": "No he podido cargar más enlaces.",
+    "empty": {
+      "title": "Aún no hay enlaces",
+      "body": "Aquí van los enlaces generales del pueblo: el blog, su historia."
+    },
+    "edit": "Editar",
+    "editTitle": "Editar «{name}»",
+    "noDescription": "Sin descripción.",
+    "form": {
+      "name": "Nombre",
+      "href": "Dirección",
+      "hrefHelp": "Empieza por http:// o https://.",
+      "kind": "Tipo",
+      "kindHelp": "En una palabra, a dónde lleva: video, document, link.",
+      "icon": "Icono",
+      "iconHelp": "El nombre de un icono o la dirección de una imagen.",
+      "description": "Descripción",
+      "descriptionHelp": "Opcional. Hasta {max} caracteres.",
+      "add": "Guardar el enlace",
+      "save": "Guardar los cambios"
+    },
+    "done": {
+      "added": "He añadido «{name}».",
+      "edited": "He guardado los cambios en «{name}».",
+      "deleted": "He borrado «{name}»."
+    },
+    "delete": {
+      "action": "Borrar",
+      "title": "¿Borrar «{name}»?",
+      "body": "Dejará de verse entre los enlaces y no podrás recuperarlo.",
+      "yes": "Borrar"
+    },
+    "notFound": {
+      "title": "No encuentro ese enlace",
+      "body": "Puede que se haya borrado o que la dirección esté mal.",
+      "back": "Ver los enlaces",
+      "crumb": "Enlace"
+    }
+  },
+  "videos": {
+    "title": "Vídeos",
+    "new": "Añadir un vídeo",
+    "loading": "Cargo los vídeos…",
+    "loadError": "No he podido cargar los vídeos.",
+    "moreError": "No he podido cargar más vídeos.",
+    "empty": {
+      "title": "Aún no hay vídeos",
+      "body": "Cada vídeo cuenta un sitio del pueblo. Añade el primero."
+    },
+    "withQr": "Con QR",
+    "withoutQr": "Sin QR",
+    "created": "Añadido el {date}",
+    "updated": "Cambiado el {date}",
+    "details": "Datos",
+    "edit": "Editar",
+    "editTitle": "Editar «{title}»",
+    "form": {
+      "title": "Título",
+      "titleHelp": "Hasta {max} caracteres.",
+      "description": "Descripción",
+      "addressHelp": "Las direcciones empiezan por http:// o https://.",
+      "imageUrl": "Imagen",
+      "videoUrl": "Vídeo",
+      "downloadUrl": "Enlace de descarga",
+      "postUrl": "Entrada del blog",
+      "latitude": "Latitud",
+      "longitude": "Longitud",
+      "latitudeRequired": "Escribe la latitud.",
+      "longitudeRequired": "Escribe la longitud.",
+      "qrCode": "Código QR",
+      "qrCodeHelp": "Opcional: déjalo vacío si el sitio aún no tiene panel. Letras sin tilde, números, guiones y guiones bajos.",
+      "add": "Guardar el vídeo",
+      "save": "Guardar los cambios"
+    },
+    "newCode": {
+      "title": "¿Cambiar el código QR?",
+      "warning": "Los paneles ya impresos con el código «{code}» dejarán de llevar a este vídeo: abrirán la portada del blog.",
+      "yes": "Cambiar el código"
+    },
+    "qr": {
+      "title": "Código QR",
+      "image": "Código QR de «{title}»",
+      "help": "Es la dirección de su panel. Ábrela para probar a dónde lleva.",
+      "svg": "Descargar SVG",
+      "png": "Descargar PNG",
+      "pngFailed": "No he podido crear el PNG. Descarga el SVG.",
+      "none": "Este vídeo no tiene código, así que no hay QR que dibujar ni descargar. Edítalo para añadir el código de su panel."
+    },
+    "links": {
+      "title": "Enlaces del vídeo",
+      "new": "Añadir un enlace",
+      "add": "Guardar el enlace",
+      "save": "Guardar los cambios",
+      "empty": "Este vídeo no tiene enlaces propios.",
+      "editOne": "Editar «{name}»",
+      "deleteOne": "Borrar «{name}»",
+      "deleteTitle": "¿Borrar «{name}»?",
+      "deleteBody": "Dejará de verse en este vídeo y no podrás recuperarlo.",
+      "done": {
+        "added": "He añadido «{name}».",
+        "edited": "He guardado los cambios en «{name}».",
+        "deleted": "He borrado «{name}»."
+      }
+    },
+    "done": {
+      "added": "He añadido «{title}».",
+      "edited": "He guardado los cambios en «{title}».",
+      "deleted": "He borrado «{title}»."
+    },
+    "delete": {
+      "action": "Borrar",
+      "title": "¿Borrar «{title}»?",
+      "body": "Se borran también sus enlaces y sus comentarios, y no podrás recuperar nada.",
+      "qr": "Su QR llevará a la portada del blog.",
+      "yes": "Borrar"
+    },
+    "notFound": {
+      "title": "No encuentro ese vídeo",
+      "body": "Puede que se haya borrado o que la dirección esté mal.",
+      "back": "Ver los vídeos",
+      "crumb": "Vídeo"
+    }
+  },
+  "comments": {
+    "title": "Comentarios",
+    "loading": "Cargo los comentarios…",
+    "loadError": "No he podido cargar los comentarios.",
+    "moreError": "No he podido cargar más comentarios.",
+    "empty": {
+      "title": "Aún no hay comentarios",
+      "body": "Cuando alguien escriba sobre un vídeo, aparecerá aquí para que lo revises."
+    },
+    "filter": {
+      "label": "Mostrar",
+      "any": "Cualquier estado",
+      "pending": "Pendientes de revisar",
+      "approved": "Publicados",
+      "clear": "Quitar el filtro"
+    },
+    "none": {
+      "pending": {
+        "title": "No hay nada por revisar",
+        "body": "Cuando llegue un comentario, aparecerá aquí."
+      },
+      "approved": {
+        "title": "No hay comentarios publicados",
+        "body": "Los que publiques aparecerán aquí."
+      }
+    },
+    "states": {
+      "pending": "Pendiente",
+      "approved": "Publicado"
+    },
+    "videoGone": "Vídeo borrado",
+    "approve": "Publicar",
+    "unapprove": "Retirar",
+    "approveOne": "Publicar el comentario de {name}",
+    "unapproveOne": "Retirar el comentario de {name}",
+    "done": {
+      "approved": "He publicado el comentario de {name}.",
+      "unapproved": "He retirado el comentario de {name}.",
+      "deleted": "He borrado el comentario de {name}."
+    },
+    "delete": {
+      "action": "Borrar",
+      "one": "Borrar el comentario de {name}",
+      "title": "¿Borrar el comentario de {name}?",
+      "body": "No podrás recuperarlo.",
+      "yes": "Borrar"
+    },
+    "pending": {
+      "title": "Comentarios pendientes",
+      "count": "{count, plural, =0 {No tienes comentarios por revisar.} one {Tienes # comentario por revisar.} other {Tienes # comentarios por revisar.}}",
+      "more": "Tienes más de {count} comentarios por revisar.",
+      "review": "Revisar los comentarios"
+    }
   }
 }

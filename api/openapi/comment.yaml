@@ -1,0 +1,240 @@
+# OWNERSHIP: this file belongs to the backend (hub-backend skill). It is
+# edited there, first, together with its handlers and tests. The frontend
+# reads it to generate types and to check translations; it never edits it.
+openapi: 3.1.0
+info:
+  title: Comments API
+  version: 0.1.0
+  description: |
+    What people write about a video. Anyone sends one, without an account, and it
+    waits (`pending`) until an administrator approves it.
+
+    To anyone who is not an administrator a pending comment does not exist: it is
+    in no list and its address is a 404.
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+tags:
+  - name: Comments
+paths:
+  /comments:
+    get:
+      operationId: listComments
+      tags: [Comments]
+      summary: The comments the caller may see, a page at a time, oldest first.
+      description: |
+        Only approved ones, unless an administrator asks. The token is optional; one that
+        is not valid is a 401.
+      security: [{}, { bearerAuth: [] }]
+      parameters:
+        - name: "filter[video]"
+          in: query
+          description: Only those about this video. One that does not exist has none.
+          schema: { $ref: "./component/id.yaml#/components/schemas/VideoId" }
+        - name: "filter[state]"
+          in: query
+          description: Only those in this state. It never shows more than the caller may see.
+          schema: { $ref: "#/components/schemas/CommentState" }
+        - name: "include"
+          in: query
+          style: form
+          explode: false
+          description: Related resources to bring in `included`, separated by commas.
+          schema: { type: array, items: { type: string, enum: [video] } }
+        - name: "sort"
+          in: query
+          description: The order; oldest first unless `-` turns it round.
+          schema: { type: string, enum: [createdAt, "-createdAt"], default: createdAt }
+        - $ref: "./component/pagination.yaml#/components/parameters/PageSize"
+        - $ref: "./component/pagination.yaml#/components/parameters/PageAfter"
+      responses:
+        "200":
+          description: One page of comments. `links.next` keeps the filters, the order and what is included.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/CommentCollectionDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    post:
+      operationId: sendComment
+      tags: [Comments]
+      summary: Send a comment, without an account. It waits for review.
+      description: |
+        It is always `pending`: sending a `state` is a 403 `read-only-member`, for an
+        administrator too. Its author cannot read it back until it is approved.
+
+        From one address, 3 at once, then one more every 3 minutes, besides the
+        general limit; over it, 429
+        `rate-limited` with `Retry-After`.
+      security: []
+      x-error-slugs: [comment-name-required, comment-name-too-long, comment-text-required, comment-text-too-long, comment-video-unknown, comment-already-exists, resource-mismatch, read-only-member, request-too-large, unsupported-media-type]
+      requestBody:
+        required: true
+        content:
+          application/vnd.api+json:
+            schema: { $ref: "#/components/schemas/SendCommentDocument" }
+      responses:
+        "201":
+          description: Received, and pending.
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/CommentDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "409": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "413": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "415": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+  /comments/{id}:
+    parameters:
+      - $ref: "./component/parameter.yaml#/components/parameters/Id"
+    get:
+      operationId: getComment
+      tags: [Comments]
+      summary: One comment.
+      description: |
+        A pending one is a 404 unless an administrator asks.
+      security: [{}, { bearerAuth: [] }]
+      x-error-slugs: [comment-not-found]
+      responses:
+        "200":
+          description: The comment.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/CommentDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+    delete:
+      operationId: deleteComment
+      tags: [Comments]
+      summary: Delete a comment for good, in any state. Only an administrator.
+      x-error-slugs: [admins-only, comment-not-found]
+      responses:
+        "204": { description: Deleted. }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+  /comments/{id}/approve:
+    parameters:
+      - $ref: "./component/parameter.yaml#/components/parameters/Id"
+    post:
+      operationId: approveComment
+      tags: [Comments]
+      summary: Let everyone read it. Only an administrator.
+      description: |
+        No body. Doing it again changes nothing and is not an error.
+      x-error-slugs: [admins-only, comment-not-found]
+      responses:
+        "200":
+          description: The comment as it is now.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/CommentDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+  /comments/{id}/unapprove:
+    parameters:
+      - $ref: "./component/parameter.yaml#/components/parameters/Id"
+    post:
+      operationId: unapproveComment
+      tags: [Comments]
+      summary: "Hide it again: it goes back to pending. Only an administrator."
+      description: |
+        No body. Doing it again changes nothing and is not an error.
+      x-error-slugs: [admins-only, comment-not-found]
+      responses:
+        "200":
+          description: The comment as it is now.
+          content:
+            application/vnd.api+json:
+              schema: { $ref: "#/components/schemas/CommentDocument" }
+        "400": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "401": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "403": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "404": { $ref: "./component/error.yaml#/components/responses/Error" }
+        "429": { $ref: "./component/error.yaml#/components/responses/RateLimited" }
+# Slugs any operation can answer.
+x-error-slugs: [unauthenticated, internal-error, not-found, rate-limited, invalid-request, method-not-allowed, not-acceptable]
+components:
+  securitySchemes:
+    bearerAuth: { $ref: "./component/security.yaml#/components/securitySchemes/bearerAuth" }
+  schemas:
+    CommentId:
+      type: string
+      pattern: "^cmt_[2-9A-HJ-NP-Za-km-z]{22}$"
+      description: "`cmt_`, then a UUID (v7 recommended) written as a shortuuid."
+      examples: [cmt_2HtQUwPKVvfDfZquL3oTVM]
+    CommentName: { type: string, minLength: 1, maxLength: 50, description: Who signs it. One line; trimmed by the server. }
+    CommentText: { type: string, minLength: 1, maxLength: 1000, description: "Plain text, with line breaks. Markup is not refused and means nothing: show it as text, never as HTML. Trimmed by the server." }
+    CommentState: { type: string, enum: [pending, approved] }
+    CommentResource:
+      type: object
+      required: [type, id, attributes, relationships]
+      properties:
+        type: { const: comments }
+        id: { $ref: "#/components/schemas/CommentId" }
+        attributes:
+          type: object
+          required: [name, text, state, createdAt, updatedAt]
+          properties:
+            name: { $ref: "#/components/schemas/CommentName" }
+            text: { $ref: "#/components/schemas/CommentText" }
+            state: { $ref: "#/components/schemas/CommentState" }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+        relationships:
+          type: object
+          required: [video]
+          properties:
+            video: { $ref: "./component/id.yaml#/components/schemas/ToOneVideo" }
+    CommentDocument:
+      type: object
+      required: [data]
+      properties:
+        data: { $ref: "#/components/schemas/CommentResource" }
+    CommentCollectionDocument:
+      type: object
+      required: [data, links]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/CommentResource" } }
+        included:
+          type: array
+          description: Only with `include`; each resource once.
+          items: { $ref: "./video.yaml#/components/schemas/VideoResource" }
+        links: { $ref: "./component/pagination.yaml#/components/schemas/PageLinks" }
+    SendCommentDocument:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          required: [type, id, attributes, relationships]
+          additionalProperties: false
+          properties:
+            type: { const: comments }
+            id: { $ref: "#/components/schemas/CommentId" }
+            attributes:
+              type: object
+              required: [name, text]
+              additionalProperties: false
+              properties:
+                name: { $ref: "#/components/schemas/CommentName" }
+                text: { $ref: "#/components/schemas/CommentText" }
+            relationships:
+              type: object
+              required: [video]
+              additionalProperties: false
+              properties:
+                video: { $ref: "./component/id.yaml#/components/schemas/ToOneVideo" }

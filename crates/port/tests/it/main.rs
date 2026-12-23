@@ -1,11 +1,10 @@
 //! The port crate's one test binary: the real router and handlers over the
 //! real application built on the memory adapters.
-mod activity;
-mod club;
-mod file;
+mod comment;
 mod identity;
-mod membership;
-mod note;
-mod organization;
+mod json_api;
+mod link;
+mod permanent_address;
 mod public_access;
-mod sign_up;
+mod video;
+mod village;

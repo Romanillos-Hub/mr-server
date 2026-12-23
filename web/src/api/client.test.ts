@@ -123,6 +123,7 @@ test("a problem names the attribute, relationship or argument it is about", asyn
         at("/data/relationships/leader"),
         at("/meta/reason"),
         at("/data/relationships"),
+        at("/data/attributes/videoLinks/0/href"),
       ],
     }),
   );
@@ -135,6 +136,7 @@ test("a problem names the attribute, relationship or argument it is about", asyn
     "leader",
     "reason",
     undefined,
+    "videoLinks.0.href",
   ]);
 });
 

@@ -1,46 +1,34 @@
 //! The `event` unit: the outbox dispatchers, one per handler, delivering
 //! durably from the outbox table. It builds only what its handlers use
-//! (the database and storage), never the `Application` or the token keys.
+//! (the database), never the `Application` or the token keys.
+//!
+//! Nothing reacts to an event yet: videos and comments only record theirs. A
+//! handler goes in `crates/port/src/event/`, one per file.
 use std::{sync::Arc, time::Duration};
 
-use app::{
-    command::{ReleaseMemberHandler, RemoveBlobHandler},
-    storage::FileStorage,
-};
 use common::{
-    clock::SystemClock,
     messaging::{EventHandler, RetryPolicy},
     outbox,
 };
-use port::event::{LogNoteActivity, ReleaseFormerMember, RemoveUnusedContent};
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
-use crate::{adapter::Adapters, service::Service};
+use crate::service::Service;
 
 /// How often a dispatcher looks at the outbox when nothing woke it.
 const POLL: Duration = Duration::from_secs(5);
 
 /// Every event handler. Register a new one here, giving it just the ports
 /// it uses.
-fn handlers(adapters: &Adapters, storage: &Arc<dyn FileStorage>) -> Vec<Arc<dyn EventHandler>> {
-    vec![
-        Arc::new(LogNoteActivity),
-        Arc::new(ReleaseFormerMember::new(Arc::new(
-            ReleaseMemberHandler::new(adapters.activities.clone(), Arc::new(SystemClock)),
-        ))),
-        Arc::new(RemoveUnusedContent::new(Arc::new(RemoveBlobHandler::new(
-            storage.clone(),
-        )))),
-    ]
+fn handlers() -> Vec<Arc<dyn EventHandler>> {
+    Vec::new()
 }
 
 /// Start the dispatchers; they stop when `cancel` fires.
 pub async fn spawn(service: &Service, cancel: CancellationToken) -> anyhow::Result<TaskTracker> {
     let adapters = service.adapters().await?;
-    let storage = service.storage().await?;
     Ok(outbox::spawn_dispatchers(
         adapters.outbox.clone(),
-        handlers(adapters, storage),
+        handlers(),
         RetryPolicy::default(),
         service.wake(),
         POLL,

@@ -65,7 +65,7 @@ COPY deploy/litestream.yml /etc/litestream.yml
 # Owned by the runtime user so a fresh named volume is writable.
 COPY --from=build --chown=nonroot:nonroot /data /data
 # The working directory is / so that every backend default written as ./data/...
-# (local file storage, the generated auth key) lands on the /data volume too.
+# (the generated auth key) lands on the /data volume too.
 WORKDIR /
 VOLUME /data
 EXPOSE 8080

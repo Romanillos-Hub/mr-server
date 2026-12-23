@@ -16,14 +16,11 @@ port = { path = "crates/port" }
 
 anyhow = "1"
 async-trait = "0.1"
-axum = { version = "0.8", features = ["multipart"] }
+axum = "0.8"
 base64 = "0.23"
-bytes = "1"
 ed25519-dalek = { version = "2", features = ["pkcs8", "pem"] }
 form_urlencoded = "1"
 getrandom = "0.4"
-# Signed links (common::file) and the site's form token.
-hmac = "0.13"
 # libSQL over HTTP only (Bunny Database, libsql-server): no bundled C SQLite,
 # so it links next to sqlx's SQLite without duplicate sqlite3_* symbols.
 # The hub's fork of libsql (github.com/Romanillos-Hub/libsql): upstream
@@ -31,11 +28,8 @@ hmac = "0.13"
 # statements outside a transaction that leave no stream on the server, a
 # limit on requests in flight and safe retries. The library is still `libsql`.
 libsql = { package = "libsql-remote-pooled", version = "=0.10.0-hub.2", default-features = false, features = ["remote", "tls"] }
-http = "1"
 http-body-util = "0.1"
 jsonwebtoken = { version = "12", features = ["rust_crypto"] }
-lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "hostname", "pool", "tokio1-rustls", "ring", "webpki-roots"] }
-object_store = { version = "0.14", features = ["aws", "fs"] }
 opentelemetry = "0.33"
 opentelemetry-otlp = { version = "0.33", default-features = false, features = ["http-proto", "reqwest-blocking-client", "trace", "metrics"] }
 opentelemetry-prometheus = "0.33"
@@ -58,7 +52,10 @@ tracing = "0.1"
 tracing-opentelemetry = "0.34"
 tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
 unicode-normalization = "0.1"
-uuid = { version = "1", features = ["v7", "serde"] }
+# Is this a web address? (domain::web_address). Pure parsing, no I/O.
+url = "2"
+# v5: the ids of what came from the old API (domain::old_id).
+uuid = { version = "1", features = ["v5", "v7", "serde"] }
 
 # Lines between `db:<backend>:begin` / `db:<backend>:end` markers belong to
 # one backend (several, comma-separated), and `kind:site` lines to the public

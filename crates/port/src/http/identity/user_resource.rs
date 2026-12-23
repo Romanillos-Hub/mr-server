@@ -4,7 +4,7 @@ use app::io::Me;
 use common::jsonapi::{Resource, ResourceType};
 use serde::Serialize;
 
-pub(crate) const USERS: ResourceType = ResourceType {
+const USERS: ResourceType = ResourceType {
     name: "users",
     read_only: &[],
 };

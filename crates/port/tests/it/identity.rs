@@ -5,15 +5,14 @@ use std::sync::{
     atomic::{AtomicI64, Ordering},
 };
 
-use adapter::{activity::ActivityMemoryRepository, organization::OrganizationMemoryRepository};
 use adapter::{
-    file::FileMemoryRepository,
+    comment::CommentMemoryRepository,
     identity::IdentityMemoryStore,
-    note::NoteMemoryRepository,
+    link::LinkMemoryRepository,
     password_hasher_argon2::PasswordHasherArgon2,
     random_bytes_os::RandomBytesOs,
-    storage::StorageMemory,
     token_signer_ed25519::{AccessClaims, TokenSignerEd25519},
+    video::VideoMemoryRepository,
 };
 use app::{
     Application, Clock, IdentityOutputs, Outputs,
@@ -25,14 +24,11 @@ use axum::{
     body::Body,
     http::{Request, StatusCode, header},
 };
-use common::{
-    auth::JwtAuthenticator,
-    file::{DEFAULT_MAX_UPLOAD_BYTES, LinkSigner},
-};
+use common::auth::JwtAuthenticator;
 use domain::{UserId, identity::*};
 use http_body_util::BodyExt;
 use jsonwebtoken::{Algorithm, DecodingKey, Validation};
-use port::http::{file::FileHttpConfig, identity::oauth_router, router};
+use port::http::{identity::oauth_router, router};
 use time::OffsetDateTime;
 use tower::ServiceExt;
 
@@ -69,15 +65,12 @@ fn world() -> World {
     let store = Arc::new(IdentityMemoryStore::default());
     let clock = Arc::new(TestClock(AtomicI64::new(unix_now())));
     let app = Arc::new(Application::new(Outputs {
-        notes: Arc::new(NoteMemoryRepository::default()),
-        note_read: Arc::new(NoteMemoryRepository::default()),
-        files: Arc::new(FileMemoryRepository::default()),
-        file_read: Arc::new(FileMemoryRepository::default()),
-        organizations: Arc::<OrganizationMemoryRepository>::default(),
-        organizations_read: Arc::<OrganizationMemoryRepository>::default(),
-        activities: Arc::new(ActivityMemoryRepository::new(Arc::default())),
-        activities_read: Arc::new(ActivityMemoryRepository::new(Arc::default())),
-        storage: Arc::new(StorageMemory::new()),
+        videos: Arc::<VideoMemoryRepository>::default(),
+        videos_read: Arc::<VideoMemoryRepository>::default(),
+        links: Arc::<LinkMemoryRepository>::default(),
+        links_read: Arc::<LinkMemoryRepository>::default(),
+        comments: Arc::new(CommentMemoryRepository::new(Arc::default())),
+        comments_read: Arc::new(CommentMemoryRepository::new(Arc::default())),
         clock: clock.clone(),
         identity: IdentityOutputs {
             users: store.clone(),
@@ -476,12 +469,8 @@ async fn revoke_endpoint_rejects_a_malformed_request() {
 async fn get_me(w: &World, authorization: Option<&str>) -> (StatusCode, serde_json::Value) {
     // The real JSON API router, as the server nests it, over memory adapters.
     let auth = JwtAuthenticator::new(w.public_key_pem.as_bytes(), ISSUER, AUDIENCE).unwrap();
-    let files = FileHttpConfig::new(LinkSigner::derive(b"k", "files"), DEFAULT_MAX_UPLOAD_BYTES);
     let no_limit = common::rate_limit::RateLimit::new(0, None).unwrap();
-    let app = axum::Router::new().nest(
-        "/api",
-        router(w.app.clone(), Arc::new(auth), files, &no_limit),
-    );
+    let app = axum::Router::new().nest("/api", router(w.app.clone(), Arc::new(auth), &no_limit));
     let mut req = Request::builder().uri("/api/me");
     if let Some(value) = authorization {
         req = req.header(header::AUTHORIZATION, value);

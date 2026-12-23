@@ -6,16 +6,18 @@ import { defineConfig, devices } from "@playwright/test";
  * server or a mocked API: what is tested is what ships (same origin, same
  * headers, same token rules).
  *
- * Run `pnpm build` first. Three servers start, each on a database created
+ * Run `pnpm build` first. Four servers start, each on a database created
  * for this run (web/.e2e/, deleted at start), with the first admin made from
  * BOOTSTRAP_ADMIN_*: the main one, shared by every test; a fresh one that
  * only the "first run" test touches, so it can see an empty product; and
  * one whose access tokens live a few seconds (TEST_ACCESS_TOKEN_TTL_SECS),
- * so the refresh flow is exercised for real instead of with a fake clock.
+ * so the refresh flow is exercised for real instead of with a fake clock;
+ * and one that limits sign-in attempts, which the others must not.
  */
 const MAIN = 4820;
 const FRESH = 4821;
 const SHORT = 4822;
+const STRICT = 4823;
 export const SHORT_TTL_SECONDS = 4;
 export const ADMIN = { email: "admin@mr-server.test", password: "correct horse battery staple" };
 
@@ -34,7 +36,7 @@ const server = (port: number, db: string, extra: Record<string, string> = {}) =>
     BOOTSTRAP_ADMIN_PASSWORD: ADMIN.password,
     RATE_LIMIT_PER_MINUTE: "0",
     AUTH_RATE_LIMIT_PER_MINUTE: "0",
-    PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE: "0",
+    PUBLIC_WRITE_RATE_LIMIT_BURST: "0",
     LOG_LEVEL: "warn",
     ...extra,
   },
@@ -52,11 +54,12 @@ export default defineConfig({
     server(MAIN, "main.db"),
     server(FRESH, "fresh.db"),
     server(SHORT, "short.db", { TEST_ACCESS_TOKEN_TTL_SECS: String(SHORT_TTL_SECONDS) }),
+    server(STRICT, "strict.db", { AUTH_RATE_LIMIT_PER_MINUTE: "3" }),
   ],
   projects: [
     {
       name: "app",
-      testIgnore: /(first-run|refresh|site)\.spec\.ts/,
+      testIgnore: /(first-run|refresh|sign-in-limit|site)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: `http://127.0.0.1:${MAIN}` },
     },
     {
@@ -68,6 +71,11 @@ export default defineConfig({
       name: "short-tokens",
       testMatch: /refresh\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: `http://127.0.0.1:${SHORT}` },
+    },
+    {
+      name: "strict-sign-in",
+      testMatch: /sign-in-limit\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], baseURL: `http://127.0.0.1:${STRICT}` },
     },
   ],
 });

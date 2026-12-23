@@ -15,7 +15,7 @@
 //! What the specification leaves optional and no screen has asked for is not
 //! here, and asking for it is a 400: sparse fieldsets, nested `include`
 //! paths, writes to `/relationships/...` addresses, extensions, profiles. Outside JSON:API altogether: `/oauth/*`
-//! (OAuth's own format), multipart uploads and the bytes of a file.
+//! (OAuth's own format).
 mod document;
 mod negotiation;
 mod parameters;
@@ -40,7 +40,7 @@ pub(crate) const NOT_STORED: HeaderValue = HeaderValue::from_static("private, no
 /// A kind of resource: one constant per kind, next to its wire type.
 #[derive(Debug, Clone, Copy)]
 pub struct ResourceType {
-    /// The `type` member. The same word as the collection's path: `notes`.
+    /// The `type` member. The same word as the collection's path: `videos`.
     pub name: &'static str,
     /// Attributes and relationships a client sees but never sends: a request
     /// that carries one is a 403, not a silent no-op.

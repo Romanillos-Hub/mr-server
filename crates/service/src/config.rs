@@ -9,7 +9,6 @@
 //! variable. Every variable is listed in `.env.example`.
 use std::{net::SocketAddr, path::PathBuf};
 
-use adapter::storage::S3Config;
 use common::{config::Env, rate_limit::RateLimit, telemetry::TelemetryConfig};
 
 use crate::db;
@@ -74,7 +73,7 @@ pub struct Config {
     pub metrics_token: Option<String>,
     pub rate_limit: RateLimit,
     pub auth_rate_limit: RateLimit,
-    /// `PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE`: what people may write without
+    /// `PUBLIC_WRITE_RATE_LIMIT_*`: what people may write without
     /// signing in. One budget per address for all of it.
     pub public_write_rate_limit: RateLimit,
     /// `false`: `AUTH_ISSUER` is unset and `auth_issuer` is a localhost
@@ -91,12 +90,6 @@ pub struct Config {
     /// Never set it in a deployment.
     pub test_access_token_ttl_secs: Option<i64>,
     pub default_locale: Locale,
-    pub s3: Option<S3Config>,
-    pub default_files_dir: PathBuf,
-    /// `UPLOAD_MAX_BYTES`: the largest file a person may upload.
-    pub upload_max_bytes: usize,
-    pub smtp_url: Option<String>,
-    pub mail_from: Option<String>,
 }
 
 impl Config {
@@ -127,17 +120,11 @@ impl Config {
             10,
             client_ip_header.as_deref(),
         )?;
-        let public_write_rate_limit = RateLimit::from_env_value(
-            "PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE",
-            get("PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE").as_deref(),
-            10,
+        let public_write_rate_limit = RateLimit::bucket_from_env(
+            "PUBLIC_WRITE_RATE_LIMIT",
+            get,
+            (3, 180),
             client_ip_header.as_deref(),
-        )?;
-
-        let upload_max_bytes = env.positive(
-            "UPLOAD_MAX_BYTES",
-            common::file::DEFAULT_MAX_UPLOAD_BYTES,
-            "bytes",
         )?;
 
         let test_access_token_ttl_secs =
@@ -202,11 +189,6 @@ impl Config {
             )?,
             test_access_token_ttl_secs,
             default_locale,
-            s3: S3Config::from_lookup(&lookup)?,
-            default_files_dir: PathBuf::from("./data/files"),
-            upload_max_bytes,
-            smtp_url: get("SMTP_URL"),
-            mail_from: get("MAIL_FROM"),
         })
     }
 }
@@ -292,9 +274,22 @@ mod tests {
         assert!(c.rate_limit.is_enabled() && c.auth_rate_limit.is_enabled());
         assert!(c.public_write_rate_limit.is_enabled());
         assert_eq!(c.default_locale.as_str(), "es");
-        assert!(c.s3.is_none());
-        assert_eq!(c.upload_max_bytes, 10 * 1024 * 1024);
         assert_eq!(c.test_access_token_ttl_secs, None);
+    }
+
+    // scenario: frenar-los-comentarios-abusivos / El cuarto envío seguido se rechaza
+    #[test]
+    fn three_comments_at_once_then_one_every_three_minutes_unless_told_otherwise() {
+        let limit = config(&[]).unwrap().public_write_rate_limit;
+        let (client, now) = ([203, 0, 113, 1].into(), std::time::Instant::now());
+        let after = |seconds| limit.check(client, now + std::time::Duration::from_secs(seconds));
+        for _ in 0..3 {
+            assert!(after(0).is_ok());
+        }
+        assert!(after(0).is_err());
+        assert!(after(179).is_err());
+        assert!(after(181).is_ok());
+        assert!(after(182).is_err());
     }
 
     #[test]
@@ -312,15 +307,6 @@ mod tests {
                 error(&[("TEST_ACCESS_TOKEN_TTL_SECS", bad)])
                     .contains("TEST_ACCESS_TOKEN_TTL_SECS")
             );
-        }
-    }
-
-    #[test]
-    fn the_upload_limit_is_a_positive_number_of_bytes() {
-        let c = config(&[("UPLOAD_MAX_BYTES", "1048576")]).unwrap();
-        assert_eq!(c.upload_max_bytes, 1_048_576);
-        for bad in ["0", "-1", "10MB"] {
-            assert!(error(&[("UPLOAD_MAX_BYTES", bad)]).contains("UPLOAD_MAX_BYTES"));
         }
     }
 
@@ -415,7 +401,8 @@ mod tests {
             ("METRICS_ENABLED", "yes please"),
             ("RATE_LIMIT_PER_MINUTE", "lots"),
             ("AUTH_RATE_LIMIT_PER_MINUTE", "1.5"),
-            ("PUBLIC_WRITE_RATE_LIMIT_PER_MINUTE", "few"),
+            ("PUBLIC_WRITE_RATE_LIMIT_BURST", "few"),
+            ("PUBLIC_WRITE_RATE_LIMIT_REFILL_SECONDS", "0"),
             ("DEFAULT_LOCALE", "spanish"),
             ("DATABASE_URL", "mysql://user:secret@db/x"),
         ] {

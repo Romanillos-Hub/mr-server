@@ -16,7 +16,7 @@ hooks:
     @echo "git hooks enabled: pushing now runs just check"
 
 # Everything that must pass before a change is done.
-check: fmt-check lint deny features migrations toolchain infra-test web-check
+check: fmt-check lint deny features migrations toolchain infra-test old-data-test web-check
 
 fmt-check:
     cargo fmt --all --check
@@ -49,9 +49,24 @@ toolchain:
 features:
     python3 -I -B script/check-features.py
 
-# Everything, on memory and every database backend this project keeps:
-# SQLite on temp files, Postgres and libSQL in throwaway containers; file
-# storage on memory, a temp folder and an S3-compatible server (versitygw).
+# Bring the old API's videos and links into the server at <url>, with the admin
+# of IMPORT_ADMIN_EMAIL and IMPORT_ADMIN_PASSWORD. Also: --dry-run,
+# --overwrite, --overwrite-qr-codes, --from https://api.romanillos.net
+import-old-data url *args:
+    python3 -I -B script/import_old_data.py --to {{quote(url)}} {{args}}
+
+# Ask the server at <url> for every address the old API answered (GET only).
+# Also: --host api.romanillos.net, --old
+check-old-addresses url *args:
+    python3 -I -B script/check_old_addresses.py --base {{quote(url)}} {{args}}
+
+# offline tests of those two
+old-data-test:
+    python3 -I -B script/test_import_old_data.py
+    python3 -I -B script/test_check_old_addresses.py
+
+# Everything, on memory and on libSQL (in a throwaway container), then the
+# frontend and the browser tests.
 test: backend-test web-test
 
 # The containers are described in script/with-services.sh.
@@ -72,8 +87,7 @@ _nextest:
 coverage:
     script/coverage.sh {{name}}
 
-# Fast loop: memory and SQLite only (Postgres, libSQL and S3 cases print a
-# skip notice unless TEST_POSTGRES_URL / LIBSQL_TEST_URL / TEST_S3_BUCKET are
-# already set).
+# Fast loop: memory only (the libSQL cases print a skip notice unless
+# LIBSQL_TEST_URL is already set).
 test-quick:
     cargo test --workspace

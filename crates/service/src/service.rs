@@ -1,15 +1,15 @@
 //! `Service`: everything the units need, each piece built once, by a getter
 //! that builds it on first use. What a unit asks for, it builds: the `event`
-//! unit asks only for the database and storage (never the application or
-//! the token keys, so it cannot write a key file), and the `http` unit asks
-//! for everything. The getters are lazy, but `http` calls the database,
-//! storage and mailer getters while building its health checks, so a bad
-//! `DATABASE_URL`, storage or mail setting fails the start (fail-fast), not
+//! unit asks only for the database (never the application or the token
+//! keys, so it cannot write a key file), and the `http` unit asks for
+//! everything. The getters are lazy, but `http` calls the database
+//! getter while building its health check, so a bad `DATABASE_URL` fails the
+//! start (fail-fast), not
 //! the first request. Constructor injection, nothing clever: every adapter
 //! is chosen here, and nothing below knows which database is running.
 use std::sync::{Arc, Mutex};
 
-use app::{Application, mailer::Mailer, storage::FileStorage};
+use app::Application;
 use common::telemetry::Telemetry;
 use tokio::sync::{Notify, OnceCell};
 
@@ -31,8 +31,6 @@ pub struct Service {
     wake: Arc<Notify>,
     db: OnceCell<Db>,
     adapters: OnceCell<Adapters>,
-    storage: OnceCell<Arc<dyn FileStorage>>,
-    mailer: OnceCell<Arc<dyn Mailer>>,
     auth: OnceCell<Auth>,
     app: OnceCell<Arc<Application>>,
 }
@@ -47,8 +45,6 @@ impl Service {
             wake: Arc::new(Notify::new()),
             db: OnceCell::new(),
             adapters: OnceCell::new(),
-            storage: OnceCell::new(),
-            mailer: OnceCell::new(),
             auth: OnceCell::new(),
             app: OnceCell::new(),
         }
@@ -87,31 +83,6 @@ impl Service {
             .await
     }
 
-    /// File storage: S3 when `S3_BUCKET` is set, else `./data/files`. One
-    /// client, shared by everything that stores files.
-    pub async fn storage(&self) -> anyhow::Result<&Arc<dyn FileStorage>> {
-        self.storage
-            .get_or_try_init(|| async {
-                Ok(crate::adapter::storage(
-                    self.config.s3.as_ref(),
-                    &self.config.default_files_dir,
-                )?)
-            })
-            .await
-    }
-
-    pub async fn mailer(&self) -> anyhow::Result<&Arc<dyn Mailer>> {
-        self.mailer
-            .get_or_try_init(|| async {
-                crate::adapter::mailer(
-                    self.config.smtp_url.as_deref(),
-                    self.config.mail_from.as_deref(),
-                )
-                .map_err(anyhow::Error::msg)
-            })
-            .await
-    }
-
     /// The token signer and checker.
     pub async fn auth(&self) -> anyhow::Result<&Auth> {
         self.auth
@@ -131,11 +102,9 @@ impl Service {
     pub async fn app(&self) -> anyhow::Result<&Arc<Application>> {
         self.app
             .get_or_try_init(|| async {
-                let storage = self.storage().await?.clone();
                 Ok(Arc::new(crate::app::application(
                     &self.config,
                     self.adapters().await?,
-                    storage,
                     self.auth().await?,
                 )))
             })
@@ -152,8 +121,8 @@ impl Service {
 
     /// A service for tests: the first database backend this build keeps
     /// (SQLite on a temp file; Postgres or libSQL from `TEST_POSTGRES_URL`
-    /// / `LIBSQL_TEST_URL`, `None` when unset), files and the signing key in
-    /// the returned temp folder, no telemetry.
+    /// / `LIBSQL_TEST_URL`, `None` when unset), the signing key in the
+    /// returned temp folder, no telemetry.
     #[cfg(test)]
     pub fn for_test() -> Option<(Self, tempfile::TempDir)> {
         Self::for_test_with(|_| {})
@@ -182,7 +151,6 @@ impl Service {
                 .map(|(_, v)| v.clone())
         })
         .expect("test config");
-        config.default_files_dir = dir.path().join("files");
         config.default_key_file = dir.path().join("auth.key");
         change(&mut config);
         Some((Self::new(config, None), dir))

@@ -4,17 +4,14 @@ use std::{net::SocketAddr, sync::Arc};
 
 use axum::Router;
 use common::{
-    file::LinkSigner,
     health::{self, Health},
     telemetry,
     web::{self, WebConfig},
 };
-use port::http::file::FileHttpConfig;
+use port::http::permanent_address;
+use rust_embed::RustEmbed;
 
-use crate::{
-    db::DbHealth,
-    health::{MailerHealth, StorageHealth},
-};
+use crate::db::DbHealth;
 
 use crate::{config::SERVICE, service::Service};
 
@@ -50,12 +47,10 @@ pub async fn router(service: &Service) -> anyhow::Result<Router> {
         env!("CARGO_PKG_VERSION"),
         vec![
             Arc::new(DbHealth(service.db().await?.clone())), // critical
-            Arc::new(StorageHealth(service.storage().await?.clone())),
-            Arc::new(MailerHealth(service.mailer().await?.clone())),
         ],
     ));
     let operations = operations_router(service, health.clone());
-    let router = app_router(service, operations.clone()).await?;
+    let router = app_router::<WebAssets>(service, operations.clone()).await?;
     Ok(telemetry::http_layer(router)) // LAST: wraps everything, 404s included
 }
 
@@ -77,15 +72,14 @@ fn operations_router(service: &Service, health: Arc<Health>) -> Router {
 
 /// The app: the JSON API, OAuth, operations and the embedded frontend as
 /// the fallback.
-async fn app_router(service: &Service, operations: Router) -> anyhow::Result<Router> {
+pub(crate) async fn app_router<E: RustEmbed + 'static>(
+    service: &Service,
+    operations: Router,
+) -> anyhow::Result<Router> {
     let config = service.config();
     let auth = service.auth().await?;
     let app = service.app().await?;
     service.bootstrap_admin().await?;
-    let files = FileHttpConfig::new(
-        LinkSigner::derive(&auth.link_secret, "files"),
-        config.upload_max_bytes,
-    );
     // The JSON API under /api; the OAuth endpoints at /oauth/* under the
     // strict auth limit as well as the general one.
     let api = Router::new()
@@ -94,7 +88,6 @@ async fn app_router(service: &Service, operations: Router) -> anyhow::Result<Rou
             port::http::router(
                 app.clone(),
                 auth.authenticator.clone(),
-                files,
                 &config.public_write_rate_limit,
             ),
         )
@@ -102,11 +95,17 @@ async fn app_router(service: &Service, operations: Router) -> anyhow::Result<Rou
             config
                 .auth_rate_limit
                 .layer(port::http::identity::oauth_router(app.clone())),
-        );
+        )
+        .merge(permanent_address::router(app.clone()));
     // The general limit covers the API, not health probes, metrics or the
     // frontend's files (one page load is a couple of dozen requests).
     let router = config.rate_limit.layer(api).merge(operations);
-    Ok(web::attach::<WebAssets>(router, WebConfig::default()))
+    let config = permanent_address::PREFIXES
+        .iter()
+        .fold(WebConfig::default(), |config, prefix| {
+            config.reserve(prefix)
+        });
+    Ok(web::attach::<E>(router, config))
 }
 
 #[cfg(test)]
@@ -143,10 +142,6 @@ mod tests {
         let router = router(&service).await.unwrap();
         assert_eq!(status(&router, "/healthz").await, StatusCode::NO_CONTENT);
         assert_eq!(status(&router, "/health").await, StatusCode::OK);
-        assert_eq!(
-            status(&router, "/api/notes").await,
-            StatusCode::UNAUTHORIZED
-        );
         assert_eq!(status(&router, "/api/me").await, StatusCode::UNAUTHORIZED);
         service.close().await;
     }
@@ -159,7 +154,7 @@ mod tests {
         };
         let router = router(&service).await.unwrap();
         let bearer = bearer(&service).await;
-        for path in ["/api/me", "/api/notes"] {
+        for path in ["/api/me", "/api/videos"] {
             let request = Request::get(path)
                 .header(header::AUTHORIZATION, &bearer)
                 .body(Body::empty())
@@ -204,24 +199,24 @@ mod tests {
         };
         let router = router(&service).await.unwrap();
         let bearer = bearer(&service).await;
-        let note = format!("/api/notes/note_{}", "2".repeat(22));
+        let video = format!("/api/videos/vid_{}", "2".repeat(22));
         let big = "x".repeat(3 * 1024 * 1024);
         let extension = format!("{MEDIA_TYPE}; ext=\"https://jsonapi.org/ext/atomic\"");
         // (method, path, signed in, Accept, Content-Type, body) -> (status, code)
         let get = |path, signed_in, accept| ("GET", path, signed_in, accept, "", "");
-        let post = |kind, body| ("POST", "/api/notes", true, "*/*", kind, body);
+        let post = |kind, body| ("POST", "/api/videos", true, "*/*", kind, body);
         for ((method, path, signed_in, accept, kind, body), status, code) in [
-            (get("/api/notes", false, "*/*"), 401, "unauthenticated"),
+            (get("/api/me", false, "*/*"), 401, "unauthenticated"),
             (get("/api/nothing", true, "*/*"), 404, "not-found"),
-            (get(&note, true, "*/*"), 404, "note-not-found"),
-            (get("/api/notes", true, &extension), 406, "not-acceptable"),
+            (get(&video, true, "*/*"), 404, "video-not-found"),
+            (get("/api/videos", true, &extension), 406, "not-acceptable"),
             (
-                get("/api/notes?include=owner", true, "*/*"),
+                get("/api/videos?include=owner", true, "*/*"),
                 400,
                 "invalid-request",
             ),
             (
-                ("PUT", note.as_str(), true, "*/*", MEDIA_TYPE, "{}"),
+                ("PUT", video.as_str(), true, "*/*", MEDIA_TYPE, "{}"),
                 405,
                 "method-not-allowed",
             ),
@@ -233,7 +228,7 @@ mod tests {
             (post(MEDIA_TYPE, &big), 413, "request-too-large"),
             (post(MEDIA_TYPE, "{"), 400, "invalid-request"),
             // The ninth one the limit counts (an unknown route is not one).
-            (get("/api/notes", true, "*/*"), 429, "rate-limited"),
+            (get("/api/videos", true, "*/*"), 429, "rate-limited"),
         ] {
             let mut request = Request::builder()
                 .method(method)

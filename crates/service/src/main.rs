@@ -1,10 +1,10 @@
 //! The mr-server's composition root. In order:
 //!
 //!   config -> telemetry -> the units `SERVE` names (default both):
-//!     event: database (runs migrations) + file storage -> outbox
+//!     event: database (runs migrations) -> outbox
 //!            dispatchers. No application, no token keys: it never reads or
 //!            writes the signing key file.
-//!     http:  database, storage and mailer (health checks; a bad setting
+//!     http:  database (health check; a bad setting
 //!            fails the start) -> token keys -> application (+ the
 //!            bootstrap admin) -> router (the app; with `--kind site`, also
 //!            the public site, each on its own host) -> serve
@@ -17,8 +17,9 @@ mod app;
 mod config;
 mod db;
 mod event;
-mod health;
 mod http;
+#[cfg(test)]
+mod qr_baseline;
 mod service;
 
 use std::time::Duration;

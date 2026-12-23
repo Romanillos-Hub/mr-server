@@ -1,20 +1,18 @@
 #!/usr/bin/env bash
-# Run a command with every backing service the tests use, in throwaway
-# containers shared by all tests (they use their own ids) and removed on exit:
-# Postgres, libSQL (libsql-server is the open-source server behind Bunny
-# Database) and an S3-compatible server (versitygw stands in for Bunny
-# Storage's S3 API). The tests find them through the TEST_* variables below;
-# without them the Postgres, libSQL and S3 cases print a skip notice.
+# Run a command with the backing service the tests use, a libSQL server
+# (libsql-server is the open-source server behind Bunny Database), in a
+# throwaway container shared by all tests (they use their own ids) and removed
+# on exit. The tests find it through LIBSQL_TEST_URL; without it the libSQL
+# cases print a skip notice.
 #
 #   script/with-services.sh <project-name> <command> [args...]
 #
-# Used by `just backend-test` and `just coverage`. Ports can be moved with
-# TEST_PG_PORT, TEST_LIBSQL_PORT and TEST_S3_PORT.
+# Used by `just backend-test` and `just coverage`. The port can be moved with
+# TEST_LIBSQL_PORT.
 set -euo pipefail
 name=${1:?usage: with-services.sh <project-name> <command> [args...]}
 shift
 libsql_port=${TEST_LIBSQL_PORT:-28080}
-s3_port=${TEST_S3_PORT:-29000}
 
 stop=()
 trap 'if [ ${#stop[@]} -gt 0 ]; then docker stop "${stop[@]}" >/dev/null; fi' EXIT
@@ -24,12 +22,5 @@ docker run --rm -d --name "$name-test-libsql" --tmpfs /var/lib/sqld -p "$libsql_
 stop+=("$name-test-libsql")
 until curl -sf "http://127.0.0.1:$libsql_port/health" >/dev/null; do sleep 0.2; done
 export LIBSQL_TEST_URL=http://127.0.0.1:$libsql_port
-docker run --rm -d --name "$name-test-s3" -p "127.0.0.1:$s3_port:7070" \
-    -e ROOT_ACCESS_KEY=testkey -e ROOT_SECRET_KEY=testsecret \
-    --entrypoint sh versity/versitygw:v1.11.0 -c 'mkdir -p /data/test && exec versitygw posix /data' >/dev/null
-stop+=("$name-test-s3")
-until curl -s -o /dev/null "http://127.0.0.1:$s3_port/"; do sleep 0.2; done
-export TEST_S3_ENDPOINT=http://127.0.0.1:$s3_port TEST_S3_BUCKET=test \
-    TEST_S3_ACCESS_KEY_ID=testkey TEST_S3_SECRET_ACCESS_KEY=testsecret
 
 "$@"

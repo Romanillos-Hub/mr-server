@@ -5,32 +5,25 @@
 //! `Application` is a plain struct of handlers, no trait: ports are tested
 //! with the real one built over the memory adapters.
 pub mod access_token_signer;
-mod blob;
 pub mod command;
 pub mod io;
-pub mod mailer;
-mod membership_access;
 pub mod password_hasher;
 pub mod query;
 pub mod random_bytes;
-pub mod storage;
 pub mod token_issuer;
 
 use std::sync::Arc;
 
 use access_token_signer::AccessTokenSigner;
-pub use blob::blob_key;
 pub use common::clock::Clock;
 use domain::{
-    activity::ActivityRepository,
-    file::FileRepository,
+    comment::CommentRepository,
     identity::{RefreshStore, UserStore},
-    note::NoteRepository,
-    organization::OrganizationRepository,
+    link::LinkRepository,
+    video::VideoRepository,
 };
 use password_hasher::PasswordHasher;
 use random_bytes::RandomBytes;
-use storage::FileStorage;
 use token_issuer::{TokenConfig, TokenIssuer};
 
 /// Everything a port (HTTP, CLI, event handler) may call.
@@ -40,25 +33,16 @@ pub struct Application {
 }
 
 pub struct Commands {
-    pub write_note: command::WriteNoteHandler,
-    pub edit_note: command::EditNoteHandler,
-    pub delete_note: command::DeleteNoteHandler,
-    pub upload_file: command::UploadFileHandler,
-    pub replace_file: command::ReplaceFileHandler,
-    pub delete_file: command::DeleteFileHandler,
-    pub remove_blob: command::RemoveBlobHandler,
-    pub register_organization: command::RegisterOrganizationHandler,
-    pub rename_organization: command::RenameOrganizationHandler,
-    pub add_member: command::AddMemberHandler,
-    pub promote_member: command::PromoteMemberHandler,
-    pub demote_member: command::DemoteMemberHandler,
-    pub remove_member: command::RemoveMemberHandler,
-    pub plan_activity: command::PlanActivityHandler,
-    pub edit_activity: command::EditActivityHandler,
-    pub publish_activity: command::PublishActivityHandler,
-    pub cancel_activity: command::CancelActivityHandler,
-    pub sign_up: command::SignUpHandler,
-    pub cancel_sign_up: command::CancelSignUpHandler,
+    pub add_video: command::AddVideoHandler,
+    pub edit_video: command::EditVideoHandler,
+    pub delete_video: command::DeleteVideoHandler,
+    pub add_link: command::AddLinkHandler,
+    pub edit_link: command::EditLinkHandler,
+    pub delete_link: command::DeleteLinkHandler,
+    pub send_comment: command::SendCommentHandler,
+    pub approve_comment: command::ApproveCommentHandler,
+    pub unapprove_comment: command::UnapproveCommentHandler,
+    pub delete_comment: command::DeleteCommentHandler,
     pub create_user: command::CreateUserHandler,
     pub bootstrap_admin: command::BootstrapAdminHandler,
     pub password_grant: command::PasswordGrantHandler,
@@ -68,34 +52,26 @@ pub struct Commands {
 }
 
 pub struct Queries {
-    pub list_notes: query::ListNotesHandler,
-    pub get_note: query::GetNoteHandler,
-    pub list_files: query::ListFilesHandler,
-    pub get_file: query::GetFileHandler,
-    pub get_file_content: query::GetFileContentHandler,
-    pub list_organizations: query::ListOrganizationsHandler,
-    pub get_organization: query::GetOrganizationHandler,
-    pub list_memberships: query::ListMembershipsHandler,
-    pub get_membership: query::GetMembershipHandler,
-    pub list_activities: query::ListActivitiesHandler,
-    pub get_activity: query::GetActivityHandler,
-    pub list_sign_ups: query::ListSignUpsHandler,
-    pub get_sign_up: query::GetSignUpHandler,
+    pub list_videos: query::ListVideosHandler,
+    pub get_video: query::GetVideoHandler,
+    pub follow_video_qr: query::FollowVideoQrHandler,
+    pub follow_old_video_address: query::FollowOldVideoAddressHandler,
+    pub list_links: query::ListLinksHandler,
+    pub get_link: query::GetLinkHandler,
+    pub follow_old_link_address: query::FollowOldLinkAddressHandler,
+    pub list_comments: query::ListCommentsHandler,
+    pub get_comment: query::GetCommentHandler,
     pub get_me: query::GetMeHandler,
 }
 
 /// What the application is built over: the outputs the adapters provide.
 pub struct Outputs {
-    pub notes: Arc<dyn NoteRepository>,
-    pub note_read: Arc<dyn query::NoteReadModel>,
-    pub files: Arc<dyn FileRepository>,
-    pub file_read: Arc<dyn query::FileReadModel>,
-    pub organizations: Arc<dyn OrganizationRepository>,
-    pub organizations_read: Arc<dyn query::OrganizationReadModel>,
-    pub activities: Arc<dyn ActivityRepository>,
-    pub activities_read: Arc<dyn query::ActivityReadModel>,
-    /// Where file bytes live (S3 or a local folder; memory in tests).
-    pub storage: Arc<dyn FileStorage>,
+    pub videos: Arc<dyn VideoRepository>,
+    pub videos_read: Arc<dyn query::VideoReadModel>,
+    pub links: Arc<dyn LinkRepository>,
+    pub links_read: Arc<dyn query::LinkReadModel>,
+    pub comments: Arc<dyn CommentRepository>,
+    pub comments_read: Arc<dyn query::CommentReadModel>,
     pub clock: Arc<dyn Clock>,
     pub identity: IdentityOutputs,
 }
@@ -112,18 +88,14 @@ pub struct IdentityOutputs {
 }
 
 impl Application {
-    #[expect(clippy::too_many_lines, reason = "one line per use case, no logic")]
     pub fn new(out: Outputs) -> Self {
         let Outputs {
-            notes,
-            note_read,
-            files,
-            file_read,
-            organizations,
-            organizations_read,
-            activities,
-            activities_read,
-            storage,
+            videos,
+            videos_read,
+            links,
+            links_read,
+            comments,
+            comments_read,
             clock,
             identity,
         } = out;
@@ -145,74 +117,22 @@ impl Application {
         let create_user = command::CreateUserHandler::new(users.clone(), hasher.clone());
         Self {
             command: Commands {
-                write_note: command::WriteNoteHandler::new(notes.clone(), clock.clone()),
-                edit_note: command::EditNoteHandler::new(notes.clone(), clock.clone()),
-                delete_note: command::DeleteNoteHandler::new(notes),
-                upload_file: command::UploadFileHandler::new(
-                    files.clone(),
-                    storage.clone(),
+                add_video: command::AddVideoHandler::new(videos.clone(), clock.clone()),
+                edit_video: command::EditVideoHandler::new(videos.clone(), clock.clone()),
+                delete_video: command::DeleteVideoHandler::new(videos),
+                add_link: command::AddLinkHandler::new(links.clone(), clock.clone()),
+                edit_link: command::EditLinkHandler::new(links.clone(), clock.clone()),
+                delete_link: command::DeleteLinkHandler::new(links),
+                send_comment: command::SendCommentHandler::new(comments.clone(), clock.clone()),
+                approve_comment: command::ApproveCommentHandler::new(
+                    comments.clone(),
                     clock.clone(),
                 ),
-                replace_file: command::ReplaceFileHandler::new(
-                    files.clone(),
-                    storage.clone(),
+                unapprove_comment: command::UnapproveCommentHandler::new(
+                    comments.clone(),
                     clock.clone(),
                 ),
-                delete_file: command::DeleteFileHandler::new(files),
-                remove_blob: command::RemoveBlobHandler::new(storage.clone()),
-                register_organization: command::RegisterOrganizationHandler::new(
-                    organizations.clone(),
-                    users.clone(),
-                    clock.clone(),
-                ),
-                rename_organization: command::RenameOrganizationHandler::new(
-                    organizations.clone(),
-                    clock.clone(),
-                ),
-                add_member: command::AddMemberHandler::new(
-                    organizations.clone(),
-                    users.clone(),
-                    clock.clone(),
-                ),
-                promote_member: command::PromoteMemberHandler::new(
-                    organizations.clone(),
-                    clock.clone(),
-                ),
-                demote_member: command::DemoteMemberHandler::new(
-                    organizations.clone(),
-                    clock.clone(),
-                ),
-                remove_member: command::RemoveMemberHandler::new(organizations.clone()),
-                plan_activity: command::PlanActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                edit_activity: command::EditActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                publish_activity: command::PublishActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                cancel_activity: command::CancelActivityHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                sign_up: command::SignUpHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
-                cancel_sign_up: command::CancelSignUpHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    clock.clone(),
-                ),
+                delete_comment: command::DeleteCommentHandler::new(comments),
                 bootstrap_admin: command::BootstrapAdminHandler::new(
                     users.clone(),
                     create_user.clone(),
@@ -233,48 +153,17 @@ impl Application {
                 revoke_all: command::RevokeAllHandler::new(refresh),
             },
             query: Queries {
-                list_notes: query::ListNotesHandler::new(note_read.clone()),
-                get_note: query::GetNoteHandler::new(note_read),
-                list_files: query::ListFilesHandler::new(file_read.clone()),
-                get_file: query::GetFileHandler::new(file_read.clone()),
-                get_file_content: query::GetFileContentHandler::new(file_read, storage),
-                list_organizations: query::ListOrganizationsHandler::new(
-                    organizations_read.clone(),
+                list_videos: query::ListVideosHandler::new(videos_read.clone()),
+                get_video: query::GetVideoHandler::new(videos_read.clone()),
+                follow_video_qr: query::FollowVideoQrHandler::new(videos_read.clone()),
+                follow_old_video_address: query::FollowOldVideoAddressHandler::new(
+                    videos_read.clone(),
                 ),
-                get_organization: query::GetOrganizationHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                ),
-                list_memberships: query::ListMembershipsHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                ),
-                get_membership: query::GetMembershipHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                ),
-                list_activities: query::ListActivitiesHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                    activities_read.clone(),
-                ),
-                get_activity: query::GetActivityHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                    activities.clone(),
-                    activities_read.clone(),
-                ),
-                list_sign_ups: query::ListSignUpsHandler::new(
-                    organizations.clone(),
-                    organizations_read.clone(),
-                    activities.clone(),
-                    activities_read.clone(),
-                ),
-                get_sign_up: query::GetSignUpHandler::new(
-                    organizations.clone(),
-                    activities.clone(),
-                    activities_read.clone(),
-                ),
+                list_links: query::ListLinksHandler::new(links_read.clone()),
+                get_link: query::GetLinkHandler::new(links_read.clone()),
+                follow_old_link_address: query::FollowOldLinkAddressHandler::new(links_read),
+                list_comments: query::ListCommentsHandler::new(comments_read.clone(), videos_read),
+                get_comment: query::GetCommentHandler::new(comments_read),
                 get_me: query::GetMeHandler::new(users),
             },
         }

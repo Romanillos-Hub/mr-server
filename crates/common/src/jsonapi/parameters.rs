@@ -87,8 +87,8 @@ impl Parameters {
         self.parse(&format!("filter[{name}]"))
     }
 
-    /// A filter the list makes no sense without. What belongs to an
-    /// organization is listed for one organization.
+    /// A filter the list makes no sense without. What only exists
+    /// inside another resource is listed for one of them.
     pub fn required_filter<T: FromStr<Err: Display>>(&self, name: &str) -> Result<T, ApiError> {
         self.filter(name)?.ok_or_else(|| {
             ApiError::invalid_request("missing filter").at_parameter(format!("filter[{name}]"))

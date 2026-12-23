@@ -4,5 +4,4 @@
 //! is rejected), call `Application`, turn the result or error into the
 //! transport's output. This crate cannot depend on the adapter crate or a
 //! database driver (see Cargo.toml).
-pub mod event;
 pub mod http;
