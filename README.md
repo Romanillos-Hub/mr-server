@@ -30,8 +30,8 @@ In this order. Nothing here moves the old addresses until the last step.
 1. **Merge to `main`**: `just ship` refuses any other branch.
 2. **`just secrets production`**, one line each:
    - `DEPLOY_BUNNY_API_KEY`: the account's key, from bunny's dashboard.
-   - `DATABASE_URL` and `DATABASE_AUTH_TOKEN`: from the database's Connect
-     tab. It exists after step 4: come back then to fill them in.
+   - `DATABASE_URL` and `DATABASE_AUTH_TOKEN`: leave them empty, step 4 fills
+     them in.
    - `AUTH_SIGNING_KEY_PEM`: one line, made with
      `openssl genpkey -algorithm ed25519 | awk '{printf "%s\\n", $0}'`.
    - `METRICS_TOKEN`: this project's own (`openssl rand -hex 32`).
@@ -40,8 +40,8 @@ In this order. Nothing here moves the old addresses until the last step.
      and keep it in a password manager: **it cannot be changed from the app
      yet**, and changing the variable later does nothing.
 3. **`just infra-plan`** and read it: it changes nothing.
-4. **`just infra-apply`** creates the database. Fill in the two `DATABASE_*`
-   secrets now, and commit `deploy/production.secrets.env`.
+4. **`just infra-apply`** creates the database and saves its address and token
+   in the secrets file. Commit `deploy/production.secrets.env`.
 5. **`just ship production`**. It prints the address bunny gave the app: put
    it in `DEPLOY_URL` (`deploy/production.env`) and commit. Now that the app
    exists, `just infra-apply production --fix-drift` adds the edge rule and the
@@ -152,7 +152,8 @@ hosted CI: `just check && just test` is it, and `just ship` runs both.
 written since; it refuses across a migration that version cannot run on
 (marked `-- rollback: blocks`, which `just check` asks for).
 `just infra-plan` and `just infra-apply` bring the bunny.net account in line
-with `deploy/bunny.toml`; settings that differ on what is already there are
+with `deploy/bunny.toml`, and fill in the database's address and token in the
+secrets file; settings that differ on what is already there are
 changed only with `just infra-apply production --fix-drift`.
 
 ## License
