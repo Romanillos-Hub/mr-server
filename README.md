@@ -28,31 +28,27 @@ the app updates in place on every frontend change.
 In this order. Nothing here moves the old addresses until the last step.
 
 1. **Merge to `main`**: `just ship` refuses any other branch.
-2. **`just secrets production`**, one line each:
+2. **`just secrets production`**, for what only a person knows:
    - `DEPLOY_BUNNY_API_KEY`: the account's key, from bunny's dashboard.
-   - `DATABASE_URL` and `DATABASE_AUTH_TOKEN`: leave them empty, step 4 fills
-     them in.
-   - `AUTH_SIGNING_KEY_PEM`: one line, made with
-     `openssl genpkey -algorithm ed25519 | awk '{printf "%s\\n", $0}'`.
-   - `METRICS_TOKEN`: this project's own (`openssl rand -hex 32`).
    - `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD`: the only account
      there will be. Make the password long and random (`openssl rand -base64 30`)
      and keep it in a password manager: **it cannot be changed from the app
      yet**, and changing the variable later does nothing.
 3. **`just infra-plan`** and read it: it changes nothing.
-4. **`just infra-apply`** creates the database and saves its address and token
-   in the secrets file. Commit `deploy/production.secrets.env`.
-5. **`just ship production`**. It prints the address bunny gave the app: put
-   it in `DEPLOY_URL` (`deploy/production.env`) and commit. Now that the app
-   exists, `just infra-apply production --fix-drift` adds the edge rule and the
-   settings of its pull zone; `just infra-plan` then has nothing pending.
+4. **`just infra-apply`** creates the database and fills in the other secrets:
+   its address and token, the signing key and the metrics token. Commit
+   `deploy/production.secrets.env`.
+5. **`just ship production`**. Now that the app exists, `just infra-apply
+   production --fix-drift` writes its address in `DEPLOY_URL`, and adds the edge
+   rule and the settings of its pull zone. Commit; `just infra-plan` then has
+   nothing pending.
 6. **Import**: `just import-old-data https://<address>` (next section).
 7. **`just check-old-addresses https://<address>`**: 35 of 35.
 8. **Check that each person is counted by their own address**, below. If
    everybody counted as one, three comments would silence the whole village.
 9. **Move the domains, last**: `DEPLOY_HOSTNAMES=api.romanillos.net,admin.romanillos.net`,
-   commit, `just infra-apply`, the DNS records it names, their certificates in
-   bunny's dashboard, and `just check-old-addresses https://api.romanillos.net`.
+   commit, `just infra-apply`, the DNS records it names, `just infra-apply` again
+   for their certificates, and `just check-old-addresses https://api.romanillos.net`.
 
 For step 8, send 4 comments in a row from one connection and then 1 from
 another (a phone without the wifi):
@@ -152,8 +148,9 @@ hosted CI: `just check && just test` is it, and `just ship` runs both.
 written since; it refuses across a migration that version cannot run on
 (marked `-- rollback: blocks`, which `just check` asks for).
 `just infra-plan` and `just infra-apply` bring the bunny.net account in line
-with `deploy/bunny.toml`, and fill in the database's address and token in the
-secrets file; settings that differ on what is already there are
+with `deploy/bunny.toml`, and fill in what the project's files lack and bunny
+knows (database token, address) or a machine can make (metrics token, signing
+key); settings that differ on what is already there are
 changed only with `just infra-apply production --fix-drift`.
 
 ## License

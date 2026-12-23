@@ -22,14 +22,18 @@ region_env = "DEPLOY_BUNNY_REGION"
 storage_region = "eu-west-1"  # where the data rests; the ids are in GET /database/v3/config
 
 # Custom hostnames of the app's endpoint (its pull zone), taken from the
-# host part of these variables. DNS is yours (CNAME to the endpoint's
-# address); free certificates are requested once DNS points at it.
+# host part of these variables. DNS is yours (the plan says
+# which CNAME); apply again once it points there, and it asks for the free
+# certificate.
 [hostnames]
 from_env = ["DEPLOY_HOSTNAMES"]
 # Pull zone settings the service needs: the container must see the visitor's
 # Host, and the cache must keep one entry per host (hub-devops bunny.md).
 forward_host_header = true
 vary_cache_by_hostname = true
+# http:// answers with a redirect to https:// only where people log in: the
+# old addresses under api. answer on plain http today, and must keep doing it.
+force_ssl = ["admin.romanillos.net"]
 
 # Edge rules of the same pull zone: a header set again on its way out. The
 # server says `private, no-store` under /api, bunny makes it `no-cache`, and a
